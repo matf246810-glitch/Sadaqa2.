@@ -1027,14 +1027,19 @@
 
   </div>
 
-  <!-- قائمة اختيار تايمر التذكير بالصلاة على النبي -->
+  <!-- قائمة اختيار تايمر التذكير بالصلاة على النبي (يحدده المستخدم بنفسه) -->
   <div class="reminder-popover" id="reminderPopover" onclick="event.stopPropagation()">
     <div class="palette-popover-title">🔔 تايمر التذكير بالصلاة على النبي ﷺ</div>
-    <button type="button" class="color-option-btn" data-interval="1" onclick="setSalawatTimer(1)"><span>كل دقيقة واحدة</span><span id="remCheck1"></span></button>
-    <button type="button" class="color-option-btn" data-interval="3" onclick="setSalawatTimer(3)"><span>كل 3 دقائق</span><span id="remCheck3"></span></button>
-    <button type="button" class="color-option-btn" data-interval="5" onclick="setSalawatTimer(5)"><span>كل 5 دقائق</span><span id="remCheck5"></span></button>
-    <button type="button" class="color-option-btn" data-interval="10" onclick="setSalawatTimer(10)"><span>كل 10 دقائق</span><span id="remCheck10"></span></button>
-    <button type="button" class="color-option-btn" data-interval="0" onclick="setSalawatTimer(0)"><span>إيقاف التذكير</span><span id="remCheck0"></span></button>
+    <div style="display: flex; gap: 6px; align-items: center; margin-top: 4px;">
+      <input type="number" id="customSalawatMinutesInput" min="0.1" step="any" placeholder="عدد الدقائق"
+        style="flex: 1; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-family: 'Cairo', sans-serif; font-size: 0.88rem; outline: none;">
+      <button type="button" class="duaa-action-btn" onclick="applyCustomSalawatTimer()">تطبيق</button>
+    </div>
+    <button type="button" class="color-option-btn" onclick="setSalawatTimer(0)">
+      <span>إيقاف التذكير</span>
+      <span id="remCheck0"></span>
+    </button>
+    <div id="currentTimerStatusText" style="font-size: 0.78rem; color: var(--light-text); text-align: center;"></div>
   </div>
 
   <!-- قائمة اختيار ألوان واجهة الموقع -->
@@ -1224,20 +1229,9 @@
     }
 
     let salawatIntervalId = null;
-    let currentSalawatMinutes = parseInt(localStorage.getItem('salawat_timer_min') || '5', 10);
+    let currentSalawatMinutes = parseFloat(localStorage.getItem('salawat_timer_min') || '0');
 
-    function updateSalawatChecks() {
-      [1, 3, 5, 10, 0].forEach(val => {
-        const el = document.getElementById('remCheck' + val);
-        if (el) el.innerText = (currentSalawatMinutes === val) ? '✓' : '';
-      });
-    }
-
-    function setSalawatTimer(minutes) {
-      currentSalawatMinutes = minutes;
-      localStorage.setItem('salawat_timer_min', String(minutes));
-      updateSalawatChecks();
-      hideAllPopups();
+    function startSalawatInterval(minutes) {
       if (salawatIntervalId) {
         clearInterval(salawatIntervalId);
         salawatIntervalId = null;
@@ -1246,16 +1240,58 @@
         salawatIntervalId = setInterval(() => {
           showToastMessage(' ﷺ صلِّ على سيدنا محمد ﷺ — وادعُ للمرحوم حماده محمد اسماعيل');
         }, minutes * 60 * 1000);
-        showToastMessage(`تم ضبط التذكير كل ${minutes === 1 ? 'دقيقة' : minutes + ' دقائق'}`);
+      }
+    }
+
+    function updateSalawatChecks() {
+      const check0 = document.getElementById('remCheck0');
+      const statusEl = document.getElementById('currentTimerStatusText');
+      const inputEl = document.getElementById('customSalawatMinutesInput');
+
+      if (currentSalawatMinutes > 0) {
+        if (check0) check0.innerText = '';
+        if (inputEl) inputEl.value = currentSalawatMinutes;
+        if (statusEl) statusEl.innerText = `التذكير شغال كل ${currentSalawatMinutes} دقيقة`;
+      } else {
+        if (check0) check0.innerText = '✓';
+        if (inputEl) inputEl.value = '';
+        if (statusEl) statusEl.innerText = 'اكتب عدد الدقائق واضغط تطبيق';
+      }
+    }
+
+    function setSalawatTimer(minutes) {
+      const parsed = Number(minutes);
+      if (isNaN(parsed) || parsed < 0) {
+        showToastMessage('من فضلك أدخل رقماً صحيحاً للدقائق');
+        return;
+      }
+      currentSalawatMinutes = parsed;
+      localStorage.setItem('salawat_timer_min', String(parsed));
+      updateSalawatChecks();
+      startSalawatInterval(parsed);
+      hideAllPopups();
+
+      if (parsed > 0) {
+        showToastMessage(`تم ضبط التذكير كل ${parsed} دقيقة`);
       } else {
         showToastMessage('تم إيقاف منبّه التذكير');
       }
     }
+
+    function applyCustomSalawatTimer() {
+      const inputEl = document.getElementById('customSalawatMinutesInput');
+      if (!inputEl) return;
+      const val = parseFloat(inputEl.value);
+      if (!val || val <= 0) {
+        showToastMessage('اكتب عدد دقائق أكبر من صفر الأول');
+        return;
+      }
+      setSalawatTimer(val);
+    }
+
     updateSalawatChecks();
     if (currentSalawatMinutes > 0) {
-      salawatIntervalId = setInterval(() => {
-        showToastMessage(' ﷺ صلِّ على سيدنا محمد ﷺ — وادعُ للمرحوم حماده محمد اسماعيل');
-      }, currentSalawatMinutes * 60 * 1000);
+      startSalawatInterval(currentSalawatMinutes);
     }
 
     function copyDuaaText(text) {
