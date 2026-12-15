@@ -182,7 +182,6 @@
     .color-swatch-pair { display: inline-flex; align-items: center; gap: 4px; }
     .color-swatch { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.15); display: inline-block; }
 
-    /* القائمة المنسدلة ثابتة وواضحة بالكامل بدون قص أو تهنيج */
     .dropdown-menu {
       position: fixed;
       top: 64px;
@@ -219,7 +218,20 @@
     }
     .menu-item:last-child { border-bottom: none; }
     .menu-item:hover { background: var(--quran-bg); color: var(--primary-color); }
-    .menu-item i { color: var(--secondary-color); width: 20px; text-align: center; }
+    .menu-item i, .menu-item .mini-sebha-icon { color: var(--secondary-color); width: 22px; text-align: center; flex-shrink: 0; }
+
+    .mini-sebha-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+    }
+    .mini-sebha-icon svg {
+      width: 20px;
+      height: 20px;
+      overflow: visible;
+    }
 
     .quick-bottom-dock {
       position: fixed;
@@ -468,7 +480,9 @@
     .prayer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
     .prayer-card { background: var(--card-bg); border-radius: 14px; padding: 14px; text-align: center; border: 1.5px solid var(--border-color); }
     .prayer-card.current-prayer { border-color: var(--secondary-color); background: var(--quran-bg); }
-    .prayer-card h3 { font-size: 0.95rem; color: var(--light-text); margin-bottom: 6px; }
+    .prayer-card h3 { font-size: 0.98rem; color: var(--text-color); margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .prayer-art-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; }
+    .prayer-art-icon svg { width: 20px; height: 20px; overflow: visible; }
     .prayer-card .time { font-size: 1.28rem; font-weight: 700; color: var(--primary-color); margin-bottom: 6px; }
     .prayer-card .countdown-next { font-size: 0.78rem; color: var(--secondary-color); font-weight: 600; }
 
@@ -477,7 +491,6 @@
     .countdown-card h3 { font-size: 1rem; color: var(--primary-color); margin-bottom: 6px; }
     .countdown-timer { font-size: 0.95rem; font-weight: 700; color: var(--secondary-color); line-height: 1.5; }
 
-    /* شكل السبحة الواقعية بالخرز والشرابة */
     .sebha-stage {
       display: flex;
       flex-direction: column;
@@ -545,7 +558,6 @@
     .tally-big-btn { background: radial-gradient(circle, var(--secondary-color), var(--accent-color)); color: white; border: 4px solid var(--card-bg); width: 104px; height: 104px; border-radius: 50%; font-size: 1.08rem; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); }
     .tally-big-btn:active { transform: scale(0.95); }
 
-    /* قائمة القراء وفهرس القرآن */
     .reciter-selector-card {
       background: linear-gradient(135deg, var(--quran-bg), var(--card-bg));
       border: 1.5px solid var(--mushaf-inner-border);
@@ -667,7 +679,6 @@
     }
     .minshawi-player-box audio { width: 100%; height: 36px; border-radius: 8px; }
 
-    /* تصميم صفحة المصحف الواقعية (مصحف المدينة المنورة) */
     .mushaf-page {
       width: 100%;
       background-color: var(--mushaf-bg);
@@ -1003,10 +1014,9 @@
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
         </div>
       </div>
-      <h2 class="section-title"><i class="fa-solid fa-ring"></i> السبحة الإلكترونية الواقعية</h2>
+      <h2 class="section-title"><i class="fa-solid fa-ring"></i> السبحة الإلكترونية</h2>
 
       <div class="sebha-stage">
-        <!-- رسم سبحة حقيقية بـ 33 خرزة + حبة الإمام والشرابة -->
         <div class="beaded-misbaha-wrap" onclick="incrementSebha()" style="cursor: pointer;" title="اضغط على السبحة للتسبيح">
           <svg class="misbaha-svg" viewBox="0 0 260 270" aria-hidden="true">
             <defs>
@@ -1021,9 +1031,7 @@
                 <stop offset="100%" stop-color="#142920"/>
               </radialGradient>
             </defs>
-            <!-- خيط السبحة -->
             <circle cx="130" cy="112" r="88" fill="none" stroke="#8c6d2e" stroke-width="2.5" stroke-dasharray="4 3"/>
-            <!-- حبة الإمام والشرابة في الأسفل -->
             <path d="M123 198 L137 198 L134 218 L126 218 Z" fill="url(#beadGrad)" stroke="#5c4212" stroke-width="1"/>
             <circle cx="130" cy="222" r="5" fill="#c29b38"/>
             <path d="M130 227 L118 262 M130 227 L124 264 M130 227 L130 265 M130 227 L136 264 M130 227 L142 262" stroke="#c29b38" stroke-width="2.4" stroke-linecap="round"/>
@@ -1351,12 +1359,27 @@
     </button>
   </div>
 
-  <!-- القائمة المنسدلة -->
+  <!-- القائمة المنسدلة برسمة سبحة خرز جنب السبحة -->
   <div class="dropdown-menu" id="globalDropdown" onclick="event.stopPropagation()">
     <button class="menu-item" onclick="switchView('charity')"><i class="fa-solid fa-heart"></i> الصدقة الجارية</button>
     <button class="menu-item" onclick="switchView('prayers')"><i class="fa-solid fa-mosque"></i> مواقيت الصلاة</button>
     <button class="menu-item" onclick="switchView('countdown')"><i class="fa-solid fa-hourglass-half"></i> كم متبقي (المناسبات)</button>
-    <button class="menu-item" onclick="switchView('sebha')"><i class="fa-solid fa-circle-notch"></i> السبحة الإلكترونية</button>
+    <button class="menu-item" onclick="switchView('sebha')">
+      <span class="mini-sebha-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="12" cy="3.5" r="2" fill="currentColor"/>
+          <circle cx="17.6" cy="6.8" r="2" fill="currentColor"/>
+          <circle cx="18.2" cy="13.2" r="2" fill="currentColor"/>
+          <circle cx="15" cy="16.2" r="2" fill="currentColor"/>
+          <circle cx="9" cy="16.2" r="2" fill="currentColor"/>
+          <circle cx="5.8" cy="13.2" r="2" fill="currentColor"/>
+          <circle cx="6.4" cy="6.8" r="2" fill="currentColor"/>
+          <path d="M12 16.5 L12 22.5 M10.5 20.5 L12 22.5 L13.5 20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </span>
+      <span>السبحة الإلكترونية</span>
+    </button>
     <button class="menu-item" onclick="switchView('quran')"><i class="fa-solid fa-book-quran"></i> المصحف الشريف وفهرس القرآن</button>
     <button class="menu-item" onclick="switchView('azkar')"><i class="fa-solid fa-sun"></i> أذكار الصباح والمساء</button>
     <button class="menu-item" onclick="switchView('duaa')"><i class="fa-solid fa-hands-praying"></i> أدعية مختارة</button>
@@ -2141,6 +2164,19 @@
       box.style.display = (box.style.display === 'block') ? 'none' : 'block';
     }
 
+    function getPrayerArtSvg(prayerName) {
+      if (prayerName === 'الفجر' || prayerName === 'العشاء') {
+        return `<span class="prayer-art-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 0 0 0 14 7.5 7.5 0 0 0 9.5-4.5z" fill="#fbbf24" stroke="#d97706" stroke-width="1.2"/></svg></span>`;
+      }
+      if (prayerName === 'الشروق') {
+        return `<span class="prayer-art-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="5" fill="#f59e0b"/><path d="M4 18h16M12 4v4M6 8l2 2M18 8l-2 2" stroke="#d97706" stroke-width="1.6" stroke-linecap="round"/></svg></span>`;
+      }
+      if (prayerName === 'المغرب') {
+        return `<span class="prayer-art-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 16a5 5 0 0 1 10 0" fill="#f97316"/><path d="M3 16h18M12 5v5M6.5 9.5l2 2M17.5 9.5l-2 2" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round"/></svg></span>`;
+      }
+      return `<span class="prayer-art-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#fbbf24" stroke="#d97706" stroke-width="1.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/></svg></span>`;
+    }
+
     let globalTimings = null;
     async function fetchPrayerTimes() {
       try {
@@ -2196,7 +2232,7 @@
           const seconds = Math.floor((diff % (1000 * 60)) / 1000);
           countdownText = `متبقي: ${hours}س ${minutes}د ${seconds}ث`;
         }
-        return `<div class="prayer-card ${isCurrent ? 'current-prayer' : ''}"><h3>${p.name}</h3><div class="time">${convertTo12Hour(p.time24)}</div><div class="countdown-next">${countdownText}</div></div>`;
+        return `<div class="prayer-card ${isCurrent ? 'current-prayer' : ''}"><h3>${getPrayerArtSvg(p.name)}<span>${p.name}</span></h3><div class="time">${convertTo12Hour(p.time24)}</div><div class="countdown-next">${countdownText}</div></div>`;
       }).join('');
     }
     fetchPrayerTimes();
@@ -2232,7 +2268,6 @@
     updateDetailedCountdowns();
     setInterval(updateDetailedCountdowns, 1000);
 
-    // رسم خرز السبحة وتحديث الدورات
     function renderBeadedMisbaha(count) {
       const group = document.getElementById('misbahaBeadsGroup');
       const roundBadge = document.getElementById('misbahaRoundInfo');
