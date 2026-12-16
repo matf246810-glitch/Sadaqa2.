@@ -48,6 +48,8 @@
       --mushaf-border: #78551a;
       --mushaf-inner-border: #c59633;
       --mushaf-text: #18140e;
+      --mushaf-font-size: 1.62rem;
+      --tafsir-font-size: 1.05rem;
     }
 
     body.dark-mode {
@@ -80,6 +82,19 @@
       padding: 0 0 88px 0;
     }
 
+    body.focus-reading-mode { padding-bottom: 16px; }
+    body.focus-reading-mode .quick-bottom-dock,
+    body.focus-reading-mode .top-nav,
+    body.focus-reading-mode .reciter-selector-card,
+    body.focus-reading-mode .minshawi-player-box { display: none !important; }
+
+    .exit-focus-bar {
+      display: none;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    body.focus-reading-mode .exit-focus-bar { display: flex; }
+
     .container-main { width: 100%; max-width: 100%; margin: 0; padding: 0; }
 
     .card {
@@ -109,14 +124,14 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-color);
     }
-    .top-nav-right-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-nav-right-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .theme-toggle, .menu-toggle-btn, .palette-toggle-btn, .reminder-toggle-btn {
+    .theme-toggle, .menu-toggle-btn, .palette-toggle-btn {
       background: var(--card-bg);
       color: var(--text-color);
       border: 1.5px solid var(--border-color);
-      padding: 7px 12px;
-      font-size: 0.84rem;
+      padding: 7px 13px;
+      font-size: 0.85rem;
       border-radius: 50px;
       cursor: pointer;
       display: flex;
@@ -127,14 +142,13 @@
     }
 
     .palette-toggle-btn { background: var(--quran-bg); border-color: var(--mushaf-inner-border); color: var(--primary-color); }
-    .reminder-toggle-btn { border-color: var(--secondary-color); color: var(--secondary-color); }
 
-    .theme-toggle:hover, .menu-toggle-btn:hover, .palette-toggle-btn:hover, .reminder-toggle-btn:hover {
+    .theme-toggle:hover, .menu-toggle-btn:hover, .palette-toggle-btn:hover {
       border-color: var(--secondary-color);
       color: var(--secondary-color);
     }
 
-    .palette-popover, .reminder-popover {
+    .palette-popover {
       position: fixed;
       background: linear-gradient(180deg, var(--card-bg) 0%, var(--duaa-bg) 100%);
       border: 1.5px solid var(--mushaf-inner-border);
@@ -477,14 +491,63 @@
       gap: 10px;
     }
 
-    .prayer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
-    .prayer-card { background: var(--card-bg); border-radius: 14px; padding: 14px; text-align: center; border: 1.5px solid var(--border-color); }
+    .prayer-toolbar {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .city-select {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--mushaf-inner-border);
+      background: var(--duaa-bg);
+      color: var(--text-color);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .prayer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .prayer-card { background: var(--card-bg); border-radius: 14px; padding: 14px; text-align: center; border: 1.5px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
     .prayer-card.current-prayer { border-color: var(--secondary-color); background: var(--quran-bg); }
-    .prayer-card h3 { font-size: 0.98rem; color: var(--text-color); margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .prayer-card.prayed-done { border-color: #16a34a; background: rgba(22, 163, 74, 0.08); }
+    .prayer-card h3 { font-size: 0.98rem; color: var(--text-color); display: flex; align-items: center; justify-content: center; gap: 6px; }
     .prayer-art-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; }
     .prayer-art-icon svg { width: 20px; height: 20px; overflow: visible; }
-    .prayer-card .time { font-size: 1.28rem; font-weight: 700; color: var(--primary-color); margin-bottom: 6px; }
-    .prayer-card .countdown-next { font-size: 0.78rem; color: var(--secondary-color); font-weight: 600; }
+    .prayer-card .time { font-size: 1.26rem; font-weight: 700; color: var(--primary-color); }
+    .prayer-card .countdown-next { font-size: 0.78rem; color: var(--secondary-color); font-weight: 600; min-height: 18px; }
+
+    .pray-check-btn {
+      margin-top: 4px;
+      background: var(--duaa-bg);
+      color: var(--text-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 50px;
+      padding: 5px 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .pray-check-btn.done {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+    }
 
     .countdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .countdown-card { background: var(--card-bg); border-radius: 14px; padding: 15px; text-align: center; border: 1.5px solid var(--border-color); border-right: 5px solid var(--secondary-color); }
@@ -557,6 +620,20 @@
     .tally-small-btn { background: var(--card-bg); color: var(--text-color); border: 2px solid var(--border-color); width: 46px; height: 46px; border-radius: 50%; font-size: 0.92rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .tally-big-btn { background: radial-gradient(circle, var(--secondary-color), var(--accent-color)); color: white; border: 4px solid var(--card-bg); width: 104px; height: 104px; border-radius: 50%; font-size: 1.08rem; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); }
     .tally-big-btn:active { transform: scale(0.95); }
+
+    .continue-reading-banner {
+      background: linear-gradient(135deg, var(--quran-bg), var(--card-bg));
+      border: 1.5px solid var(--secondary-color);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: right;
+    }
 
     .reciter-selector-card {
       background: linear-gradient(135deg, var(--quran-bg), var(--card-bg));
@@ -643,6 +720,20 @@
 
     .quran-reader, .tafsir-reader { display: none; width: 100%; }
     .reader-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .reader-tools-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .font-size-btn {
+      background: var(--card-bg);
+      color: var(--primary-color);
+      border: 1.5px solid var(--mushaf-inner-border);
+      padding: 6px 11px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .font-size-btn:hover { background: var(--quran-bg); }
 
     .back-to-surahs, .tafsir-toggle-btn {
       background: var(--secondary-color);
@@ -676,8 +767,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .minshawi-player-box audio { width: 100%; height: 36px; border-radius: 8px; }
+
+    .auto-next-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--secondary-color);
+      cursor: pointer;
+      font-weight: 700;
+    }
 
     .mushaf-page {
       width: 100%;
@@ -749,7 +852,7 @@
 
     .mushaf-ayahs-box {
       font-family: 'Amiri', serif;
-      font-size: 1.62rem;
+      font-size: var(--mushaf-font-size);
       line-height: 2.75;
       color: var(--mushaf-text);
       min-height: 260px;
@@ -758,6 +861,14 @@
       padding: 6px 12px;
       margin-bottom: 16px;
       word-spacing: 2px;
+    }
+
+    .tafsir-content-box {
+      font-family: 'Cairo', sans-serif !important;
+      font-size: var(--tafsir-font-size) !important;
+      line-height: 2.05 !important;
+      text-align: right !important;
+      text-align-last: right !important;
     }
 
     .mushaf-bottom-footer {
@@ -820,10 +931,10 @@
       background: var(--card-bg);
       color: var(--text-color);
       border: 1.5px solid var(--border-color);
-      padding: 7px 16px;
+      padding: 7px 15px;
       border-radius: 50px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -904,7 +1015,6 @@
       <div class="top-nav">
         <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
-          <button class="reminder-toggle-btn" onclick="toggleReminderPopover(event)">🔔 تذكير</button>
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
         </div>
@@ -975,13 +1085,27 @@
       <div class="top-nav">
         <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn2"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
-          <button class="reminder-toggle-btn" onclick="toggleReminderPopover(event)">🔔 تذكير</button>
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
         </div>
       </div>
       <h2 class="section-title"><i class="fa-solid fa-clock"></i> مواقيت الصلاة اليوم</h2>
-      <div class="text-frame-box" id="location-text" style="color: var(--light-text); font-size: 0.9rem;"></div>
+
+      <div class="prayer-toolbar">
+        <div id="location-text" style="color: var(--light-text); font-size: 0.88rem; font-weight: 700;"></div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span id="dailyPraySummaryBadge" style="font-size: 0.8rem; font-weight: 700; color: var(--primary-color); background: var(--quran-bg); padding: 4px 10px; border-radius: 50px;">صلوات اليوم: ٠ / ٥</span>
+          <select id="prayerCitySelect" class="city-select" onchange="changePrayerCity(this.value)">
+            <option value="Damietta">دمياط الجديدة</option>
+            <option value="Cairo">القاهرة</option>
+            <option value="Alexandria">الإسكندرية</option>
+            <option value="Mansoura">المنصورة</option>
+            <option value="Giza">الجيزة</option>
+            <option value="Tanta">طنطا</option>
+          </select>
+        </div>
+      </div>
+
       <div class="prayer-grid" id="prayer-grid"></div>
     </div>
 
@@ -990,7 +1114,6 @@
       <div class="top-nav">
         <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn3"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
-          <button class="reminder-toggle-btn" onclick="toggleReminderPopover(event)">🔔 تذكير</button>
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
         </div>
@@ -1009,7 +1132,6 @@
       <div class="top-nav">
         <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn4"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
-          <button class="reminder-toggle-btn" onclick="toggleReminderPopover(event)">🔔 تذكير</button>
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
         </div>
@@ -1074,7 +1196,6 @@
       <div class="top-nav">
         <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn5"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
-          <button class="reminder-toggle-btn" onclick="toggleReminderPopover(event)">🔔 تذكير</button>
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
         </div>
@@ -1082,6 +1203,14 @@
 
       <div id="surahSelectionView">
         <h2 class="section-title"><i class="fa-solid fa-book-quran"></i> المصحف الشريف وفهرس السور والتفسير</h2>
+
+        <div class="continue-reading-banner" id="continueReadingBanner">
+          <div>
+            <div style="font-size: 0.78rem; color: var(--secondary-color); font-weight: 700;">🔖 متابعة القراءة من حيث توقفت</div>
+            <div id="continueReadingText" style="font-size: 0.9rem; font-weight: 700; color: var(--primary-color);"></div>
+          </div>
+          <button type="button" class="back-to-surahs" onclick="resumeSavedReading()"><i class="fa-solid fa-book-open"></i> متابعة الآن</button>
+        </div>
 
         <div class="reciter-selector-card">
           <label for="reciterSelectMain" class="reciter-selector-label">
@@ -1121,9 +1250,18 @@
       </div>
 
       <div id="quranReaderView" class="quran-reader">
+        <div class="exit-focus-bar">
+          <button type="button" class="font-size-btn" onclick="toggleFocusReadingMode()"><i class="fa-solid fa-eye"></i> إظهار القوائم</button>
+        </div>
+
         <div class="reader-controls">
           <button class="back-to-surahs" onclick="backToSurahList()"><i class="fa-solid fa-arrow-right"></i> فهرس القرآن</button>
-          <button class="tafsir-toggle-btn" onclick="openTafsirPage()"><i class="fa-solid fa-book-open-reader"></i> التفسير الميسر</button>
+          <div class="reader-tools-group">
+            <button type="button" class="font-size-btn" onclick="adjustReadingFont(-0.14, 'quran')" title="تصغير الخط">A-</button>
+            <button type="button" class="font-size-btn" onclick="adjustReadingFont(0.14, 'quran')" title="تكبير الخط">A+</button>
+            <button type="button" class="font-size-btn" onclick="toggleFocusReadingMode()" title="وضع القراءة الهادئ"><i class="fa-solid fa-expand"></i></button>
+            <button class="tafsir-toggle-btn" onclick="openTafsirPage()"><i class="fa-solid fa-book-open-reader"></i> التفسير</button>
+          </div>
         </div>
 
         <div class="reciter-selector-card" style="padding: 9px 12px;">
@@ -1146,6 +1284,10 @@
         <div class="minshawi-player-box">
           <div class="minshawi-player-title">
             <span id="minshawiAudioLabel">🎧 تلاوة السورة</span>
+            <label class="auto-next-label">
+              <input type="checkbox" id="autoNextSurahCheckbox" onchange="toggleAutoNextSurah(this.checked)">
+              <span>تشغيل السورة التالية</span>
+            </label>
           </div>
           <audio id="minshawiSurahAudio" controls preload="metadata"></audio>
         </div>
@@ -1185,7 +1327,11 @@
 
       <div id="tafsirReaderView" class="tafsir-reader">
         <div class="reader-controls">
-          <button class="back-to-surahs" onclick="backToQuranReader()"><i class="fa-solid fa-arrow-right"></i> العودة لصفحة المصحف</button>
+          <button class="back-to-surahs" onclick="backToQuranReader()"><i class="fa-solid fa-arrow-right"></i> العودة للمصحف</button>
+          <div class="reader-tools-group">
+            <button type="button" class="font-size-btn" onclick="adjustReadingFont(-0.1, 'tafsir')" title="تصغير خط التفسير">A-</button>
+            <button type="button" class="font-size-btn" onclick="adjustReadingFont(0.1, 'tafsir')" title="تكبير خط التفسير">A+</button>
+          </div>
         </div>
 
         <div class="mushaf-page" id="tafsirMushafPage">
@@ -1200,7 +1346,7 @@
               <div class="mushaf-surah-title" id="tafsirSurahTitle">تفسير السورة</div>
             </div>
 
-            <div class="mushaf-ayahs-box" id="tafsirContentText" style="font-family: 'Cairo', sans-serif; font-size: 1.05rem; line-height: 2.05; text-align: right; text-align-last: right;">
+            <div class="mushaf-ayahs-box tafsir-content-box" id="tafsirContentText">
               جاري تحميل التفسير الميسر...
             </div>
           </div>
@@ -1220,20 +1366,21 @@
       </div>
     </div>
 
-    <!-- ================= 6. أذكار الصباح والمساء الكاملة ================= -->
+    <!-- ================= 6. الأذكار والأدعية المتنوعة ================= -->
     <div class="card" id="viewAzkar">
       <div class="top-nav">
         <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn8"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
-          <button class="reminder-toggle-btn" onclick="toggleReminderPopover(event)">🔔 تذكير</button>
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
         </div>
       </div>
-      <h2 class="section-title"><i class="fa-solid fa-sun"></i> أذكار الصباح والمساء الكاملة</h2>
+      <h2 class="section-title"><i class="fa-solid fa-sun"></i> الأذكار وأدعية المتوفى</h2>
       <div class="azkar-tabs-row">
         <button type="button" class="azkar-tab-btn active" id="tabMorning" onclick="switchAzkarCategory('morning')">أذكار الصباح</button>
         <button type="button" class="azkar-tab-btn" id="tabEvening" onclick="switchAzkarCategory('evening')">أذكار المساء</button>
+        <button type="button" class="azkar-tab-btn" id="tabAfterPray" onclick="switchAzkarCategory('afterPray')">أذكار بعد الصلاة</button>
+        <button type="button" class="azkar-tab-btn" id="tabDeceasedDuaa" onclick="switchAzkarCategory('deceasedDuaa')">أدعية للمتوفى</button>
       </div>
       <div class="duaa-list" id="morningEveningAzkarContainer"></div>
     </div>
@@ -1243,7 +1390,6 @@
       <div class="top-nav">
         <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn6"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
-          <button class="reminder-toggle-btn" onclick="toggleReminderPopover(event)">🔔 تذكير</button>
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
         </div>
@@ -1293,7 +1439,6 @@
       <div class="top-nav">
         <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn7"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
-          <button class="reminder-toggle-btn" onclick="toggleReminderPopover(event)">🔔 تذكير</button>
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
         </div>
@@ -1304,7 +1449,7 @@
 
   </div>
 
-  <!-- شريط التنقل السفلي السريع -->
+  <!-- شريط التنقل السفلي السريع بأيقونة سبحة خرز موحدة -->
   <nav class="quick-bottom-dock" aria-label="تنقل سريع">
     <button type="button" class="dock-nav-btn active-dock" data-dock="charity" onclick="switchView('charity')">
       <i class="fa-solid fa-heart"></i><span>الصدقة</span>
@@ -1316,27 +1461,25 @@
       <i class="fa-solid fa-sun"></i><span>الأذكار</span>
     </button>
     <button type="button" class="dock-nav-btn" data-dock="sebha" onclick="switchView('sebha')">
-      <i class="fa-solid fa-circle-notch"></i><span>السبحة</span>
+      <span class="mini-sebha-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="12" cy="3.5" r="2" fill="currentColor"/>
+          <circle cx="17.6" cy="6.8" r="2" fill="currentColor"/>
+          <circle cx="18.2" cy="13.2" r="2" fill="currentColor"/>
+          <circle cx="15" cy="16.2" r="2" fill="currentColor"/>
+          <circle cx="9" cy="16.2" r="2" fill="currentColor"/>
+          <circle cx="5.8" cy="13.2" r="2" fill="currentColor"/>
+          <circle cx="6.4" cy="6.8" r="2" fill="currentColor"/>
+          <path d="M12 16.5 L12 22.5 M10.5 20.5 L12 22.5 L13.5 20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </span>
+      <span>السبحة</span>
     </button>
     <button type="button" class="dock-nav-btn" data-dock="prayers" onclick="switchView('prayers')">
       <i class="fa-solid fa-mosque"></i><span>الصلاة</span>
     </button>
   </nav>
-
-  <!-- قائمة اختيار تايمر التذكير بالصلاة على النبي -->
-  <div class="reminder-popover" id="reminderPopover" onclick="event.stopPropagation()">
-    <div class="palette-popover-title">🔔 تايمر التذكير بالصلاة على النبي ﷺ</div>
-    <div style="display: flex; gap: 6px; align-items: center; margin-top: 4px;">
-      <input type="number" id="customSalawatMinutesInput" min="0.1" step="any" placeholder="عدد الدقائق"
-        style="flex: 1; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-family: 'Cairo', sans-serif; font-size: 0.88rem; outline: none;">
-      <button type="button" class="duaa-action-btn" onclick="applyCustomSalawatTimer()">تطبيق</button>
-    </div>
-    <button type="button" class="color-option-btn" onclick="setSalawatTimer(0)">
-      <span>إيقاف التذكير</span>
-      <span id="remCheck0"></span>
-    </button>
-    <div id="currentTimerStatusText" style="font-size: 0.78rem; color: var(--light-text); text-align: center;"></div>
-  </div>
 
   <!-- قائمة اختيار ألوان واجهة الموقع -->
   <div class="palette-popover" id="colorPalettePopover" onclick="event.stopPropagation()">
@@ -1381,7 +1524,7 @@
       <span>السبحة الإلكترونية</span>
     </button>
     <button class="menu-item" onclick="switchView('quran')"><i class="fa-solid fa-book-quran"></i> المصحف الشريف وفهرس القرآن</button>
-    <button class="menu-item" onclick="switchView('azkar')"><i class="fa-solid fa-sun"></i> أذكار الصباح والمساء</button>
+    <button class="menu-item" onclick="switchView('azkar')"><i class="fa-solid fa-sun"></i> الأذكار وأدعية المتوفى</button>
     <button class="menu-item" onclick="switchView('duaa')"><i class="fa-solid fa-hands-praying"></i> أدعية مختارة</button>
     <button class="menu-item" onclick="switchView('hadith')"><i class="fa-solid fa-book-open"></i> الأحاديث النبوية</button>
   </div>
@@ -1470,26 +1613,11 @@
       if (menu) menu.style.display = 'none';
       const popover = document.getElementById('colorPalettePopover');
       if (popover) popover.style.display = 'none';
-      const rem = document.getElementById('reminderPopover');
-      if (rem) rem.style.display = 'none';
     }
 
     function togglePalette(event) {
       event.stopPropagation();
       const target = document.getElementById('colorPalettePopover');
-      const wasOpen = target.style.display === 'flex';
-      hideAllPopups();
-      if (!wasOpen) {
-        const rect = event.currentTarget.getBoundingClientRect();
-        target.style.display = 'flex';
-        target.style.top = (rect.bottom + 8) + 'px';
-        target.style.left = Math.max(12, Math.min(rect.right - 245, window.innerWidth - 257)) + 'px';
-      }
-    }
-
-    function toggleReminderPopover(event) {
-      event.stopPropagation();
-      const target = document.getElementById('reminderPopover');
       const wasOpen = target.style.display === 'flex';
       hideAllPopups();
       if (!wasOpen) {
@@ -1526,6 +1654,9 @@
     }
 
     function switchView(viewName) {
+      if (viewName !== 'quran') {
+        document.body.classList.remove('focus-reading-mode');
+      }
       document.querySelectorAll('.card').forEach(card => card.classList.remove('active-view'));
       const targetCard = document.getElementById('view' + viewName.charAt(0).toUpperCase() + viewName.slice(1));
       if (targetCard) targetCard.classList.add('active-view');
@@ -1534,6 +1665,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (viewName === 'quran') {
         backToSurahList();
+        renderContinueReadingBanner();
       } else {
         const sAudio = document.getElementById('minshawiSurahAudio');
         if (sAudio) sAudio.pause();
@@ -1548,73 +1680,7 @@
       clearTimeout(toast._hideTimer);
       toast._hideTimer = setTimeout(() => {
         toast.style.display = 'none';
-      }, 4500);
-    }
-
-    let salawatIntervalId = null;
-    let currentSalawatMinutes = parseFloat(localStorage.getItem('salawat_timer_min') || '0');
-
-    function startSalawatInterval(minutes) {
-      if (salawatIntervalId) {
-        clearInterval(salawatIntervalId);
-        salawatIntervalId = null;
-      }
-      if (minutes > 0) {
-        salawatIntervalId = setInterval(() => {
-          showToastMessage('اللهم صل وسلم على سيدنا محمد — وادعُ للمرحوم حماده محمد اسماعيل');
-        }, minutes * 60 * 1000);
-      }
-    }
-
-    function updateSalawatChecks() {
-      const check0 = document.getElementById('remCheck0');
-      const statusEl = document.getElementById('currentTimerStatusText');
-      const inputEl = document.getElementById('customSalawatMinutesInput');
-
-      if (currentSalawatMinutes > 0) {
-        if (check0) check0.innerText = '';
-        if (inputEl) inputEl.value = currentSalawatMinutes;
-        if (statusEl) statusEl.innerText = `التذكير شغال كل ${currentSalawatMinutes} دقيقة`;
-      } else {
-        if (check0) check0.innerText = '✓';
-        if (inputEl) inputEl.value = '';
-        if (statusEl) statusEl.innerText = 'اكتب عدد الدقائق واضغط تطبيق';
-      }
-    }
-
-    function setSalawatTimer(minutes) {
-      const parsed = Number(minutes);
-      if (isNaN(parsed) || parsed < 0) {
-        showToastMessage('من فضلك أدخل رقماً صحيحاً للدقائق');
-        return;
-      }
-      currentSalawatMinutes = parsed;
-      localStorage.setItem('salawat_timer_min', String(parsed));
-      updateSalawatChecks();
-      startSalawatInterval(parsed);
-      hideAllPopups();
-
-      if (parsed > 0) {
-        showToastMessage(`تم ضبط التذكير كل ${parsed} دقيقة`);
-      } else {
-        showToastMessage('تم إيقاف منبّه التذكير');
-      }
-    }
-
-    function applyCustomSalawatTimer() {
-      const inputEl = document.getElementById('customSalawatMinutesInput');
-      if (!inputEl) return;
-      const val = parseFloat(inputEl.value);
-      if (!val || val <= 0) {
-        showToastMessage('اكتب عدد دقائق أكبر من صفر الأول');
-        return;
-      }
-      setSalawatTimer(val);
-    }
-
-    updateSalawatChecks();
-    if (currentSalawatMinutes > 0) {
-      startSalawatInterval(currentSalawatMinutes);
+      }, 3500);
     }
 
     function copyDuaaText(text) {
@@ -1749,7 +1815,7 @@
       }, 'image/png');
     }
 
-    // أذكار الصباح والمساء الكاملة
+    // الأذكار وأدعية المتوفى
     const azkarData = {
       morning: [
         { text: 'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.', count: 1 },
@@ -1785,19 +1851,38 @@
         { text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.', count: 10 },
         { text: 'أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.', count: 3 },
         { text: 'اللهم صل وسلم على نبينا محمد.', count: 10 }
+      ],
+      afterPray: [
+        { text: 'أستغفر الله، أستغفر الله، أستغفر الله. اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.', count: 1 },
+        { text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد.', count: 1 },
+        { text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، لا حول ولا قوة إلا بالله، لا إله إلا الله، ولا نعبد إلا إياه، له النعمة وله الفضل وله الثناء الحسن.', count: 1 },
+        { text: 'سبحان الله (٣٣) والحمد لله (٣٣) والله أكبر (٣٣)، ثم تمام المائة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.', count: 1 },
+        { text: 'اللهم إني أعوذ بك من الجبن، وأعوذ بك من البخل، وأعوذ بك من أن أرد إلى أرذل العمر، وأعوذ بك من فتنة الدنيا وعذاب القبر.', count: 1 },
+        { text: 'اللهم أعني على ذكرك، وشكرك، وحسن عبادتك.', count: 1 }
+      ],
+      deceasedDuaa: [
+        { text: 'اللهم اغفر لحماده محمد اسماعيل وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله، واغسله بالماء والثلج والبرد.', count: 1 },
+        { text: 'اللهم نقه من الذنوب والخطايا كما ينقى الثوب الأبيض من الدنس، وأبدله داراً خيراً من داره، وأهلاً خيراً من أهله.', count: 1 },
+        { text: 'اللهم اجعل قبره روضة من رياض الجنة ولا تجعله حفرة من حفر النار، وآنس وحشته وارحم غربته.', count: 1 },
+        { text: 'اللهم ارحمه فوق الأرض وتحت الأرض ويوم العرض عليك، واجعل القرآن شفيعاً له يوم القيامة.', count: 1 },
+        { text: 'اللهم ارزقه الفردوس الأعلى من الجنة بغير حساب ولا سابقة عذاب، واجمعنا به في مستقر رحمتك.', count: 1 }
       ]
     };
 
     let activeAzkarCat = 'morning';
     let azkarRemaining = {
       morning: azkarData.morning.map(x => x.count),
-      evening: azkarData.evening.map(x => x.count)
+      evening: azkarData.evening.map(x => x.count),
+      afterPray: azkarData.afterPray.map(x => x.count),
+      deceasedDuaa: azkarData.deceasedDuaa.map(x => x.count)
     };
 
     function switchAzkarCategory(cat) {
       activeAzkarCat = cat;
       document.getElementById('tabMorning').classList.toggle('active', cat === 'morning');
       document.getElementById('tabEvening').classList.toggle('active', cat === 'evening');
+      document.getElementById('tabAfterPray').classList.toggle('active', cat === 'afterPray');
+      document.getElementById('tabDeceasedDuaa').classList.toggle('active', cat === 'deceasedDuaa');
       renderAzkarCards();
     }
 
@@ -1811,7 +1896,7 @@
     function renderAzkarCards() {
       const container = document.getElementById('morningEveningAzkarContainer');
       if (!container) return;
-      const list = azkarData[activeAzkarCat];
+      const list = azkarData[activeAzkarCat] || [];
       container.innerHTML = list.map((item, idx) => {
         const rem = azkarRemaining[activeAzkarCat][idx];
         const done = rem === 0;
@@ -1820,7 +1905,7 @@
             <div style="font-size: 0.96rem; line-height: 1.8;">${item.text}</div>
             <div class="zekr-card-footer">
               <span style="color: var(--light-text);">المس البطاقة للعد</span>
-              <span class="zekr-badge-count">${done ? 'تم الذكر ✓' : 'المتبقي: ' + rem + ' / ' + item.count}</span>
+              <span class="zekr-badge-count">${done ? 'تم ✓' : 'المتبقي: ' + rem + ' / ' + item.count}</span>
             </div>
           </div>
         `;
@@ -1909,6 +1994,82 @@
       showToastMessage(`تم اختيار القارئ: ${reciter.name}`);
     }
 
+    let autoNextSurahEnabled = localStorage.getItem('auto_next_surah') === 'true';
+    const autoNextCb = document.getElementById('autoNextSurahCheckbox');
+    if (autoNextCb) autoNextCb.checked = autoNextSurahEnabled;
+
+    function toggleAutoNextSurah(checked) {
+      autoNextSurahEnabled = Boolean(checked);
+      localStorage.setItem('auto_next_surah', String(autoNextSurahEnabled));
+    }
+
+    document.getElementById('minshawiSurahAudio')?.addEventListener('ended', () => {
+      if (!autoNextSurahEnabled || !allQuranSurahs.length) return;
+      const nextNum = currentActiveSurahNum < 114 ? currentActiveSurahNum + 1 : 1;
+      const nextSurah = allQuranSurahs.find(s => s.number === nextNum);
+      if (nextSurah) {
+        loadSurahContent(nextSurah.number, nextSurah.name, true);
+      }
+    });
+
+    let quranFontRem = parseFloat(localStorage.getItem('mushaf_font_rem') || '1.62');
+    let tafsirFontRem = parseFloat(localStorage.getItem('tafsir_font_rem') || '1.05');
+
+    function applyReadingFonts() {
+      document.documentElement.style.setProperty('--mushaf-font-size', `${quranFontRem}rem`);
+      document.documentElement.style.setProperty('--tafsir-font-size', `${tafsirFontRem}rem`);
+    }
+    applyReadingFonts();
+
+    function adjustReadingFont(delta, target) {
+      if (target === 'quran') {
+        quranFontRem = Math.max(1.15, Math.min(2.5, Number((quranFontRem + delta).toFixed(2))));
+        localStorage.setItem('mushaf_font_rem', String(quranFontRem));
+      } else {
+        tafsirFontRem = Math.max(0.85, Math.min(1.65, Number((tafsirFontRem + delta).toFixed(2))));
+        localStorage.setItem('tafsir_font_rem', String(tafsirFontRem));
+      }
+      applyReadingFonts();
+    }
+
+    function toggleFocusReadingMode() {
+      document.body.classList.toggle('focus-reading-mode');
+    }
+
+    function saveReadingBookmark(surahNum, surahName, pageIdx, mushafPageNum) {
+      localStorage.setItem('quran_last_bookmark', JSON.stringify({
+        surahNum,
+        surahName,
+        pageIdx,
+        mushafPageNum
+      }));
+    }
+
+    function renderContinueReadingBanner() {
+      const banner = document.getElementById('continueReadingBanner');
+      const txt = document.getElementById('continueReadingText');
+      if (!banner || !txt) return;
+      try {
+        const raw = localStorage.getItem('quran_last_bookmark');
+        if (!raw) { banner.style.display = 'none'; return; }
+        const bm = JSON.parse(raw);
+        if (!bm || !bm.surahNum) { banner.style.display = 'none'; return; }
+        txt.innerText = `${bm.surahName} — صفحة المصحف ${toArabicIndicDigits(bm.mushafPageNum || 1)}`;
+        banner.style.display = 'flex';
+      } catch (_) {
+        banner.style.display = 'none';
+      }
+    }
+
+    async function resumeSavedReading() {
+      try {
+        const raw = localStorage.getItem('quran_last_bookmark');
+        if (!raw) return;
+        const bm = JSON.parse(raw);
+        await loadSurahContent(bm.surahNum, bm.surahName, false, bm.pageIdx || 0);
+      } catch (_) {}
+    }
+
     function toArabicIndicDigits(num) {
       return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
     }
@@ -1978,6 +2139,7 @@
       }
     }
     loadSurahList();
+    renderContinueReadingBanner();
 
     let currentActiveSurahNum = 1;
     let currentActiveSurahName = 'سورة الفاتحة';
@@ -2019,6 +2181,7 @@
       document.getElementById('quranPageIndicator').innerText = `صفحة المصحف ${toArabicIndicDigits(currentObj.mushafPageNum)} (${toArabicIndicDigits(safeIdx + 1)} / ${toArabicIndicDigits(total)})`;
       document.getElementById('prevQuranPageBtn').disabled = (safeIdx === 0);
       document.getElementById('nextQuranPageBtn').disabled = (safeIdx >= total - 1);
+      saveReadingBookmark(currentActiveSurahNum, currentActiveSurahName, safeIdx, currentObj.mushafPageNum);
     }
 
     function changeQuranPage(delta) {
@@ -2029,10 +2192,10 @@
       }
     }
 
-    async function loadSurahContent(surahNum, surahName) {
+    async function loadSurahContent(surahNum, surahName, autoPlay = false, initialPageIdx = 0) {
       currentActiveSurahNum = surahNum;
       currentActiveSurahName = surahName;
-      currentQuranPageIndex = 0;
+      currentQuranPageIndex = initialPageIdx;
 
       const radio = document.getElementById('quranRadioAudio');
       if (radio) radio.pause();
@@ -2043,6 +2206,7 @@
       if (audioEl) {
         audioEl.src = getReciterSurahUrl(surahNum);
         audioEl.load();
+        if (autoPlay) audioEl.play().catch(() => {});
       }
       if (labelEl) {
         labelEl.innerText = `🎧 ${surahName} — بصوت ${reciter.name}`;
@@ -2128,11 +2292,13 @@
     }
 
     function backToSurahList() {
+      document.body.classList.remove('focus-reading-mode');
       const sAudio = document.getElementById('minshawiSurahAudio');
       if (sAudio) sAudio.pause();
       document.getElementById('quranReaderView').style.display = 'none';
       document.getElementById('tafsirReaderView').style.display = 'none';
       document.getElementById('surahSelectionView').style.display = 'block';
+      renderContinueReadingBanner();
     }
 
     function updateDeathCounter() {
@@ -2177,14 +2343,65 @@
       return `<span class="prayer-art-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#fbbf24" stroke="#d97706" stroke-width="1.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/></svg></span>`;
     }
 
+    const prayerCityLabels = {
+      Damietta: 'دمياط الجديدة، مصر',
+      Cairo: 'القاهرة، مصر',
+      Alexandria: 'الإسكندرية، مصر',
+      Mansoura: 'المنصورة، مصر',
+      Giza: 'الجيزة، مصر',
+      Tanta: 'طنطا، مصر'
+    };
+
+    let selectedPrayerCity = localStorage.getItem('prayer_city_key') || 'Damietta';
+    if (!prayerCityLabels[selectedPrayerCity]) selectedPrayerCity = 'Damietta';
+    const citySelEl = document.getElementById('prayerCitySelect');
+    if (citySelEl) citySelEl.value = selectedPrayerCity;
+
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getTodayPrayedMap() {
+      const todayKey = getTodayDateKey();
+      try {
+        const raw = localStorage.getItem('daily_prayed_tracker');
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (parsed.date !== todayKey) return {};
+        return parsed.prayed || {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function togglePrayerDone(prayerName) {
+      const todayKey = getTodayDateKey();
+      const current = getTodayPrayedMap();
+      current[prayerName] = !current[prayerName];
+      localStorage.setItem('daily_prayed_tracker', JSON.stringify({
+        date: todayKey,
+        prayed: current
+      }));
+      renderPrayersAndCountdowns();
+    }
+
+    function changePrayerCity(cityKey) {
+      if (!prayerCityLabels[cityKey]) return;
+      selectedPrayerCity = cityKey;
+      localStorage.setItem('prayer_city_key', cityKey);
+      fetchPrayerTimes();
+    }
+
     let globalTimings = null;
     async function fetchPrayerTimes() {
       try {
-        const response = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Damietta&country=Egypt&method=5');
+        const response = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(selectedPrayerCity)}&country=Egypt&method=5`);
         const data = await response.json();
         if (data.code === 200) {
           globalTimings = data.data.timings;
-          document.getElementById('location-text').innerHTML = `<i class="fa-solid fa-location-dot"></i> الموقع: دمياط الجديدة، مصر`;
+          const cityLabel = prayerCityLabels[selectedPrayerCity] || 'دمياط الجديدة، مصر';
+          document.getElementById('location-text').innerHTML = `<i class="fa-solid fa-location-dot"></i> الموقع: ${cityLabel}`;
           renderPrayersAndCountdowns();
         }
       } catch (error) {
@@ -2204,13 +2421,20 @@
     function renderPrayersAndCountdowns() {
       if (!globalTimings) return;
       const prayersMap = [
-        { name: "الفجر", time24: globalTimings.Fajr },
-        { name: "الشروق", time24: globalTimings.Sunrise },
-        { name: "الظهر", time24: globalTimings.Dhuhr },
-        { name: "العصر", time24: globalTimings.Asr },
-        { name: "المغرب", time24: globalTimings.Maghrib },
-        { name: "العشاء", time24: globalTimings.Isha }
+        { name: "الفجر", time24: globalTimings.Fajr, countable: true },
+        { name: "الشروق", time24: globalTimings.Sunrise, countable: false },
+        { name: "الظهر", time24: globalTimings.Dhuhr, countable: true },
+        { name: "العصر", time24: globalTimings.Asr, countable: true },
+        { name: "المغرب", time24: globalTimings.Maghrib, countable: true },
+        { name: "العشاء", time24: globalTimings.Isha, countable: true }
       ];
+      const prayedMap = getTodayPrayedMap();
+      const doneCount = prayersMap.filter(p => p.countable && prayedMap[p.name]).length;
+      const summaryBadge = document.getElementById('dailyPraySummaryBadge');
+      if (summaryBadge) {
+        summaryBadge.innerText = `صلوات اليوم: ${toArabicIndicDigits(doneCount)} / ٥`;
+      }
+
       const now = new Date();
       let nextPrayerIndex = -1, minDiff = Infinity;
       const prayersListWithDates = prayersMap.map((p, idx) => {
@@ -2224,6 +2448,7 @@
       });
       document.getElementById('prayer-grid').innerHTML = prayersMap.map((p, idx) => {
         const isCurrent = (idx === nextPrayerIndex);
+        const isPrayed = Boolean(p.countable && prayedMap[p.name]);
         let countdownText = "قادمة";
         if (isCurrent) {
           const diff = prayersListWithDates[idx].diff;
@@ -2232,7 +2457,10 @@
           const seconds = Math.floor((diff % (1000 * 60)) / 1000);
           countdownText = `متبقي: ${hours}س ${minutes}د ${seconds}ث`;
         }
-        return `<div class="prayer-card ${isCurrent ? 'current-prayer' : ''}"><h3>${getPrayerArtSvg(p.name)}<span>${p.name}</span></h3><div class="time">${convertTo12Hour(p.time24)}</div><div class="countdown-next">${countdownText}</div></div>`;
+        const checkActionHtml = p.countable
+          ? `<button type="button" class="pray-check-btn ${isPrayed ? 'done' : ''}" onclick="togglePrayerDone('${p.name}')">${isPrayed ? '✓ تمت الصلاة' : 'تحديد كتمت'}</button>`
+          : '';
+        return `<div class="prayer-card ${isCurrent ? 'current-prayer' : ''} ${isPrayed ? 'prayed-done' : ''}"><h3>${getPrayerArtSvg(p.name)}<span>${p.name}</span>${isPrayed ? '<span style="color:#16a34a;">✓</span>' : ''}</h3><div class="time">${convertTo12Hour(p.time24)}</div><div class="countdown-next">${countdownText}</div>${checkActionHtml}</div>`;
       }).join('');
     }
     fetchPrayerTimes();
