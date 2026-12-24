@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-version="Update 3 - Performance Optimization">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --bg-color: #eef4ec;
@@ -1469,6 +1469,37 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card button{transition:none}}
 
 </style>
+
+  <!-- Update 3: تحسين سلاسة التنقل وتقليل تكلفة الرسم -->
+  <style id="sakina-performance-update-3">
+    /* لا نفرض انتقالات على كل عناصر الصفحة؛ نقتصر على العناصر التفاعلية */
+    button, a, input, select, textarea {
+      transition: background-color .14s ease, color .14s ease,
+                  border-color .14s ease, transform .14s ease;
+    }
+    /* تبديل الأقسام بدون حركة دخول ثقيلة */
+    .card.active-view { animation: none !important; }
+    /* تقليل تكلفة تأثيرات الزجاج والظلال أثناء التمرير */
+    .special-wish-frame, .text-frame-box, .daily-duaa-box {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: 0 5px 16px rgba(21,42,59,.06) !important;
+    }
+    .quick-bottom-dock {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: 0 -4px 14px rgba(0,0,0,.12) !important;
+    }
+    .card button:not(:disabled):hover {
+      transform: none !important;
+      filter: none !important;
+    }
+    html { scroll-behavior: auto !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+
 </head><body onclick="closePopupsOnClickOutside(event)">
 
   <!-- شاشة ترحيب هادية (3 ثواني أو بلمسة) -->
@@ -2327,7 +2358,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       });
       const menu = document.getElementById("globalDropdown");
       if (menu) menu.style.display = "none";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
       if (viewName === "prayers") fetchPrayerTimes();
       if (viewName === "quran") initQuranIndexOnce();
     }
