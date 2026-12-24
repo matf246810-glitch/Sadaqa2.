@@ -1145,7 +1145,277 @@
     }
 
     .footer { margin-top: 16px; font-size: 0.88rem; color: var(--light-text); background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px 16px; }
-  </style>
+  
+
+/* =========================================================
+   SAKINA PREMIUM REDESIGN — visual layer only
+   Keeps the original sections, IDs, scripts and interactions.
+   ========================================================= */
+:root {
+  --bg-color: #f3f1eb;
+  --bg-glow-1: rgba(190, 153, 83, .13);
+  --bg-glow-2: rgba(21, 43, 59, .08);
+  --card-bg: #fffefa;
+  --primary-color: #173247;
+  --secondary-color: #b89555;
+  --accent-color: #a87935;
+  --text-color: #253746;
+  --light-text: #788692;
+  --border-color: #e6dfd1;
+  --quran-bg: #f5f0e5;
+  --duaa-bg: #f8f5ed;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 4%, rgba(190,153,83,.13), transparent 30rem),
+    radial-gradient(ellipse at 90% 24%, rgba(23,50,71,.08), transparent 34rem),
+    #f3f1eb !important;
+  color: #253746;
+  padding-bottom: 104px;
+}
+.container-main {
+  width: min(100% - 28px, 1060px) !important;
+  margin: 24px auto 0 !important;
+}
+.container-main .card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,254,250,.96) !important;
+  border: 1px solid rgba(184,149,85,.22) !important;
+  border-radius: 30px !important;
+  box-shadow: 0 22px 70px rgba(25,42,52,.09), 0 3px 12px rgba(25,42,52,.035) !important;
+  padding: clamp(16px, 3.4vw, 34px) !important;
+}
+.container-main .card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, #b89555 22%, #e0c88f 50%, #b89555 78%, transparent);
+  opacity: .9;
+  pointer-events: none;
+}
+.top-nav {
+  position: relative;
+  z-index: 5;
+  padding: 8px 0 18px !important;
+  border-bottom: 1px solid rgba(184,149,85,.18);
+  margin-bottom: 22px !important;
+}
+.theme-toggle, .palette-toggle-btn, .menu-toggle-btn {
+  border-radius: 999px !important;
+  border: 1px solid rgba(184,149,85,.35) !important;
+  box-shadow: 0 5px 16px rgba(23,50,71,.06) !important;
+  font-weight: 700 !important;
+}
+.special-wish-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(213,184,123,.55) !important;
+  border-radius: 22px !important;
+  padding: 23px clamp(16px,4vw,34px) !important;
+  margin: 8px auto 20px !important;
+  max-width: 850px;
+  color: #f8f4e9 !important;
+  background: radial-gradient(circle at 85% 10%, rgba(196,164,101,.2), transparent 15rem), linear-gradient(135deg,#102638,#1d3b4e 58%,#132b3b) !important;
+  box-shadow: 0 16px 34px rgba(16,38,56,.16), inset 0 1px rgba(255,255,255,.08) !important;
+  line-height: 2.05 !important;
+  font-family: 'Amiri', serif !important;
+  font-size: clamp(1.12rem,2.4vw,1.42rem) !important;
+}
+.special-wish-frame::after {
+  content: "۞";
+  position: absolute;
+  left: 15px;
+  bottom: -34px;
+  color: rgba(220,190,128,.12);
+  font-size: 8rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.special-wish-badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  color: #e4c98e !important;
+  background: rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(228,201,142,.28) !important;
+  border-radius: 999px !important;
+  padding: 5px 14px !important;
+  margin-bottom: 10px !important;
+  font: 700 .78rem 'Cairo',sans-serif !important;
+}
+.quran-ayah {
+  max-width: 850px;
+  margin: 0 auto 20px !important;
+  padding: 20px 18px !important;
+  border: 1px solid #e9dfc9 !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg,#fbf8f0,#f4efe3) !important;
+  color: #243b49 !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.9), 0 8px 22px rgba(48,54,45,.035) !important;
+  font-family: 'Amiri',serif !important;
+  font-size: clamp(1.25rem,2.8vw,1.65rem) !important;
+  line-height: 2.15 !important;
+}
+.img-container {
+  width: clamp(150px, 29vw, 218px) !important;
+  height: clamp(150px, 29vw, 218px) !important;
+  margin: 26px auto -42px !important;
+  position: relative !important;
+  z-index: 2;
+  border-radius: 50% !important;
+  padding: 7px !important;
+  background: linear-gradient(145deg,#e7d3a6,#a98447,#f4e7c6) !important;
+  box-shadow: 0 14px 36px rgba(15,35,48,.2), 0 0 0 8px rgba(255,255,255,.72) !important;
+}
+.img-container img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  border: 3px solid #fffaf0 !important;
+}
+.text-frame-box {
+  position: relative;
+  overflow: hidden;
+  max-width: 850px;
+  margin: 0 auto 20px !important;
+  padding: 62px 20px 25px !important;
+  border: 1px solid rgba(210,181,122,.6) !important;
+  border-radius: 25px !important;
+  background: radial-gradient(circle at 90% 0%,rgba(198,164,99,.17),transparent 18rem), linear-gradient(135deg,#102638,#1a394c 62%,#112a3b) !important;
+  color: #f7f2e7 !important;
+  box-shadow: 0 18px 42px rgba(16,38,56,.16) !important;
+}
+.text-frame-box::before {
+  content: "ذِكْرَى طَيِّبَة وَأَثَرٌ بَاقٍ";
+  display: block;
+  color: #d8bd83;
+  font: 600 .78rem 'Cairo',sans-serif;
+  letter-spacing: .04em;
+  margin-bottom: 8px;
+}
+.text-frame-box h1 {
+  color: #fffaf0 !important;
+  font-family: 'Amiri',serif !important;
+  font-size: clamp(1.45rem,3.5vw,2.15rem) !important;
+  line-height: 1.8 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 16px rgba(0,0,0,.18);
+}
+.text-frame-box .site-share-row { margin-top: 19px !important; justify-content: center; flex-wrap: wrap; }
+.share-link-btn, .qr-card-btn, .duaa-action-btn, .fatiha-btn, .install-btn {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 7px 18px rgba(15,35,48,.09) !important;
+}
+.text-frame-box .share-link-btn, .text-frame-box .qr-card-btn {
+  border: 1px solid rgba(225,201,151,.55) !important;
+  background: linear-gradient(135deg,#d8bd83,#b38b4b) !important;
+  color: #142c3d !important;
+}
+.time-passed-box {
+  max-width: 850px;
+  margin: 18px auto 22px !important;
+  padding: 16px !important;
+  border: 1px solid rgba(184,149,85,.3) !important;
+  border-radius: 18px !important;
+  background: #f8f5ed !important;
+  color: #173247 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 22px rgba(23,50,71,.045) !important;
+}
+.daily-duaa-box, .fatiha-section, .qibla-panel, .prayer-times-container, .section-card {
+  border-radius: 22px !important;
+  border: 1px solid rgba(184,149,85,.24) !important;
+  box-shadow: 0 10px 26px rgba(23,50,71,.045) !important;
+}
+.daily-duaa-box {
+  max-width: 850px;
+  margin: 18px auto !important;
+  padding: clamp(16px,3vw,24px) !important;
+  background: linear-gradient(145deg,#fbf8f1,#f5f0e5) !important;
+}
+.daily-duaa-top { color: #173247 !important; font-weight: 800 !important; }
+.daily-duaa-quote { color: #263d4c !important; font-family: 'Amiri',serif !important; font-size: clamp(1.2rem,2.6vw,1.5rem) !important; line-height: 2 !important; }
+.fatiha-section {
+  max-width: 850px;
+  margin: 18px auto !important;
+  padding: 20px !important;
+  background: #fffefa !important;
+}
+.fatiha-prompt-box { color: #173247 !important; font-weight: 700 !important; }
+.fatiha-display {
+  border-radius: 18px !important;
+  background: #f7f2e7 !important;
+  color: #243746 !important;
+  font-family: 'Amiri',serif !important;
+  line-height: 2.25 !important;
+}
+.section-title {
+  color: #173247 !important;
+  font-family: 'Amiri',serif !important;
+  font-size: clamp(1.45rem,3vw,1.9rem) !important;
+  border-bottom: 1px solid #e6dbc4;
+  padding-bottom: 14px !important;
+}
+.footer { color: #7c715f !important; padding: 24px 8px 8px !important; }
+.install-banner {
+  border: 1px solid rgba(184,149,85,.28) !important;
+  border-radius: 18px !important;
+  background: rgba(255,254,250,.92) !important;
+  box-shadow: 0 8px 22px rgba(23,50,71,.05) !important;
+  padding: 12px 16px !important;
+}
+.qr-modal-card {
+  border: 1px solid rgba(184,149,85,.45) !important;
+  border-radius: 24px !important;
+  background: #fffefa !important;
+  box-shadow: 0 24px 80px rgba(0,0,0,.28) !important;
+}
+/* Dark mode remains supported by the original toggle. */
+body.dark-mode {
+  --bg-color: #0b1721;
+  --card-bg: #122330;
+  --primary-color: #dfc38a;
+  --secondary-color: #dfc38a;
+  --accent-color: #c9a96d;
+  --text-color: #edf0ef;
+  --light-text: #aebbc3;
+  --border-color: #2a3e4b;
+  --quran-bg: #192c38;
+  --duaa-bg: #172a36;
+  background: radial-gradient(ellipse at 10% 0%,rgba(184,149,85,.12),transparent 30rem),#09151e !important;
+}
+body.dark-mode .container-main .card { background: rgba(18,35,48,.97) !important; border-color: rgba(184,149,85,.28) !important; }
+body.dark-mode .quran-ayah, body.dark-mode .daily-duaa-box, body.dark-mode .fatiha-section,
+body.dark-mode .time-passed-box, body.dark-mode .fatiha-display, body.dark-mode .install-banner {
+  background: #172a36 !important; color: #eee8d9 !important; border-color: #344652 !important;
+}
+body.dark-mode .daily-duaa-quote, body.dark-mode .daily-duaa-top, body.dark-mode .fatiha-prompt-box,
+body.dark-mode .section-title, body.dark-mode .time-passed-box { color: #e7d3a6 !important; }
+body.dark-mode .footer { color: #b7aa91 !important; }
+@media (max-width: 640px) {
+  .container-main { width: min(100% - 16px, 1060px) !important; margin-top: 8px !important; }
+  .container-main .card { border-radius: 22px !important; padding: 13px !important; }
+  .top-nav { gap: 8px !important; flex-wrap: wrap; }
+  .special-wish-frame { border-radius: 18px !important; padding: 19px 15px !important; }
+  .text-frame-box { border-radius: 21px !important; padding: 56px 13px 20px !important; }
+  .text-frame-box .site-share-row { gap: 8px !important; }
+  .text-frame-box .site-share-row button { width: 100%; }
+  .img-container { margin-bottom: -38px !important; }
+  .quran-ayah { border-radius: 17px !important; padding: 15px 12px !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .special-wish-frame, .text-frame-box, .daily-duaa-box, .fatiha-section { animation: sakinaRise .65s ease both; }
+  .text-frame-box { animation-delay: .08s; }
+  .daily-duaa-box { animation-delay: .14s; }
+  @keyframes sakinaRise { from { opacity: .72; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+}
+
+</style>
 </head><body onclick="closePopupsOnClickOutside(event)">
 
   <!-- شاشة ترحيب هادية (3 ثواني أو بلمسة) -->
