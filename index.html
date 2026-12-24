@@ -1415,6 +1415,12 @@ body.dark-mode .footer { color: #b7aa91 !important; }
   @keyframes sakinaRise { from { opacity: .72; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
 }
 
+
+/* Update 7 — portrait framing improvement */
+.img-container img {
+  object-position: 50% 16% !important;
+}
+
 </style>
 <style id="sakina-premium-2026">
 
@@ -2270,7 +2276,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     async function shareDuaaStory(text) {
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
-      canvas.height = 1920;
+      canvas.height = 1920; // Instagram / WhatsApp Story 9:16
       const ctx = canvas.getContext("2d");
 
       const isDark = document.body.classList.contains("dark-mode");
@@ -2298,16 +2304,37 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       const imgEl = document.getElementById("deceasedMainImg");
       if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
         try {
+          // Portrait card: preserve the complete photo instead of cutting it into a circle.
+          const box = { x: 330, y: 365, w: 420, h: 570 };
+          const radius = 28;
+          ctx.save();
+          ctx.shadowColor = "rgba(0,0,0,.28)";
+          ctx.shadowBlur = 28;
+          ctx.fillStyle = "rgba(255,255,255,.10)";
+          ctx.beginPath();
+          ctx.roundRect(box.x, box.y, box.w, box.h, radius);
+          ctx.fill();
+          ctx.restore();
+
+          const scale = Math.min(box.w / imgEl.naturalWidth, box.h / imgEl.naturalHeight);
+          const drawW = imgEl.naturalWidth * scale;
+          const drawH = imgEl.naturalHeight * scale;
+          const drawX = box.x + (box.w - drawW) / 2;
+          const drawY = box.y + (box.h - drawH) / 2;
+
           ctx.save();
           ctx.beginPath();
-          ctx.arc(540, 560, 175, 0, Math.PI * 2);
+          ctx.roundRect(box.x, box.y, box.w, box.h, radius);
           ctx.clip();
-          ctx.drawImage(imgEl, 365, 385, 350, 350);
+          ctx.fillStyle = "#f7f2e7";
+          ctx.fillRect(box.x, box.y, box.w, box.h);
+          ctx.drawImage(imgEl, drawX, drawY, drawW, drawH);
           ctx.restore();
+
           ctx.strokeStyle = "#d4af37";
-          ctx.lineWidth = 8;
+          ctx.lineWidth = 7;
           ctx.beginPath();
-          ctx.arc(540, 560, 175, 0, Math.PI * 2);
+          ctx.roundRect(box.x, box.y, box.w, box.h, radius);
           ctx.stroke();
         } catch (e) {}
       }
@@ -2328,7 +2355,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       }
       if (line) lines.push(line);
 
-      let y = 920;
+      let y = 1080;
       for (const l of lines) {
         ctx.fillText(l, 540, y);
         y += 105;
