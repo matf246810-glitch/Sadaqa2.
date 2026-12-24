@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-version="Update 3 - Performance Optimization">
+<html lang="ar" dir="rtl" data-version="Update 6 - Fixed Coordinated Color Themes">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1498,6 +1498,92 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* Update 4: unified user-controlled color system across all site surfaces */
+    :root { color-scheme: light; }
+    body { background: var(--bg-color) !important; color: var(--text-color) !important; }
+    .container-main .card, .qr-modal-card, .dropdown-menu, .install-banner,
+    .palette-popover, .modal-content, .hadith-book-card { background-color: var(--card-bg) !important; color: var(--text-color) !important; border-color: var(--border-color) !important; }
+    .quran-ayah, .daily-duaa-box, .fatiha-section, .time-passed-box, .fatiha-display,
+    .fatiha-prompt-box, .tally-counter-body, .azkar-card, .hadith-content,
+    .install-banner { background-color: var(--duaa-bg) !important; color: var(--text-color) !important; border-color: var(--border-color) !important; }
+    .mushaf-page, .mushaf-container, .quran-page, .mushaf-paper { background-color: var(--mushaf-bg) !important; color: var(--mushaf-text) !important; border-color: var(--mushaf-border) !important; }
+    .special-wish-frame, .text-frame-box { background: linear-gradient(135deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 72%, var(--secondary-color))) !important; border-color: var(--secondary-color) !important; }
+    .top-nav, .section-title, .footer, .menu-item, .card h2, .card h3 { border-color: var(--border-color) !important; }
+    .card p, .card li, .footer { color: var(--text-color) !important; }
+    .card .muted, .light-text, .daily-duaa-quote { color: var(--light-text) !important; }
+    button, .share-link-btn, .qr-card-btn, .install-btn, .back-to-surahs, .tafsir-toggle-btn { border-color: var(--secondary-color) !important; }
+    .palette-popover { width: min(340px, calc(100vw - 24px)); border-radius: 18px; padding: 16px; display: none; flex-direction: column; align-items: stretch; gap: 12px; max-height: min(78vh, 440px); overflow-y: auto; }
+    .palette-heading { display:flex; flex-direction:column; gap:2px; color:var(--text-color); }
+    .palette-heading span { color:var(--light-text); font-size:.78rem; }
+    .palette-controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .palette-controls label { display:flex; align-items:center; justify-content:space-between; gap:6px; color:var(--text-color); font-size:.78rem; font-weight:700; }
+    .palette-controls input[type=color] { width:42px; height:34px; padding:2px; border:1px solid var(--border-color); border-radius:9px; background:var(--card-bg); cursor:pointer; }
+    .palette-actions { display:flex; gap:8px; }
+    .palette-actions button { flex:1; border:1px solid var(--secondary-color); border-radius:10px; padding:8px; background:var(--quran-bg); color:var(--text-color); font-family:inherit; cursor:pointer; }
+    .theme-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .theme-option { display:flex; flex-direction:column; align-items:flex-start; gap:5px; padding:11px; border:1px solid var(--border-color); border-radius:13px; background:var(--card-bg); color:var(--text-color); font-family:inherit; cursor:pointer; text-align:right; transition:border-color .15s, transform .15s; }
+    .theme-option.selected { border:2px solid var(--primary-color); background:var(--bg-color); }
+    .theme-option b { font-size:.84rem; }
+    .theme-option small { color:var(--light-text); font-size:.72rem; }
+    .theme-swatches { display:flex; direction:ltr; gap:4px; }
+    .theme-swatches i { width:19px; height:19px; border-radius:50%; border:1px solid #00000018; }
+    .theme-option[data-theme="sage"] .theme-swatches i:nth-child(1){background:#edf3ed}.theme-option[data-theme="sage"] .theme-swatches i:nth-child(2){background:#315b49}.theme-option[data-theme="sage"] .theme-swatches i:nth-child(3){background:#bd9852}.theme-option[data-theme="sage"] .theme-swatches i:nth-child(4){background:#26382f}
+    .theme-option[data-theme="navy"] .theme-swatches i:nth-child(1){background:#edf1f7}.theme-option[data-theme="navy"] .theme-swatches i:nth-child(2){background:#243b63}.theme-option[data-theme="navy"] .theme-swatches i:nth-child(3){background:#c49a45}.theme-option[data-theme="navy"] .theme-swatches i:nth-child(4){background:#253247}
+    .theme-option[data-theme="rose"] .theme-swatches i:nth-child(1){background:#f7eeee}.theme-option[data-theme="rose"] .theme-swatches i:nth-child(2){background:#80515d}.theme-option[data-theme="rose"] .theme-swatches i:nth-child(3){background:#c28b83}.theme-option[data-theme="rose"] .theme-swatches i:nth-child(4){background:#49343a}
+    .theme-option[data-theme="blue"] .theme-swatches i:nth-child(1){background:#edf5f8}.theme-option[data-theme="blue"] .theme-swatches i:nth-child(2){background:#286078}.theme-option[data-theme="blue"] .theme-swatches i:nth-child(3){background:#62a6b5}.theme-option[data-theme="blue"] .theme-swatches i:nth-child(4){background:#243b46}
+    .theme-option[data-theme="plum"] .theme-swatches i:nth-child(1){background:#f2eff7}.theme-option[data-theme="plum"] .theme-swatches i:nth-child(2){background:#59456f}.theme-option[data-theme="plum"] .theme-swatches i:nth-child(3){background:#b49acb}.theme-option[data-theme="plum"] .theme-swatches i:nth-child(4){background:#382f43}
+    .theme-option[data-theme="sand"] .theme-swatches i:nth-child(1){background:#f4f0e7}.theme-option[data-theme="sand"] .theme-swatches i:nth-child(2){background:#66513b}.theme-option[data-theme="sand"] .theme-swatches i:nth-child(3){background:#b78d55}.theme-option[data-theme="sand"] .theme-swatches i:nth-child(4){background:#40372c}
+    /* Apply theme colors consistently to headings, body copy, controls and navigation */
+    body, .container-main, .card, .card p, .card li, .card label, .card h1, .card h2, .card h3,
+    .top-nav, .footer, .menu-item, .modal-content, .modal-content p, .modal-content label,
+    .dropdown-menu, .install-banner, .palette-popover { color:var(--text-color) !important; }
+    .card h1, .card h2, .card h3, .section-title, .top-nav, .menu-item i { color:var(--primary-color) !important; }
+    .card .muted, .light-text, .daily-duaa-quote, .theme-option small { color:var(--light-text) !important; }
+    .special-wish-frame, .text-frame-box { color:#fff !important; }
+    .theme-option { box-shadow:0 2px 8px rgba(0,0,0,.035); }
+
+    .theme-toggle { display:none !important; }
+    @media(max-width:420px) { .palette-controls { grid-template-columns:1fr; } }
+
+    /* Update 6: make every coordinated palette visibly control the full interface. */
+    body, body.dark-mode {
+      background: radial-gradient(ellipse at 12% 4%, var(--bg-glow-1), transparent 30rem),
+                  radial-gradient(ellipse at 90% 24%, var(--bg-glow-2), transparent 34rem),
+                  var(--bg-color) !important;
+      color: var(--text-color) !important;
+    }
+    .container-main .card, body.dark-mode .container-main .card,
+    .qr-modal-card, .dropdown-menu, .install-banner, .modal-content, .hadith-book-card {
+      background: var(--card-bg) !important; background-color: var(--card-bg) !important;
+      color: var(--text-color) !important; border-color: var(--border-color) !important;
+    }
+    .quran-ayah, .daily-duaa-box, .fatiha-section, .time-passed-box, .fatiha-display,
+    .fatiha-prompt-box, .tally-counter-body, .azkar-card, .hadith-content,
+    .reciter-selector-card, .continue-reading-banner {
+      background: var(--duaa-bg) !important; color: var(--text-color) !important;
+      border-color: var(--border-color) !important;
+    }
+    .mushaf-page, .mushaf-container, .quran-page, .mushaf-paper {
+      background: var(--mushaf-bg) !important; color: var(--mushaf-text) !important;
+      border-color: var(--mushaf-border) !important;
+    }
+    .special-wish-frame, .text-frame-box {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+      color: #fff !important; border-color: var(--secondary-color) !important;
+    }
+    .card h1, .card h2, .card h3, .section-title, .top-nav, .menu-item,
+    .menu-item i, .continue-reading-banner strong { color: var(--primary-color) !important; }
+    .card p, .card li, .card label, .footer, .dropdown-menu, .menu-item,
+    .modal-content, .modal-content p, .modal-content label { color: var(--text-color) !important; }
+    .card .muted, .light-text, .daily-duaa-quote, .footer small { color: var(--light-text) !important; }
+    button, .share-link-btn, .qr-card-btn, .install-btn, .back-to-surahs,
+    .tafsir-toggle-btn, .top-nav button { border-color: var(--secondary-color) !important; }
+    .palette-popover { background: var(--card-bg) !important; color: var(--text-color) !important; }
+    .theme-option { background: var(--card-bg) !important; color: var(--text-color) !important; }
+    .theme-option.selected { background: var(--bg-color) !important; border-color: var(--primary-color) !important; }
+    .palette-toggle-btn { background: var(--quran-bg) !important; color: var(--primary-color) !important; }
+    .dock-nav, .bottom-nav, .bottom-navigation { background: var(--card-bg) !important; border-color: var(--border-color) !important; }
   </style>
 
 </head><body onclick="closePopupsOnClickOutside(event)">
@@ -1536,7 +1622,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <!-- ================= 1. الصدقة الجارية ================= -->
     <div class="card active-view" id="viewCharity">
       <div class="top-nav">
-        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
@@ -1598,7 +1683,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <!-- ================= 2. مواقيت الصلاة والقبلة ================= -->
     <div class="card" id="viewPrayers">
       <div class="top-nav">
-        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn2"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
@@ -1638,7 +1722,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <!-- ================= 3. المناسبات ================= -->
     <div class="card" id="viewCountdown">
       <div class="top-nav">
-        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn3"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
@@ -1656,7 +1739,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <!-- ================= 4. السبحة بالخرز والعداد ================= -->
     <div class="card" id="viewSebha">
       <div class="top-nav">
-        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn4"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
@@ -1726,7 +1808,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <!-- ================= 5. المصحف الشريف وفهرس القرآن والتفسير ================= -->
     <div class="card" id="viewQuran">
       <div class="top-nav">
-        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn5"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
@@ -1916,7 +1997,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <!-- ================= 6. الأذكار والأدعية المتنوعة ================= -->
     <div class="card" id="viewAzkar">
       <div class="top-nav">
-        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn8"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
@@ -1935,7 +2015,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <!-- ================= 7. الأدعية ================= -->
     <div class="card" id="viewDuaa">
       <div class="top-nav">
-        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn6"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
@@ -1984,7 +2063,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <!-- ================= 8. كتاب الأحاديث النبوية متعدد الصفحات ================= -->
     <div class="card" id="viewHadith">
       <div class="top-nav">
-        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn7"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
         <div class="top-nav-right-group">
           <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
@@ -2055,12 +2133,18 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     </button>
   </nav>
 
-  <!-- قائمة اختيار ألوان واجهة الموقع (دوائر ألوان فقط) -->
-  <div class="palette-popover" id="colorPalettePopover" onclick="event.stopPropagation()">
-    <button type="button" class="color-option-btn" data-color="emerald-gold" title="زمردي وذهبي" aria-label="زمردي وذهبي" onclick="selectSiteColor('emerald-gold')"></button>
-    <button type="button" class="color-option-btn" data-color="royal-teal" title="فيروزي ملكي" aria-label="فيروزي ملكي" onclick="selectSiteColor('royal-teal')"></button>
-    <button type="button" class="color-option-btn" data-color="midnight-blue" title="أزرق هادئ" aria-label="أزرق هادئ" onclick="selectSiteColor('midnight-blue')"></button>
-    <button type="button" class="color-option-btn" data-color="warm-bronze" title="برونزي دافئ" aria-label="برونزي دافئ" onclick="selectSiteColor('warm-bronze')"></button>
+  <!-- Update 6: working coordinated color themes -->
+  <div class="palette-popover" id="colorPalettePopover" onclick="event.stopPropagation()" aria-label="اختيار ألوان الموقع">
+    <div class="palette-heading"><strong>🎨 اختار طابع سَكينة</strong><span>كل اختيار بيغيّر ألوان الواجهة والخلفيات والنصوص مع بعض</span></div>
+    <div class="theme-options" role="group" aria-label="ألوان جاهزة متناسقة">
+      <button class="theme-option" type="button" data-theme="sage" onclick="applySiteTheme('sage')"><span class="theme-swatches"><i></i><i></i><i></i><i></i></span><b>أخضر هادئ</b><small>طبيعي ومريح</small></button>
+      <button class="theme-option" type="button" data-theme="navy" onclick="applySiteTheme('navy')"><span class="theme-swatches"><i></i><i></i><i></i><i></i></span><b>كحلي وذهبي</b><small>فخم وراقي</small></button>
+      <button class="theme-option" type="button" data-theme="rose" onclick="applySiteTheme('rose')"><span class="theme-swatches"><i></i><i></i><i></i><i></i></span><b>وردي ترابي</b><small>دافئ وناعم</small></button>
+      <button class="theme-option" type="button" data-theme="blue" onclick="applySiteTheme('blue')"><span class="theme-swatches"><i></i><i></i><i></i><i></i></span><b>أزرق سماوي</b><small>منعش وواضح</small></button>
+      <button class="theme-option" type="button" data-theme="plum" onclick="applySiteTheme('plum')"><span class="theme-swatches"><i></i><i></i><i></i><i></i></span><b>موف ملكي</b><small>مميز وهادئ</small></button>
+      <button class="theme-option" type="button" data-theme="sand" onclick="applySiteTheme('sand')"><span class="theme-swatches"><i></i><i></i><i></i><i></i></span><b>بيج رملي</b><small>كلاسيكي ودافئ</small></button>
+    </div>
+    <div class="palette-actions"><button type="button" onclick="resetSiteColors()">استعادة الشكل الأصلي</button><button type="button" onclick="closePalette()">تم</button></div>
   </div>
 
   <!-- القائمة المنسدلة برسمة سبحة خرز جنب السبحة -->
@@ -2276,74 +2360,68 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       }, "image/png");
     }
 
-    // 5. ألوان الواجهة والوضع الداكن
-    const SITE_PALETTES = {
-      "emerald-gold": { primary: "#2b5342", secondary: "#c29b38", accent: "#d97706", darkPrimary: "#6ee7b7", darkSecondary: "#fbbf24" },
-      "royal-teal": { primary: "#0f766e", secondary: "#ca8a04", accent: "#d97706", darkPrimary: "#5eead4", darkSecondary: "#facc15" },
-      "midnight-blue": { primary: "#1e3a8a", secondary: "#d97706", accent: "#b45309", darkPrimary: "#93c5fd", darkSecondary: "#fbbf24" },
-      "warm-bronze": { primary: "#78350f", secondary: "#b45309", accent: "#92400e", darkPrimary: "#fcd34d", darkSecondary: "#f59e0b" }
+    // Update 5: coordinated complete site palettes, including readable text colors
+    const SITE_THEMES = {
+      sage:  {"--bg-color":"#edf3ed","--card-bg":"#ffffff","--primary-color":"#315b49","--secondary-color":"#bd9852","--text-color":"#26382f","--light-text":"#68796f","--mushaf-bg":"#f8f1df","--border-color":"#d5e1d6","--mushaf-text":"#342d20"},
+      navy:  {"--bg-color":"#edf1f7","--card-bg":"#ffffff","--primary-color":"#243b63","--secondary-color":"#c49a45","--text-color":"#253247","--light-text":"#69788e","--mushaf-bg":"#f7f0df","--border-color":"#d4ddeb","--mushaf-text":"#302b22"},
+      rose:  {"--bg-color":"#f7eeee","--card-bg":"#fffdfd","--primary-color":"#80515d","--secondary-color":"#c28b83","--text-color":"#49343a","--light-text":"#8b7077","--mushaf-bg":"#fbf0e8","--border-color":"#ead8d9","--mushaf-text":"#49343a"},
+      blue:  {"--bg-color":"#edf5f8","--card-bg":"#ffffff","--primary-color":"#286078","--secondary-color":"#62a6b5","--text-color":"#243b46","--light-text":"#66818b","--mushaf-bg":"#f3f7e9","--border-color":"#d2e4e9","--mushaf-text":"#263b40"},
+      plum:  {"--bg-color":"#f2eff7","--card-bg":"#fffefe","--primary-color":"#59456f","--secondary-color":"#b49acb","--text-color":"#382f43","--light-text":"#796d86","--mushaf-bg":"#f8f1e8","--border-color":"#dfd7e9","--mushaf-text":"#382f43"},
+      sand:  {"--bg-color":"#f4f0e7","--card-bg":"#fffdf8","--primary-color":"#66513b","--secondary-color":"#b78d55","--text-color":"#40372c","--light-text":"#817361","--mushaf-bg":"#f8efd9","--border-color":"#e3d9c7","--mushaf-text":"#40372c"}
     };
-    let currentSiteColor = localStorage.getItem("sadaqaSiteColor") || "emerald-gold";
-
-    function applySiteColorPalette(colorKey) {
-      const pal = SITE_PALETTES[colorKey] || SITE_PALETTES["emerald-gold"];
-      const isDark = document.body.classList.contains("dark-mode");
-      const root = document.documentElement.style;
-      root.setProperty("--primary-color", isDark ? pal.darkPrimary : pal.primary);
-      root.setProperty("--secondary-color", isDark ? pal.darkSecondary : pal.secondary);
-      root.setProperty("--accent-color", pal.accent);
-      document.querySelectorAll(".color-option-btn").forEach(btn => {
-        btn.classList.toggle("active-color", btn.dataset.color === colorKey);
-      });
+    const COLOR_DEFAULTS = SITE_THEMES.sage;
+    function applySiteTheme(name) {
+      const theme = SITE_THEMES[name] || COLOR_DEFAULTS;
+      const root = document.documentElement;
+      Object.entries(theme).forEach(([key,value]) => { root.style.setProperty(key,value); document.body.style.setProperty(key,value); });
+      root.style.setProperty('--bg-glow-1', theme['--secondary-color']+'20');
+      root.style.setProperty('--bg-glow-2', theme['--primary-color']+'16');
+      root.style.setProperty('--quran-bg', theme['--secondary-color']+'18');
+      root.style.setProperty('--duaa-bg', theme['--bg-color']);
+      root.style.setProperty('--mushaf-paper-edge', theme['--secondary-color']+'35');
+      root.style.setProperty('--mushaf-border', theme['--primary-color']);
+      root.style.setProperty('--mushaf-inner-border', theme['--secondary-color']);
+      root.style.setProperty('--mushaf-text', theme['--mushaf-text']);
+      localStorage.setItem('sakinaSiteTheme', name);
+      localStorage.removeItem('sakinaCustomColors');
+      document.querySelectorAll('.theme-option').forEach(btn => btn.classList.toggle('selected',btn.dataset.theme===name));
     }
-
-    function selectSiteColor(colorKey) {
-      currentSiteColor = colorKey;
-      localStorage.setItem("sadaqaSiteColor", colorKey);
-      applySiteColorPalette(colorKey);
-      document.getElementById("colorPalettePopover").style.display = "none";
-    }
-
+    function resetSiteColors() { applySiteTheme('sage'); }
+    function closePalette() { document.getElementById('colorPalettePopover').style.display = 'none'; }
     function togglePalette(e) {
       e.stopPropagation();
-      const pop = document.getElementById("colorPalettePopover");
-      const menu = document.getElementById("globalDropdown");
-      if (menu) menu.style.display = "none";
-      const isOpen = pop.style.display === "flex";
-      if (isOpen) { pop.style.display = "none"; return; }
-      const rect = e.currentTarget.getBoundingClientRect();
-      pop.style.display = "flex";
-      pop.style.top = (rect.bottom + 8) + "px";
-      pop.style.right = Math.max(12, window.innerWidth - rect.right) + "px";
+      const pop = document.getElementById('colorPalettePopover');
+      const menu = document.getElementById('globalDropdown');
+      if (menu) menu.style.display = 'none';
+      const opening = pop.style.display !== 'flex';
+      pop.style.display = opening ? 'flex' : 'none';
+      if (opening) { const rect=e.currentTarget.getBoundingClientRect(); pop.style.top=Math.min(rect.bottom+8,window.innerHeight-390)+'px'; pop.style.right=Math.max(12,window.innerWidth-rect.right)+'px'; }
     }
-
     function toggleMenu(e) {
       e.stopPropagation();
-      const menu = document.getElementById("globalDropdown");
-      const pop = document.getElementById("colorPalettePopover");
-      if (pop) pop.style.display = "none";
-      menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+      const menu=document.getElementById('globalDropdown');
+      const pop=document.getElementById('colorPalettePopover');
+      if(pop) pop.style.display='none';
+      menu.style.display=(menu.style.display==='flex')?'none':'flex';
     }
-
     function closePopupsOnClickOutside(e) {
-      const menu = document.getElementById("globalDropdown");
-      const pop = document.getElementById("colorPalettePopover");
-      if (menu && !menu.contains(e.target) && !e.target.closest(".menu-toggle-btn")) menu.style.display = "none";
-      if (pop && !pop.contains(e.target) && !e.target.closest(".palette-toggle-btn")) pop.style.display = "none";
+      const menu=document.getElementById('globalDropdown'), pop=document.getElementById('colorPalettePopover');
+      if(menu && !menu.contains(e.target) && !e.target.closest('.menu-toggle-btn')) menu.style.display='none';
+      if(pop && !pop.contains(e.target) && !e.target.closest('.palette-toggle-btn')) pop.style.display='none';
     }
-
-    function toggleTheme() {
-      const isDark = document.body.classList.toggle("dark-mode");
-      localStorage.setItem("sadaqaTheme", isDark ? "dark" : "light");
-      applySiteColorPalette(currentSiteColor);
-      updateThemeButtons();
+    function toggleMenu(e) {
+      e.stopPropagation();
+      const menu=document.getElementById('globalDropdown');
+      const pop=document.getElementById('colorPalettePopover');
+      if(pop) pop.style.display='none';
+      menu.style.display=(menu.style.display==='flex')?'none':'flex';
     }
-
-    function updateThemeButtons() {
-      const isDark = document.body.classList.contains("dark-mode");
-      const html = isDark ? '<i class="fa-solid fa-sun"></i> الوضع النهاري' : '<i class="fa-solid fa-moon"></i> الوضع الداكن';
-      document.querySelectorAll(".theme-toggle").forEach(b => b.innerHTML = html);
+    function closePopupsOnClickOutside(e) {
+      const menu=document.getElementById('globalDropdown'), pop=document.getElementById('colorPalettePopover');
+      if(menu && !menu.contains(e.target) && !e.target.closest('.menu-toggle-btn')) menu.style.display='none';
+      if(pop && !pop.contains(e.target) && !e.target.closest('.palette-toggle-btn')) pop.style.display='none';
     }
+    document.addEventListener('click', e => { const option=e.target.closest('.theme-option'); if(option) applySiteTheme(option.dataset.theme); });
 
     function switchView(viewName) {
       document.querySelectorAll(".card").forEach(c => c.classList.remove("active-view"));
@@ -3041,9 +3119,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     });
 
     // تهيئة أولية
-    if (localStorage.getItem("sadaqaTheme") === "dark") document.body.classList.add("dark-mode");
-    applySiteColorPalette(currentSiteColor);
-    updateThemeButtons();
+    applySiteTheme(localStorage.getItem('sakinaSiteTheme') || 'sage');
     updateSebhaSoundButton();
     initDailyDuaa();
     updateDeathCounter();
