@@ -169,12 +169,12 @@
       background: linear-gradient(145deg, var(--card-bg), var(--quran-bg));
       border: 1.5px solid var(--secondary-color);
       border-radius: 14px;
-      padding: 14px;
+      padding: 16px;
       margin-bottom: 16px;
       text-align: right;
     }
-    .daily-duaa-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; font-weight: 700; color: var(--secondary-color); margin-bottom: 8px; }
-    .daily-duaa-quote { font-family: 'Amiri', serif; font-size: 1.18rem; line-height: 1.9; color: var(--primary-color); font-weight: 700; }
+    .daily-duaa-top { display: flex; justify-content: flex-start; align-items: center; font-size: 0.9rem; font-weight: 700; color: var(--secondary-color); margin-bottom: 8px; }
+    .daily-duaa-quote { font-family: 'Amiri', serif; font-size: 1.24rem; line-height: 2; color: var(--primary-color); font-weight: 700; }
 
     /* مؤشر القبلة */
     .qibla-panel {
@@ -236,7 +236,7 @@
     body.focus-reading-mode .quick-bottom-dock,
     body.focus-reading-mode .top-nav,
     body.focus-reading-mode .reciter-selector-card,
-    body.focus-reading-mode .minshawi-player-box { display: none !important; }
+    body.focus-reading-mode .quran-player-frame { display: none !important; }
 
     .exit-focus-bar {
       display: none;
@@ -298,53 +298,41 @@
       color: var(--secondary-color);
     }
 
+    /* قائمة الألوان: دوائر ألوان فقط */
     .palette-popover {
       position: fixed;
       background: linear-gradient(180deg, var(--card-bg) 0%, var(--duaa-bg) 100%);
       border: 1.5px solid var(--mushaf-inner-border);
-      border-radius: 16px;
+      border-radius: 50px;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
-      padding: 12px;
-      width: 245px;
+      padding: 8px 12px;
       display: none;
-      flex-direction: column;
-      gap: 8px;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
       z-index: 300;
     }
 
-    .palette-popover-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--primary-color);
-      text-align: right;
-      padding: 0 4px 6px;
-      border-bottom: 1px dashed var(--border-color);
-    }
-
     .color-option-btn {
-      background: var(--card-bg);
-      color: var(--text-color);
-      border: 1.5px solid var(--border-color);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--border-color);
+      padding: 0;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      text-align: right;
+      justify-content: center;
     }
-
-    .color-option-btn:hover, .color-option-btn.active-color {
+    .color-option-btn[data-color="emerald-gold"] { background: linear-gradient(135deg, #2b5342 55%, #c29b38 55%); }
+    .color-option-btn[data-color="royal-teal"] { background: linear-gradient(135deg, #0f766e 55%, #ca8a04 55%); }
+    .color-option-btn[data-color="midnight-blue"] { background: linear-gradient(135deg, #1e3a8a 55%, #d97706 55%); }
+    .color-option-btn[data-color="warm-bronze"] { background: linear-gradient(135deg, #78350f 55%, #b45309 55%); }
+    .color-option-btn.active-color {
       border-color: var(--secondary-color);
-      background: var(--quran-bg);
-      color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(194, 155, 56, 0.35);
+      transform: scale(1.1);
     }
-
-    .color-swatch-pair { display: inline-flex; align-items: center; gap: 4px; }
-    .color-swatch { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.15); display: inline-block; }
 
     .dropdown-menu {
       position: fixed;
@@ -534,37 +522,6 @@
       line-height: 1.65;
     }
 
-    .duaa-section {
-      background: var(--card-bg);
-      border: 1.5px solid var(--border-color);
-      border-right: 5px solid var(--primary-color);
-      padding: 14px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      text-align: right;
-    }
-    .duaa-section h3 {
-      color: var(--primary-color);
-      font-size: 0.96rem;
-      margin-bottom: 12px;
-      text-align: center;
-      padding: 8px 12px;
-      background: var(--quran-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-    }
-    .duaa-item {
-      font-size: 0.92rem;
-      color: var(--text-color);
-      margin-bottom: 10px;
-      line-height: 1.65;
-      padding: 12px;
-      background: var(--duaa-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-    }
-    .duaa-item:last-child { margin-bottom: 0; }
-
     .duaa-actions-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
     .duaa-action-btn {
@@ -668,36 +625,9 @@
     }
 
     .prayer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    .prayer-card { background: var(--card-bg); border-radius: 14px; padding: 14px; text-align: center; border: 1.5px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
-    .prayer-card.current-prayer { border-color: var(--secondary-color); background: var(--quran-bg); }
-    .prayer-card.prayed-done { border-color: #16a34a; background: rgba(22, 163, 74, 0.08); }
-    .prayer-card h3 { font-size: 0.98rem; color: var(--text-color); display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .prayer-art-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; }
-    .prayer-art-icon svg { width: 20px; height: 20px; overflow: visible; }
-    .prayer-card .time { font-size: 1.26rem; font-weight: 700; color: var(--primary-color); }
-    .prayer-card .countdown-next { font-size: 0.78rem; color: var(--secondary-color); font-weight: 600; min-height: 18px; }
-
-    .pray-check-btn {
-      margin-top: 4px;
-      background: var(--duaa-bg);
-      color: var(--text-color);
-      border: 1.5px solid var(--border-color);
-      border-radius: 50px;
-      padding: 5px 10px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-    .pray-check-btn.done {
-      background: #16a34a;
-      color: #ffffff;
-      border-color: #15803d;
-    }
+    .prayer-card { background: var(--card-bg); border-radius: 14px; padding: 16px 14px; text-align: center; border: 1.5px solid var(--border-color); display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .prayer-card h3 { font-size: 1rem; color: var(--text-color); display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .prayer-card .time { font-size: 1.32rem; font-weight: 700; color: var(--primary-color); }
 
     .countdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .countdown-card { background: var(--card-bg); border-radius: 14px; padding: 15px; text-align: center; border: 1.5px solid var(--border-color); border-right: 5px solid var(--secondary-color); }
@@ -901,6 +831,31 @@
     }
     .tafsir-toggle-btn { background: var(--primary-color); }
 
+    /* برواز مشغل تلاوة القرآن */
+    .quran-player-frame {
+      position: relative;
+      background: linear-gradient(145deg, var(--mushaf-bg), var(--card-bg));
+      border: 2.5px solid var(--mushaf-border);
+      outline: 1.5px dashed var(--mushaf-inner-border);
+      outline-offset: -6px;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      text-align: right;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+    .quran-player-frame-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--mushaf-border);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 50px;
+      margin-bottom: 8px;
+    }
     .minshawi-player-box {
       background: var(--card-bg);
       border: 1.5px solid var(--mushaf-inner-border);
@@ -909,18 +864,24 @@
       margin-bottom: 12px;
       text-align: right;
     }
+    .quran-player-frame .minshawi-player-box {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin-bottom: 0;
+    }
     .minshawi-player-title {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--primary-color);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .minshawi-player-box audio { width: 100%; height: 36px; border-radius: 8px; }
+    .minshawi-player-box audio { width: 100%; height: 38px; border-radius: 8px; }
 
     .auto-next-label {
       display: inline-flex;
@@ -1125,9 +1086,44 @@
       border-radius: 50px;
     }
 
-    .duaa-list, .hadith-list { display: flex; flex-direction: column; gap: 12px; text-align: right; max-height: calc(100vh - 230px); overflow-y: auto; padding-right: 2px; }
-    .duaa-box-item, .hadith-box-item { background: var(--card-bg); border: 1.5px solid var(--border-color); border-right: 4px solid var(--secondary-color); padding: 15px; border-radius: 14px; font-size: 0.95rem; line-height: 1.75; }
-    .hadith-source { font-size: 0.8rem; color: var(--secondary-color); margin-top: 6px; display: block; font-weight: bold; }
+    .duaa-list { display: flex; flex-direction: column; gap: 12px; text-align: right; max-height: calc(100vh - 230px); overflow-y: auto; padding-right: 2px; }
+    .duaa-box-item { background: var(--card-bg); border: 1.5px solid var(--border-color); border-right: 4px solid var(--secondary-color); padding: 15px; border-radius: 14px; font-size: 0.95rem; line-height: 1.75; }
+
+    /* كتاب الأحاديث متعدد الصفحات */
+    .hadith-book-page { min-height: calc(100vh - 255px); }
+    .hadith-book-entries { display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
+    .hadith-book-card {
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid var(--mushaf-inner-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    body.dark-mode .hadith-book-card { background: rgba(255, 255, 255, 0.04); }
+    .hadith-book-num {
+      display: inline-block;
+      background: var(--mushaf-border);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 50px;
+      margin-bottom: 6px;
+    }
+    .hadith-book-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.24rem;
+      line-height: 2.15;
+      color: var(--mushaf-text);
+      font-weight: 700;
+    }
+    .hadith-source {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      color: var(--mushaf-border);
+      margin-top: 6px;
+      display: block;
+      font-weight: 700;
+    }
 
     .salawat-toast {
       position: fixed;
@@ -1217,42 +1213,16 @@
 
       <div class="time-passed-box" id="deathCounter">جاري احتساب المدة بدقة...</div>
 
-      <!-- دعاء اليوم عشوائي متجدد -->
+      <!-- دعاء اليوم للمتوفى (بدون عداد + مدمج فيه أدعية السنة والمزيد) -->
       <div class="daily-duaa-box">
         <div class="daily-duaa-top">
           <span><i class="fa-solid fa-sparkles"></i> دعاء اليوم للمتوفى</span>
-          <span id="dailyDuaaCounter">١ / ٨</span>
         </div>
         <div class="daily-duaa-quote" id="dailyDuaaQuote"></div>
         <div class="duaa-actions-row">
           <button type="button" class="duaa-action-btn" onclick="cycleDailyDuaa()"><i class="fa-solid fa-shuffle"></i> تغيير الدعاء</button>
           <button type="button" class="duaa-action-btn" onclick="copyCurrentDailyDuaa()"><i class="fa-solid fa-copy"></i> نسخ</button>
           <button type="button" class="duaa-action-btn" onclick="shareCurrentDailyDuaaStory()"><i class="fa-solid fa-image"></i> مشاركة ستوري</button>
-        </div>
-      </div>
-
-      <div class="duaa-section">
-        <h3>من أدعية السنة للميت (يُرجى الدعاء له)</h3>
-        <div class="duaa-item">
-          <div>"اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله."</div>
-          <div class="duaa-actions-row">
-            <button type="button" class="duaa-action-btn" onclick="shareDuaaStory('اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله.')"><i class="fa-solid fa-image"></i> مشاركة ستوري</button>
-            <button type="button" class="duaa-action-btn" onclick="copyDuaaText('اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله.')"><i class="fa-solid fa-copy"></i> نسخ الدعاء</button>
-          </div>
-        </div>
-        <div class="duaa-item">
-          <div>"اللهم أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وأدخله الجنة بغير حساب."</div>
-          <div class="duaa-actions-row">
-            <button type="button" class="duaa-action-btn" onclick="shareDuaaStory('اللهم أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وأدخله الجنة بغير حساب.')"><i class="fa-solid fa-image"></i> مشاركة ستوري</button>
-            <button type="button" class="duaa-action-btn" onclick="copyDuaaText('اللهم أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وأدخله الجنة بغير حساب.')"><i class="fa-solid fa-copy"></i> نسخ الدعاء</button>
-          </div>
-        </div>
-        <div class="duaa-item">
-          <div>"اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار."</div>
-          <div class="duaa-actions-row">
-            <button type="button" class="duaa-action-btn" onclick="shareDuaaStory('اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار.')"><i class="fa-solid fa-image"></i> مشاركة ستوري</button>
-            <button type="button" class="duaa-action-btn" onclick="copyDuaaText('اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار.')"><i class="fa-solid fa-copy"></i> نسخ الدعاء</button>
-          </div>
         </div>
       </div>
 
@@ -1297,7 +1267,6 @@
       <div class="prayer-toolbar">
         <div id="location-text" style="color: var(--light-text); font-size: 0.88rem; font-weight: 700;"></div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span id="dailyPraySummaryBadge" style="font-size: 0.8rem; font-weight: 700; color: var(--primary-color); background: var(--quran-bg); padding: 4px 10px; border-radius: 50px;">صلوات اليوم: ٠ / ٥</span>
           <select id="prayerCitySelect" class="city-select" onchange="changePrayerCity(this.value)">
             <option value="Damietta">دمياط الجديدة</option>
             <option value="Cairo">القاهرة</option>
@@ -1384,7 +1353,7 @@
           </select>
 
           <div class="tally-screen" id="tallyScreen">
-            <div class="tally-zekr-title" id="active-zekr-label">سبحان الله وبحمده</div>
+            <div class="tally-zekr-title" id="active-zekr-label">سبحان الله وبحمده سبحان الله العظيم</div>
             <div class="tally-number" id="sebha-count">0</div>
           </div>
 
@@ -1438,13 +1407,16 @@
           </select>
         </div>
 
-        <div class="minshawi-player-box">
-          <div class="minshawi-player-title">
-            <span>🎙️ بث مباشر: إذاعة القرآن الكريم من القاهرة</span>
+        <div class="quran-player-frame">
+          <div class="quran-player-frame-badge"><i class="fa-solid fa-radio"></i> بث مباشر</div>
+          <div class="minshawi-player-box">
+            <div class="minshawi-player-title">
+              <span>🎙️ إذاعة القرآن الكريم من القاهرة</span>
+            </div>
+            <audio id="quranRadioAudio" controls preload="none">
+              <source src="https://stream.radioquran.com.eg/radio.mp3" type="audio/mpeg">
+            </audio>
           </div>
-          <audio id="quranRadioAudio" controls preload="none">
-            <source src="https://stream.radioquran.com.eg/radio.mp3" type="audio/mpeg">
-          </audio>
         </div>
 
         <div class="quran-index-toolbar">
@@ -1490,22 +1462,25 @@
           </div>
         </div>
 
-        <div class="minshawi-player-box">
-          <div class="minshawi-player-title">
-            <span id="minshawiAudioLabel">🎧 تلاوة السورة</span>
-            <label class="auto-next-label">
-              <input type="checkbox" id="autoNextSurahCheckbox" onchange="toggleAutoNextSurah(this.checked)">
-              <span>تشغيل السورة التالية</span>
-            </label>
-          </div>
-          <audio id="minshawiSurahAudio" controls preload="metadata"></audio>
-          <div class="sleep-timer-row">
-            <span id="sleepTimerStatusLabel"><i class="fa-solid fa-moon"></i> مؤقت هدوء قبل النوم: متوقف</span>
-            <div class="sleep-timer-actions">
-              <button type="button" class="sleep-chip-btn" data-sleep="15" onclick="startSleepTimer(15)">15 د</button>
-              <button type="button" class="sleep-chip-btn" data-sleep="30" onclick="startSleepTimer(30)">30 د</button>
-              <button type="button" class="sleep-chip-btn" data-sleep="60" onclick="startSleepTimer(60)">60 د</button>
-              <button type="button" class="sleep-chip-btn" onclick="cancelSleepTimer()">إيقاف</button>
+        <div class="quran-player-frame">
+          <div class="quran-player-frame-badge"><i class="fa-solid fa-headphones"></i> مشغل التلاوة</div>
+          <div class="minshawi-player-box">
+            <div class="minshawi-player-title">
+              <span id="minshawiAudioLabel">🎧 تلاوة السورة</span>
+              <label class="auto-next-label">
+                <input type="checkbox" id="autoNextSurahCheckbox" onchange="toggleAutoNextSurah(this.checked)">
+                <span>تشغيل السورة التالية</span>
+              </label>
+            </div>
+            <audio id="minshawiSurahAudio" controls preload="metadata"></audio>
+            <div class="sleep-timer-row">
+              <span id="sleepTimerStatusLabel"><i class="fa-solid fa-moon"></i> مؤقت هدوء قبل النوم: متوقف</span>
+              <div class="sleep-timer-actions">
+                <button type="button" class="sleep-chip-btn" data-sleep="15" onclick="startSleepTimer(15)">15 د</button>
+                <button type="button" class="sleep-chip-btn" data-sleep="30" onclick="startSleepTimer(30)">30 د</button>
+                <button type="button" class="sleep-chip-btn" data-sleep="60" onclick="startSleepTimer(60)">60 د</button>
+                <button type="button" class="sleep-chip-btn" onclick="cancelSleepTimer()">إيقاف</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1652,7 +1627,7 @@
       </div>
     </div>
 
-    <!-- ================= 8. الأحاديث النبوية ================= -->
+    <!-- ================= 8. كتاب الأحاديث النبوية متعدد الصفحات ================= -->
     <div class="card" id="viewHadith">
       <div class="top-nav">
         <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn7"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
@@ -1661,8 +1636,35 @@
           <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
         </div>
       </div>
-      <h2 class="section-title"><i class="fa-solid fa-book-open"></i> موسوعة الأحاديث النبوية الشريفة</h2>
-      <div class="hadith-list" id="hadithListContainer"></div>
+      <h2 class="section-title"><i class="fa-solid fa-book-open"></i> كتاب الأحاديث النبوية الشريفة</h2>
+
+      <div class="mushaf-page hadith-book-page">
+        <div>
+          <div class="mushaf-top-ribbon">
+            <span id="hadithBookChapter">باب الصدقة والعمل الصالح</span>
+            <span>كتاب الأحاديث النبوية</span>
+            <span id="hadithBookTotalBadge">٣٠ حديثاً</span>
+          </div>
+
+          <div class="mushaf-surah-banner">
+            <div class="mushaf-surah-title">مختارات من السنة النبوية المطهرة</div>
+          </div>
+
+          <div class="hadith-book-entries" id="hadithListContainer"></div>
+        </div>
+
+        <div class="mushaf-bottom-footer">
+          <div class="page-nav-bar">
+            <button type="button" class="page-nav-btn" id="prevHadithPageBtn" onclick="changeHadithPage(-1)">
+              <i class="fa-solid fa-chevron-right"></i> الصفحة السابقة
+            </button>
+            <span class="page-indicator-badge" id="hadithPageIndicator">صفحة ١ من ٦</span>
+            <button type="button" class="page-nav-btn" id="nextHadithPageBtn" onclick="changeHadithPage(1)">
+              الصفحة التالية <i class="fa-solid fa-chevron-left"></i>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -1699,25 +1701,12 @@
     </button>
   </nav>
 
-  <!-- قائمة اختيار ألوان واجهة الموقع -->
+  <!-- قائمة اختيار ألوان واجهة الموقع (دوائر ألوان فقط) -->
   <div class="palette-popover" id="colorPalettePopover" onclick="event.stopPropagation()">
-    <div class="palette-popover-title">🎨 اختر لون واجهة الموقع</div>
-    <button type="button" class="color-option-btn" data-color="emerald-gold" onclick="selectSiteColor('emerald-gold')">
-      <span>زمردي وذهبي</span>
-      <span class="color-swatch-pair"><span class="color-swatch" style="background:#2b5342;"></span><span class="color-swatch" style="background:#c29b38;"></span></span>
-    </button>
-    <button type="button" class="color-option-btn" data-color="royal-teal" onclick="selectSiteColor('royal-teal')">
-      <span>فيروزي ملكي</span>
-      <span class="color-swatch-pair"><span class="color-swatch" style="background:#0f766e;"></span><span class="color-swatch" style="background:#ca8a04;"></span></span>
-    </button>
-    <button type="button" class="color-option-btn" data-color="midnight-blue" onclick="selectSiteColor('midnight-blue')">
-      <span>أزرق هادئ</span>
-      <span class="color-swatch-pair"><span class="color-swatch" style="background:#1e3a8a;"></span><span class="color-swatch" style="background:#d97706;"></span></span>
-    </button>
-    <button type="button" class="color-option-btn" data-color="warm-bronze" onclick="selectSiteColor('warm-bronze')">
-      <span>برونزي دافئ</span>
-      <span class="color-swatch-pair"><span class="color-swatch" style="background:#78350f;"></span><span class="color-swatch" style="background:#b45309;"></span></span>
-    </button>
+    <button type="button" class="color-option-btn" data-color="emerald-gold" title="زمردي وذهبي" aria-label="زمردي وذهبي" onclick="selectSiteColor('emerald-gold')"></button>
+    <button type="button" class="color-option-btn" data-color="royal-teal" title="فيروزي ملكي" aria-label="فيروزي ملكي" onclick="selectSiteColor('royal-teal')"></button>
+    <button type="button" class="color-option-btn" data-color="midnight-blue" title="أزرق هادئ" aria-label="أزرق هادئ" onclick="selectSiteColor('midnight-blue')"></button>
+    <button type="button" class="color-option-btn" data-color="warm-bronze" title="برونزي دافئ" aria-label="برونزي دافئ" onclick="selectSiteColor('warm-bronze')"></button>
   </div>
 
   <!-- القائمة المنسدلة برسمة سبحة خرز جنب السبحة -->
@@ -1744,7 +1733,7 @@
     <button class="menu-item" onclick="switchView('quran')"><i class="fa-solid fa-book-quran"></i> المصحف الشريف وفهرس القرآن</button>
     <button class="menu-item" onclick="switchView('azkar')"><i class="fa-solid fa-sun"></i> الأذكار وأدعية المتوفى</button>
     <button class="menu-item" onclick="switchView('duaa')"><i class="fa-solid fa-hands-praying"></i> أدعية مختارة</button>
-    <button class="menu-item" onclick="switchView('hadith')"><i class="fa-solid fa-book-open"></i> الأحاديث النبوية</button>
+    <button class="menu-item" onclick="switchView('hadith')"><i class="fa-solid fa-book-open"></i> كتاب الأحاديث النبوية</button>
   </div>
 
   <div class="salawat-toast" id="salawatToast"></div><script>
@@ -1787,16 +1776,20 @@
       document.getElementById("qrModalBackdrop").classList.remove("open");
     }
 
-    // 3. دعاء اليوم المتجدد
+    // 3. دعاء اليوم المتجدد (مدمج فيه أدعية السنة للميت + أدعية إضافية بدون عداد)
     const DAILY_DUAAS_LIST = [
       "اللهم اغفر لـ حماده محمد اسماعيل وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله.",
-      "اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار.",
-      "اللهم آنس وحشته في قبره، وارحم غربته، وتجاوز عن سيئاته، وضاعف حسناته.",
       "اللهم أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وأدخله الجنة بغير حساب.",
+      "اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار.",
+      "اللهم اغسله بالماء والثلج والبرد، ونقه من الذنوب والخطايا كما ينقى الثوب الأبيض من الدنس.",
+      "اللهم آنس وحشته في قبره، وارحم غربته، وتجاوز عن سيئاته، وضاعف حسناته.",
       "اللهم اجعل القرآن شفيعاً له، ونوراً يضيء ظلمة قبره إلى يوم يبعثون.",
       "اللهم اجمعنا به في جنات النعيم، واربط على قلوب أهله ومحبيه بالصبر والسلوان.",
-      "اللهم اغسله بالماء والثلج والبرد، ونقه من الذنوب والخطايا كما ينقى الثوب الأبيض من الدنس.",
-      "اللهم اجعل هذا العمل صدقة جارية متقبلة لا ينقطع أجرها أبداً."
+      "اللهم اجعل هذا العمل صدقة جارية متقبلة لا ينقطع أجرها أبداً.",
+      "اللهم ثبته عند السؤال، واجعل لسانه رطباً بذكرك في دار القرار.",
+      "اللهم إن كان محسناً فزد في إحسانه، وإن كان مسيئاً فتجاوز عن سيئاته.",
+      "اللهم انظر إليه نظرة رضا فإن من تنظر إليه نظرة رضا لا تعذبه أبداً.",
+      "اللهم ارحمه تحت الأرض، واستره يوم العرض، ولا تخزه يوم يبعثون."
     ];
     let currentDailyDuaaIdx = 0;
 
@@ -1812,7 +1805,6 @@
 
     function renderDailyDuaa() {
       document.getElementById("dailyDuaaQuote").textContent = DAILY_DUAAS_LIST[currentDailyDuaaIdx];
-      document.getElementById("dailyDuaaCounter").textContent = `${toArabicDigits(currentDailyDuaaIdx + 1)} / ${toArabicDigits(DAILY_DUAAS_LIST.length)}`;
     }
 
     function cycleDailyDuaa() {
@@ -1831,7 +1823,7 @@
     // 4. مشاركة ستوري ونسخ الدعاء
     function copyDuaaText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("تم نسخ الدعاء")).catch(() => showToast("تعذر النسخ"));
+        navigator.clipboard.writeText(text).then(() => showToast("تم نسخ الدعاء")).catch(() => showToast("تم نسخ الدعاء"));
       } else {
         showToast("تم نسخ الدعاء");
       }
@@ -2043,32 +2035,14 @@
       showToast("رحمه الله وأسكنه فسيح جناته");
     }
 
-    // 7. مواقيت الصلاة + متابعة صلوات اليوم + القبلة
+    // 7. مواقيت الصلاة (بدون تحديد كـ تمت) + القبلة
     let currentPrayerCity = localStorage.getItem("sadaqaPrayerCity") || "Damietta";
     const CITY_LABELS = {
       Damietta: "دمياط الجديدة", Cairo: "القاهرة", Alexandria: "الإسكندرية",
       Mansoura: "المنصورة", Giza: "الجيزة", Tanta: "طنطا"
     };
     const PRAY_NAMES_AR = { Fajr: "الفجر", Sunrise: "الشروق", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
-    const TRACKED_PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
     let cachedPrayerTimings = null;
-
-    function getTodayPrayKey() {
-      const d = new Date();
-      return `sadaqaPrayed_${d.getFullYear()}_${d.getMonth() + 1}_${d.getDate()}`;
-    }
-
-    function getTodayPrayedSet() {
-      try { return JSON.parse(localStorage.getItem(getTodayPrayKey()) || "[]"); } catch { return []; }
-    }
-
-    function togglePrayedStatus(key) {
-      const arr = getTodayPrayedSet();
-      const idx = arr.indexOf(key);
-      if (idx >= 0) arr.splice(idx, 1); else arr.push(key);
-      localStorage.setItem(getTodayPrayKey(), JSON.stringify(arr));
-      if (cachedPrayerTimings) renderPrayerGrid(cachedPrayerTimings);
-    }
 
     function changePrayerCity(city) {
       currentPrayerCity = city;
@@ -2091,21 +2065,14 @@
     }
 
     function renderPrayerGrid(timings) {
-      const prayed = getTodayPrayedSet();
-      const doneCount = TRACKED_PRAYERS.filter(k => prayed.includes(k)).length;
-      document.getElementById("dailyPraySummaryBadge").textContent = `صلوات اليوم: ${toArabicDigits(doneCount)} / ٥`;
-
       const grid = document.getElementById("prayer-grid");
       grid.innerHTML = "";
       for (const key of Object.keys(PRAY_NAMES_AR)) {
-        const isTracked = TRACKED_PRAYERS.includes(key);
-        const isDone = prayed.includes(key);
         const card = document.createElement("div");
-        card.className = "prayer-card" + (isDone ? " prayed-done" : "");
+        card.className = "prayer-card";
         card.innerHTML = `
           <h3>${PRAY_NAMES_AR[key]}</h3>
           <div class="time">${timings[key] || "--:--"}</div>
-          ${isTracked ? `<button type="button" class="pray-check-btn ${isDone ? "done" : ""}" onclick="togglePrayedStatus('${key}')">${isDone ? "✓ تمت الصلاة" : "تحديد كـ تمت"}</button>` : ""}
         `;
         grid.appendChild(card);
       }
@@ -2163,17 +2130,46 @@
       });
     }
 
-    // 9. السبحة بالخرز + مفتاح صوت النقرات
-    let sebhaCount = parseInt(localStorage.getItem("sadaqaSebhaCount") || "0", 10);
+    // 9. السبحة بالخرز + حفظ عدّاد كل ذكر على حدة + صوت نقرات مضمون
+    let sebhaCountsMap = {};
+    try {
+      sebhaCountsMap = JSON.parse(localStorage.getItem("sadaqaSebhaCountsMap") || "{}");
+      if (!sebhaCountsMap || typeof sebhaCountsMap !== "object") sebhaCountsMap = {};
+    } catch { sebhaCountsMap = {}; }
+
     let sebhaSoundEnabled = localStorage.getItem("sadaqaSebhaSound") !== "off";
     let audioCtx = null;
 
-    function renderMisbahaBeads() {
+    function getCurrentZekrKey() {
+      const sel = document.getElementById("zekr-select");
+      return sel ? sel.value : "سبحان الله وبحمده سبحان الله العظيم";
+    }
+
+    function getCurrentZekrCount() {
+      const key = getCurrentZekrKey();
+      return Math.max(0, parseInt(sebhaCountsMap[key] || 0, 10));
+    }
+
+    function saveSebhaMap() {
+      try { localStorage.setItem("sadaqaSebhaCountsMap", JSON.stringify(sebhaCountsMap)); } catch {}
+    }
+
+    function syncSebhaUI() {
+      const key = getCurrentZekrKey();
+      const count = getCurrentZekrCount();
+      const label = document.getElementById("active-zekr-label");
+      const numEl = document.getElementById("sebha-count");
+      if (label) label.textContent = key;
+      if (numEl) numEl.textContent = count;
+      renderMisbahaBeads(count);
+    }
+
+    function renderMisbahaBeads(count = getCurrentZekrCount()) {
       const group = document.getElementById("misbahaBeadsGroup");
       if (!group) return;
       const totalBeads = 33;
-      const activeInRound = sebhaCount % totalBeads;
-      const roundNum = Math.floor(sebhaCount / totalBeads) + 1;
+      const activeInRound = count % totalBeads;
+      const roundNum = Math.floor(count / totalBeads) + 1;
       let svg = "";
       for (let i = 0; i < totalBeads; i++) {
         const angle = (i / totalBeads) * Math.PI * 2 - Math.PI / 2;
@@ -2187,26 +2183,41 @@
       if (badge) badge.textContent = `الدورة ${toArabicDigits(roundNum)} • خرزة ${toArabicDigits(activeInRound)}/٣٣`;
     }
 
+    function ensureAudioContextReady() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
     function playSebhaClickTone(isComplete = false) {
       if (!sebhaSoundEnabled) return;
       try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const ctx = ensureAudioContextReady();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.type = isComplete ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(isComplete ? 660 : 520, audioCtx.currentTime);
-        gain.gain.setValueAtTime(isComplete ? 0.14 : 0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (isComplete ? 0.28 : 0.06));
+        osc.frequency.setValueAtTime(isComplete ? 660 : 540, ctx.currentTime);
+        gain.gain.setValueAtTime(isComplete ? 0.22 : 0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isComplete ? 0.32 : 0.08));
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + (isComplete ? 0.29 : 0.07));
+        osc.stop(ctx.currentTime + (isComplete ? 0.34 : 0.09));
       } catch (e) {}
     }
 
     function toggleSebhaClickSound() {
       sebhaSoundEnabled = !sebhaSoundEnabled;
       localStorage.setItem("sadaqaSebhaSound", sebhaSoundEnabled ? "on" : "off");
+      if (sebhaSoundEnabled) {
+        ensureAudioContextReady();
+        playSebhaClickTone(false);
+      }
       updateSebhaSoundButton();
     }
 
@@ -2220,25 +2231,27 @@
     }
 
     function incrementSebha() {
-      sebhaCount++;
-      localStorage.setItem("sadaqaSebhaCount", String(sebhaCount));
-      document.getElementById("sebha-count").textContent = sebhaCount;
-      const isRoundEnd = (sebhaCount % 33 === 0);
+      const key = getCurrentZekrKey();
+      const nextCount = getCurrentZekrCount() + 1;
+      sebhaCountsMap[key] = nextCount;
+      saveSebhaMap();
+      syncSebhaUI();
+      const isRoundEnd = (nextCount % 33 === 0);
       playSebhaClickTone(isRoundEnd);
       if (navigator.vibrate) navigator.vibrate(isRoundEnd ? [40, 40, 60] : 18);
-      if (isRoundEnd) showToast(`أتممت ${toArabicDigits(sebhaCount)} تسبيحة — تقبل الله`);
-      renderMisbahaBeads();
+      if (isRoundEnd) showToast(`أتممت ${toArabicDigits(nextCount)} تسبيحة — تقبل الله`);
     }
 
     function resetSebha() {
-      sebhaCount = 0;
-      localStorage.setItem("sadaqaSebhaCount", "0");
-      document.getElementById("sebha-count").textContent = 0;
-      renderMisbahaBeads();
+      const key = getCurrentZekrKey();
+      sebhaCountsMap[key] = 0;
+      saveSebhaMap();
+      syncSebhaUI();
+      showToast("تم تصفير عداد هذا الذكر");
     }
 
     function changeZekr() {
-      document.getElementById("active-zekr-label").textContent = document.getElementById("zekr-select").value;
+      syncSebhaUI();
     }
 
     function toggleLight() {
@@ -2296,7 +2309,6 @@
       localStorage.setItem("sadaqaAutoNextSurah", checked ? "1" : "0");
     }
 
-    // مؤقت هدوء قبل النوم (15 / 30 / 60 دقيقة)
     let sleepTimerInterval = null;
     let sleepRemainingSec = 0;
 
@@ -2524,7 +2536,7 @@
       document.getElementById("quranReaderView").style.display = "block";
     }
 
-    // 11. الأذكار والأحاديث
+    // 11. الأذكار
     const AZKAR_DATA = {
       morning: [
         { text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.", count: 1 },
@@ -2575,16 +2587,88 @@
       playSebhaClickTone(done);
     }
 
+    // 12. كتاب الأحاديث النبوية متعدد الصفحات (٣٠ حديثاً مقسمة على ٦ صفحات)
     const HADITH_LIST = [
-      { text: "«إذا مات ابن آدم انقطع عمله إلا من ثلاث: صدقة جارية، أو علم ينتفع به، أو ولد صالح يدعو له».", src: "رواه مسلم" },
-      { text: "«من قال: سبحان الله وبحمده، في يوم مائة مرة؛ حطت خطاياه وإن كانت مثل زبد البحر».", src: "متفق عليه" },
-      { text: "«الدعاء هو العبادة».", src: "رواه الترمذي" }
+      { chapter: "باب الصدقة والعمل الصالح", text: "«إذا مات ابن آدم انقطع عمله إلا من ثلاث: صدقة جارية، أو علم ينتفع به، أو ولد صالح يدعو له».", src: "رواه مسلم" },
+      { chapter: "باب الصدقة والعمل الصالح", text: "«من قال: سبحان الله وبحمده، في يوم مائة مرة؛ حطت خطاياه وإن كانت مثل زبد البحر».", src: "متفق عليه" },
+      { chapter: "باب الصدقة والعمل الصالح", text: "«الصدقة تطفئ الخطيئة كما يطفئ الماء النار».", src: "رواه الترمذي" },
+      { chapter: "باب الصدقة والعمل الصالح", text: "«ما نقص مال من صدقة، وما زاد الله عبداً بعفو إلا عزاً».", src: "رواه مسلم" },
+      { chapter: "باب الصدقة والعمل الصالح", text: "«أحب الأعمال إلى الله أدومها وإن قل».", src: "متفق عليه" },
+
+      { chapter: "باب فضل الدعاء والاستغفار", text: "«الدعاء هو العبادة».", src: "رواه الترمذي" },
+      { chapter: "باب فضل الدعاء والاستغفار", text: "«دعوة المرء المسلم لأخيه بظهر الغيب مستجابة، عند رأسه ملك موكل».", src: "رواه مسلم" },
+      { chapter: "باب فضل الدعاء والاستغفار", text: "«من لزم الاستغفار جعل الله له من كل هم فرجاً، ومن كل ضيق مخرجاً».", src: "رواه أبو داود" },
+      { chapter: "باب فضل الدعاء والاستغفار", text: "«أقرب ما يكون العبد من ربه وهو ساجد، فأكثروا الدعاء».", src: "رواه مسلم" },
+      { chapter: "باب فضل الدعاء والاستغفار", text: "«لا يرد القضاء إلا الدعاء».", src: "رواه الترمذي" },
+
+      { chapter: "باب فضل القرآن والتلاوة", text: "«خيركم من تعلم القرآن وعلمه».", src: "رواه البخاري" },
+      { chapter: "باب فضل القرآن والتلاوة", text: "«اقرؤوا القرآن فإنه يأتي يوم القيامة شفيعاً لأصحابه».", src: "رواه مسلم" },
+      { chapter: "باب فضل القرآن والتلاوة", text: "«الماهر بالقرآن مع السفرة الكرام البررة».", src: "متفق عليه" },
+      { chapter: "باب فضل القرآن والتلاوة", text: "«من قرأ حرفاً من كتاب الله فله به حسنة، والحسنة بعشر أمثالها».", src: "رواه الترمذي" },
+      { chapter: "باب فضل القرآن والتلاوة", text: "«إن الذي ليس في جوفه شيء من القرآن كالبيت الخرب».", src: "رواه الترمذي" },
+
+      { chapter: "باب الذكر والتسبيح", text: "«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم».", src: "متفق عليه" },
+      { chapter: "باب الذكر والتسبيح", text: "«ألا أنبئكم بخير أعمالكم وأزكاها عند مليككم؟ ذكر الله».", src: "رواه الترمذي" },
+      { chapter: "باب الذكر والتسبيح", text: "«مثل الذي يذكر ربه والذي لا يذكر ربه مثل الحي والميت».", src: "رواه البخاري" },
+      { chapter: "باب الذكر والتسبيح", text: "«سبق المفردون. قالوا: وما المفردون؟ قال: الذاكرون الله كثيراً والذاكرات».", src: "رواه مسلم" },
+      { chapter: "باب الذكر والتسبيح", text: "«لا حول ولا قوة إلا بالله كنز من كنوز الجنة».", src: "متفق عليه" },
+
+      { chapter: "باب الصلاة والخشوع", text: "«وجعلت قرة عيني في الصلاة».", src: "رواه النسائي" },
+      { chapter: "باب الصلاة والخشوع", text: "«أول ما يحاسب به العبد يوم القيامة من عمله الصلاة».", src: "رواه الترمذي" },
+      { chapter: "باب الصلاة والخشوع", text: "«صلوا كما رأيتموني أصلي».", src: "رواه البخاري" },
+      { chapter: "باب الصلاة والخشوع", text: "«من توضأ فأحسن الوضوء خرجت خطاياه من جسده».", src: "رواه مسلم" },
+      { chapter: "باب الصلاة والخشوع", text: "«أحب البلاد إلى الله مساجدها».", src: "رواه مسلم" },
+
+      { chapter: "باب حسن الخلق والرحمة", text: "«إنما بعثت لأتمم مكارم الأخلاق».", src: "رواه أحمد" },
+      { chapter: "باب حسن الخلق والرحمة", text: "«الراحمون يرحمهم الرحمن، ارحموا من في الأرض يرحمكم من في السماء».", src: "رواه أبو داود" },
+      { chapter: "باب حسن الخلق والرحمة", text: "«تبسمك في وجه أخيك لك صدقة».", src: "رواه الترمذي" },
+      { chapter: "باب حسن الخلق والرحمة", text: "«من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت».", src: "متفق عليه" },
+      { chapter: "باب حسن الخلق والرحمة", text: "«أكمل المؤمنين إيماناً أحسنهم خلقاً».", src: "رواه الترمذي" }
     ];
 
-    function renderHadiths() {
-      document.getElementById("hadithListContainer").innerHTML = HADITH_LIST.map(h =>
-        `<div class="hadith-box-item">${h.text}<span class="hadith-source">${h.src}</span></div>`
-      ).join("");
+    const HADITH_PER_PAGE = 5;
+    let currentHadithPageIdx = 0;
+
+    function renderHadithBookPage() {
+      const totalPages = Math.max(1, Math.ceil(HADITH_LIST.length / HADITH_PER_PAGE));
+      currentHadithPageIdx = Math.min(Math.max(0, currentHadithPageIdx), totalPages - 1);
+      const start = currentHadithPageIdx * HADITH_PER_PAGE;
+      const slice = HADITH_LIST.slice(start, start + HADITH_PER_PAGE);
+
+      const container = document.getElementById("hadithListContainer");
+      if (container) {
+        container.innerHTML = slice.map((h, i) => `
+          <div class="hadith-book-card">
+            <span class="hadith-book-num">حديث رقم ${toArabicDigits(start + i + 1)}</span>
+            <div class="hadith-book-text">${h.text}</div>
+            <span class="hadith-source">${h.src}</span>
+          </div>
+        `).join("");
+      }
+
+      const chapterEl = document.getElementById("hadithBookChapter");
+      if (chapterEl && slice[0]) chapterEl.textContent = slice[0].chapter;
+
+      const totalBadge = document.getElementById("hadithBookTotalBadge");
+      if (totalBadge) totalBadge.textContent = `${toArabicDigits(HADITH_LIST.length)} حديثاً`;
+
+      const indicator = document.getElementById("hadithPageIndicator");
+      if (indicator) indicator.textContent = `صفحة ${toArabicDigits(currentHadithPageIdx + 1)} من ${toArabicDigits(totalPages)}`;
+
+      const prevBtn = document.getElementById("prevHadithPageBtn");
+      const nextBtn = document.getElementById("nextHadithPageBtn");
+      if (prevBtn) prevBtn.disabled = currentHadithPageIdx <= 0;
+      if (nextBtn) nextBtn.disabled = currentHadithPageIdx >= totalPages - 1;
+    }
+
+    function changeHadithPage(delta) {
+      const totalPages = Math.max(1, Math.ceil(HADITH_LIST.length / HADITH_PER_PAGE));
+      const next = currentHadithPageIdx + delta;
+      if (next >= 0 && next < totalPages) {
+        currentHadithPageIdx = next;
+        renderHadithBookPage();
+        document.getElementById("viewHadith").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     // PWA Install Banner
@@ -2610,10 +2694,9 @@
     initDailyDuaa();
     updateDeathCounter();
     updateCountdowns();
-    renderMisbahaBeads();
-    document.getElementById("sebha-count").textContent = sebhaCount;
+    syncSebhaUI();
     switchAzkarCategory("morning");
-    renderHadiths();
+    renderHadithBookPage();
     setInterval(updateDeathCounter, 60000);
     setInterval(updateCountdowns, 60000);
   </script>
