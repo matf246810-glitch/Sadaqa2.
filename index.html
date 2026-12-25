@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-version="Update 1 - Muslim Services Hub">
+<html lang="ar" dir="rtl" data-version="Update 2 - Zakat Live Prices and Readability">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1614,6 +1614,32 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 @media(max-width:650px){.services-grid{grid-template-columns:1fr}.service-row{grid-template-columns:1fr}.service-day-grid{gap:3px}.service-day{font-size:.75rem;padding:7px 0}.services-hero{padding:19px}}
 </style>
 
+
+<style id="sakina-update-2-readability">
+/* Update 2 — clearer typography and higher contrast in the Services hub */
+#viewServices{color:#243448!important}
+#viewServices .services-hero{background:linear-gradient(135deg,#174b3c,#18364b)!important}
+#viewServices .service-card{background:#fffdf8!important;color:#26364a!important;border:1px solid #d8cba9!important;box-shadow:0 9px 26px rgba(20,38,49,.09)!important}
+#viewServices .service-card h3{color:#174b3c!important;font-size:1.13rem!important;font-weight:800!important}
+#viewServices .service-card p,#viewServices .service-card li,#viewServices .service-card label,#viewServices .service-muted,#viewServices .service-note{color:#344256!important;opacity:1!important}
+#viewServices .service-card label{display:block;font-weight:800;font-size:.96rem;margin-top:8px}
+#viewServices .service-card input,#viewServices .service-card select{background:#fff!important;color:#1f2937!important;border:1.5px solid #b9c5c1!important;font-size:1rem!important;font-weight:600!important;min-height:46px}
+#viewServices .service-card input::placeholder{color:#77818d!important;opacity:1}
+#viewServices .service-result{background:#f2f6f2!important;color:#203447!important;border:1px solid #c8d8ce!important;font-weight:700}
+#viewServices .service-btn{background:#174b3c!important;color:#fff!important;border:1px solid #174b3c!important}
+#viewServices .service-btn.secondary{background:#e9efe9!important;color:#203d35!important;border:1px solid #b7c9bd!important}
+#viewServices .service-note{font-size:.9rem!important;line-height:1.95!important}
+.zakat-live-panel{background:linear-gradient(135deg,#f3f7f2,#f8f2e5);border:1px solid #c9d8cb;border-radius:15px;padding:13px;margin:12px 0 16px}
+.zakat-price-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#174b3c;font-weight:800}
+.zakat-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:11px}
+.zakat-price-tile{background:#fff;border:1px solid #d8dfd7;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.zakat-price-tile span{font-size:.88rem;color:#4a5968;font-weight:700}.zakat-price-tile strong{font-size:1.18rem;color:#174b3c;direction:rtl}.zakat-price-tile small,.zakat-price-status{font-size:.78rem;color:#596879;line-height:1.7}
+.zakat-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zakat-selected-price{font-size:.9rem;font-weight:800;color:#174b3c;background:#edf3ed;border-radius:9px;padding:8px 10px;margin:-3px 0 10px}
+#viewServices a{color:#175b8a!important;text-decoration:underline}
+@media(max-width:650px){.zakat-price-grid,.zakat-field-grid{grid-template-columns:1fr}.zakat-price-head .service-btn{width:100%}}
+</style>
+
 </head><body onclick="closePopupsOnClickOutside(event)">
 
   <!-- شاشة ترحيب هادية (3 ثواني أو بلمسة) -->
@@ -2137,11 +2163,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
   <section class="services-hub">
     <div class="services-hero"><h2>🌿 خدمات المسلم</h2><p>أدوات ومعلومات عملية تساعدك في عبادتك ويومك، في مكان واحد وبواجهة بسيطة.</p></div>
     <div id="sakinaOfflineStatus" class="service-offline">جاري التحقق من وضع الاتصال...</div>
-    <div class="service-card">
-      <h3>🔍 البحث الشامل</h3><p class="service-muted">ابحث في محتوى سَكينة عن آية أو دعاء أو ذكر أو حديث أو خدمة.</p>
-      <input id="sakinaSearchInput" type="search" placeholder="اكتب كلمة للبحث..." oninput="searchSakinaContent()" aria-label="البحث في سكينة">
-      <div id="sakinaSearchResults" class="service-search-results" aria-live="polite"></div>
-    </div>
     <div class="services-grid">
       <div class="service-card"><h3>🧭 دليل المسلم</h3><p class="service-muted">شرح مختصر لأهم خطوات العبادات الأساسية.</p>
         <label for="muslimGuideSelect">اختر الموضوع</label><select id="muslimGuideSelect" onchange="renderMuslimGuide()">
@@ -2154,14 +2175,31 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
         <div id="hijriMonthTitle" style="font-weight:800;margin-top:10px"></div><div id="hijriCalendarGrid" class="service-day-grid"></div>
         <p class="service-note">التاريخ الهجري المعروض تقديري وفق تقويم أم القرى، وقد يختلف بدء الشهر حسب الرؤية والبلد.</p>
       </div>
-      <div class="service-card"><h3>🧮 حاسبة الزكاة</h3><p class="service-muted">أدخل قيمة ما تملكه وسعر الجرام الذي تريد اعتمادَه للحساب.</p>
-        <label>قيمة المال النقدي (بالعملة المحلية)</label><input type="number" min="0" id="zakatCash" placeholder="مثال: 50000">
-        <label>سعر جرام الذهب عيار 24</label><input type="number" min="0" id="zakatGoldPrice" placeholder="سعر الجرام اليوم">
-        <label>وزن الذهب الخالص (جرام)</label><input type="number" min="0" step="0.01" id="zakatGoldWeight" placeholder="اختياري">
-        <label>سعر جرام الفضة</label><input type="number" min="0" id="zakatSilverPrice" placeholder="سعر الجرام اليوم">
-        <label>وزن الفضة (جرام)</label><input type="number" min="0" step="0.01" id="zakatSilverWeight" placeholder="اختياري">
-        <button class="service-btn" onclick="calculateZakat()">احسب الزكاة</button><div id="zakatResult" class="service-result" aria-live="polite">أدخل البيانات لعرض نتيجة تقديرية.</div>
-        <p class="service-note">الحساب إرشادي: النصاب التقريبي 85 جرامًا من الذهب أو 595 جرامًا من الفضة، ومقدار الزكاة 2.5% عند تحقق شروطها ومنها حولان الحول. زكاة الحلي والديون وتفاصيل النصاب فيها خلاف فقهي؛ راجع دار الإفتاء أو عالمًا موثوقًا. لا تُدخل قيمة الذهب والفضة مرتين إذا كانت ضمن إجمالي المال.</p>
+      <div class="service-card zakat-card"><h3>🧮 حاسبة الزكاة</h3>
+        <p class="service-muted">أسعار استرشادية تتحدث تلقائيًا، واختر عيار الذهب أو نقاوة الفضة لحساب قيمة الجرام.</p>
+        <div class="zakat-live-panel" aria-live="polite">
+          <div class="zakat-price-head"><strong>أسعار المعادن الآن</strong><button type="button" class="service-btn secondary" id="refreshMetalPrices" onclick="refreshMetalPrices(true)">↻ تحديث الأسعار</button></div>
+          <div class="zakat-price-grid">
+            <div class="zakat-price-tile"><span>ذهب عيار 24 / جرام</span><strong id="liveGold24">جارٍ التحميل...</strong><small id="liveGoldUpdated">—</small></div>
+            <div class="zakat-price-tile"><span>فضة نقاوة 999 / جرام</span><strong id="liveSilver999">جارٍ التحميل...</strong><small id="liveSilverUpdated">—</small></div>
+          </div>
+          <div id="metalPriceStatus" class="zakat-price-status">يتم جلب السعر من مصدر أسعار المعادن.</div>
+        </div>
+        <label for="zakatCash">قيمة المال النقدي (جنيه مصري)</label><input type="number" min="0" step="0.01" id="zakatCash" placeholder="مثال: 50000">
+        <div class="zakat-field-grid">
+          <div><label for="zakatGoldKarat">عيار الذهب</label><select id="zakatGoldKarat" onchange="updateZakatSelectedPrices()"><option value="24">24 قيراط</option><option value="23">23 قيراط</option><option value="22">22 قيراط</option><option value="21" selected>21 قيراط</option><option value="20">20 قيراط</option><option value="19">19 قيراط</option><option value="18">18 قيراط</option><option value="17">17 قيراط</option><option value="16">16 قيراط</option><option value="15">15 قيراط</option><option value="14">14 قيراط</option><option value="13">13 قيراط</option><option value="12">12 قيراط</option><option value="11">11 قيراط</option><option value="10">10 قيراط</option><option value="9">9 قيراط</option><option value="8">8 قيراط</option></select></div>
+          <div><label for="zakatGoldWeight">وزن الذهب (جرام)</label><input type="number" min="0" step="0.01" id="zakatGoldWeight" placeholder="اختياري"></div>
+        </div>
+        <div id="selectedGoldPrice" class="zakat-selected-price">سعر الجرام حسب العيار: —</div>
+        <div class="zakat-field-grid">
+          <div><label for="zakatSilverPurity">نقاوة الفضة</label><select id="zakatSilverPurity" onchange="updateZakatSelectedPrices()"><option value="999">999 (فضة نقية)</option><option value="958">958</option><option value="950">950</option><option value="925" selected>925 (إسترليني)</option><option value="900">900</option><option value="875">875</option><option value="835">835</option><option value="830">830</option><option value="800">800</option><option value="750">750</option><option value="700">700</option><option value="625">625</option><option value="500">500</option><option value="400">400</option><option value="375">375</option></select></div>
+          <div><label for="zakatSilverWeight">وزن الفضة (جرام)</label><input type="number" min="0" step="0.01" id="zakatSilverWeight" placeholder="اختياري"></div>
+        </div>
+        <div id="selectedSilverPrice" class="zakat-selected-price">سعر الجرام حسب النقاوة: —</div>
+        <label for="zakatNisabBasis">أساس تقدير النصاب</label><select id="zakatNisabBasis"><option value="gold">قيمة 85 جرامًا من ذهب عيار 24</option><option value="silver">قيمة 595 جرامًا من الفضة النقية</option></select>
+        <button class="service-btn" onclick="calculateZakat()">احسب الزكاة</button><div id="zakatResult" class="service-result" aria-live="polite">أدخل المبالغ والأوزان لعرض نتيجة تقديرية.</div>
+        <p class="service-note">تنبيه: السعر المعروض سعر فوري عالمي استرشادي محوّل للجنيه، وليس تسعيرة محلات الصاغة؛ قد تختلف الأسعار المحلية والمصنعية والضرائب. سعر الذهب والفضة يتحدث من المصدر كل نحو 30 ثانية، بينما سعر صرف الدولار يُحدّث عادةً يوميًا. الحساب ليس فتوى؛ مقدار الزكاة 2.5% عند تحقق شروطها ومنها حولان الحول، وتوجد تفاصيل وخلاف فقهي في زكاة الحلي والديون واختيار النصاب. لا تكرر إدخال قيمة المعدن ضمن النقد.</p>
+        <p class="service-note"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">أسعار الصرف بواسطة ExchangeRate-API</a> · <a href="https://gold-api.com" target="_blank" rel="noopener">أسعار المعادن بواسطة Gold API</a></p>
       </div>
       <div class="service-card"><h3>🌙 مواقيت الصيام</h3><p class="service-muted">مواعيد الإمساك والإفطار وفق مواقيت الصلاة المحمّلة للمدينة المختارة في قسم الصلاة.</p>
         <div id="fastingTimesResult" class="service-result">اضغط تحديث لعرض المواعيد.</div><button class="service-btn" onclick="refreshFastingTimes()">تحديث المواقيت</button>
@@ -3260,29 +3298,27 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
   istikhara:'يُصلّي ركعتين من غير الفريضة، ثم يدعو بدعاء الاستخارة الوارد، ويسمّي حاجته، ويسأل الله أن يقدّر له الخير وييسّره.',
   sick:'لا بأس طهور إن شاء الله. أسأل الله العظيم رب العرش العظيم أن يشفيك.'
  };
- const searchItems=[
-  ['آية','﴿ ربنا اغفر لنا ولإخواننا الذين سبقونا بالإيمان ﴾','آية قرآنية – سورة الحشر، الآية ١٠'],
-  ['آية','﴿ إن مع العسر يسرا ﴾','آية قرآنية – سورة الشرح، الآية ٦'],
-  ['ذكر','سبحان الله وبحمده، سبحان الله العظيم','ذكر'],['ذكر','أستغفر الله العظيم','استغفار'],['ذكر','لا حول ولا قوة إلا بالله','ذكر'],
-  ['دعاء','رب اغفر لي وتب علي إنك أنت التواب الرحيم','دعاء'],['دعاء','اللهم إني أسألك العفو والعافية في الدنيا والآخرة','دعاء'],
-  ['حديث','إنما الأعمال بالنيات','حديث – صحيح البخاري وصحيح مسلم'],
-  ['خدمة','دليل المسلم','شرح مبسط للوضوء والصلاة والتيمم والغسل'],['خدمة','حاسبة الزكاة','حساب تقديري للنصاب ومقدار الزكاة'],
-  ['خدمة','التقويم الهجري','التاريخ الهجري وعرض الشهر'],['خدمة','مواقيت الصيام','الفجر والمغرب والأيام المستحب صيامها']
- ];
  window.renderMuslimGuide=function(){const v=document.getElementById('muslimGuideSelect').value;const x=guide[v];document.getElementById('muslimGuideContent').innerHTML='<strong>'+x[0]+'</strong><br>'+x[1];};
  let hijriOffset=0;
  function hijriParts(date){let f;try{f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});}catch(e){f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'});}return f.formatToParts(date);}
  function renderHijri(){const now=new Date();const p=hijriParts(now);document.getElementById('hijriTodayLabel').textContent='اليوم: '+p.map(x=>x.value).join('');let anchor=new Date(now);anchor.setDate(anchor.getDate()+hijriOffset*30);const parts=hijriParts(anchor);const month=parts.find(x=>x.type==='month')?.value||'';const year=parts.find(x=>x.type==='year')?.value||'';document.getElementById('hijriMonthTitle').textContent=month+' '+year;let first=new Date(anchor);for(let i=0;i<32;i++){let prev=new Date(first);prev.setDate(prev.getDate()-1);let pp=hijriParts(prev);if(pp.find(x=>x.type==='month')?.value!==month||pp.find(x=>x.type==='year')?.value!==year)break;first=prev;}let grid=document.getElementById('hijriCalendarGrid');grid.innerHTML='';['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'].forEach(x=>{let e=document.createElement('div');e.className='service-day';e.textContent=x;grid.appendChild(e)});for(let i=0;i<first.getDay();i++){let e=document.createElement('div');grid.appendChild(e)}for(let i=0;i<31;i++){let day=new Date(first);day.setDate(first.getDate()+i);let dp=hijriParts(day);if(dp.find(x=>x.type==='month')?.value!==month||dp.find(x=>x.type==='year')?.value!==year)break;let e=document.createElement('div');e.className='service-day';e.textContent=dp.find(x=>x.type==='day')?.value||'';if(day.toDateString()===now.toDateString())e.classList.add('today');grid.appendChild(e)}}
  window.shiftHijriMonth=function(n){hijriOffset+=n;renderHijri()};
- window.calculateZakat=function(){const cash=+document.getElementById('zakatCash').value||0,gp=+document.getElementById('zakatGoldPrice').value||0,gw=+document.getElementById('zakatGoldWeight').value||0,sp=+document.getElementById('zakatSilverPrice').value||0,sw=+document.getElementById('zakatSilverWeight').value||0;const goldValue=gw*gp,silverValue=sw*sp,total=cash+goldValue+silverValue;let threshold=gp?85*gp:0;let result='';if(!gp&&!cash&&!goldValue&&!silverValue){result='أدخل قيمة المال أو الذهب أو الفضة، مع سعر الجرام المناسب.';}else if(!gp){result='أدخل سعر جرام الذهب عيار 24 لحساب النصاب النقدي التقريبي.';}else{let due=total*0.025;result='إجمالي القيم المدخلة: '+total.toLocaleString('ar-EG',{maximumFractionDigits:2})+'<br>النصاب النقدي التقريبي (قيمة ٨٥ جرام ذهب): '+threshold.toLocaleString('ar-EG',{maximumFractionDigits:2})+'<br>'+(total>=threshold?'إذا تحققت بقية الشروط، فالزكاة التقديرية: '+due.toLocaleString('ar-EG',{maximumFractionDigits:2}):'الإجمالي المدخل أقل من النصاب المحسوب بالذهب؛ لا تظهر زكاة نقدية وفق هذا التقدير.')+'<br><span style="font-weight:400">ملاحظة: هذا جمع للقيم التي أدخلتها، وليس فتوى بحكم كل نوع من الممتلكات.</span>';}document.getElementById('zakatResult').innerHTML=result;};
+ const METAL_CACHE_KEY='sakinaMetalQuotes_v2';
+ const OUNCE_GRAMS=31.1034768;
+ let metalQuotes=null;
+ function moneyEGP(v){return Number(v).toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';}
+ function readMetalCache(){try{const x=JSON.parse(localStorage.getItem(METAL_CACHE_KEY)||'null');if(x&&x.gold24&&x.silver999&&x.usdEgp){metalQuotes=x;return true;}}catch(e){}return false;}
+ function renderMetalPrices(){if(!metalQuotes)return;document.getElementById('liveGold24').textContent=moneyEGP(metalQuotes.gold24);document.getElementById('liveSilver999').textContent=moneyEGP(metalQuotes.silver999);const stamp=metalQuotes.metalUpdated?new Date(metalQuotes.metalUpdated):null;const stampText=stamp&&!isNaN(stamp)?stamp.toLocaleString('ar-EG'):'وقت غير متاح';document.getElementById('liveGoldUpdated').textContent='آخر تحديث: '+stampText;document.getElementById('liveSilverUpdated').textContent='آخر تحديث: '+stampText;document.getElementById('metalPriceStatus').textContent='سعر الصرف المستخدم: 1 دولار = '+Number(metalQuotes.usdEgp).toLocaleString('ar-EG',{maximumFractionDigits:3})+' جنيه. '+(metalQuotes.fxUpdated?'تحديث الصرف: '+new Date(metalQuotes.fxUpdated).toLocaleDateString('ar-EG'):'');updateZakatSelectedPrices();}
+ window.updateZakatSelectedPrices=function(){if(!metalQuotes)return;const g=Number(document.getElementById('zakatGoldKarat').value||21),s=Number(document.getElementById('zakatSilverPurity').value||925);document.getElementById('selectedGoldPrice').textContent='سعر جرام عيار '+g+': '+moneyEGP(metalQuotes.gold24*g/24);document.getElementById('selectedSilverPrice').textContent='سعر جرام نقاوة '+s+': '+moneyEGP(metalQuotes.silver999*s/999);};
+ window.refreshMetalPrices=async function(force=false){const status=document.getElementById('metalPriceStatus');const btn=document.getElementById('refreshMetalPrices');if(!navigator.onLine){if(readMetalCache())renderMetalPrices();status.textContent='أنت دون اتصال؛ نعرض آخر أسعار محفوظة إن وُجدت.';return;}if(btn){btn.disabled=true;btn.textContent='جارٍ التحديث...';}try{const cached=readMetalCache();const fxFresh=cached&&metalQuotes.fxFetchedAt&&(Date.now()-metalQuotes.fxFetchedAt<20*60*60*1000);const requests=[fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}),fetch('https://api.gold-api.com/price/XAG',{cache:'no-store'})];if(!fxFresh)requests.push(fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}));const responses=await Promise.all(requests);for(const r of responses){if(!r.ok)throw new Error('HTTP '+r.status);}const gold=await responses[0].json(),silver=await responses[1].json();let fx=metalQuotes?.usdEgp,fxUpdated=metalQuotes?.fxUpdated,fxFetchedAt=metalQuotes?.fxFetchedAt;if(!fxFresh){const rateData=await responses[2].json();if(rateData.result!=='success'||!rateData.rates?.EGP)throw new Error('سعر الصرف غير متاح');fx=rateData.rates.EGP;fxUpdated=rateData.time_last_update_utc;fxFetchedAt=Date.now();}if(!gold.price||!silver.price||!fx)throw new Error('بيانات السعر غير مكتملة');metalQuotes={gold24:gold.price*fx/OUNCE_GRAMS,silver999:silver.price*fx/OUNCE_GRAMS,usdEgp:fx,metalUpdated:gold.updatedAt||silver.updatedAt,fxUpdated,fxFetchedAt,savedAt:Date.now()};localStorage.setItem(METAL_CACHE_KEY,JSON.stringify(metalQuotes));renderMetalPrices();}catch(e){if(readMetalCache()){renderMetalPrices();status.textContent='تعذر جلب تحديث جديد؛ المعروض آخر سعر محفوظ. تحقق من الاتصال لاحقًا.';}else{status.textContent='تعذر تحميل الأسعار حاليًا. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.';}}finally{if(btn){btn.disabled=false;btn.textContent='↻ تحديث الأسعار';}}};
+ window.calculateZakat=function(){const cash=Number(document.getElementById('zakatCash').value)||0,gw=Number(document.getElementById('zakatGoldWeight').value)||0,sw=Number(document.getElementById('zakatSilverWeight').value)||0;if(!metalQuotes){document.getElementById('zakatResult').textContent='انتظر تحميل أسعار المعادن أولًا، أو أعد المحاولة عند توفر الإنترنت.';return;}const g=Number(document.getElementById('zakatGoldKarat').value),s=Number(document.getElementById('zakatSilverPurity').value),goldValue=gw*metalQuotes.gold24*g/24,silverValue=sw*metalQuotes.silver999*s/999,total=cash+goldValue+silverValue,basis=document.getElementById('zakatNisabBasis').value,threshold=basis==='silver'?595*metalQuotes.silver999:85*metalQuotes.gold24,basisName=basis==='silver'?'595 جرام فضة نقية':'85 جرام ذهب عيار 24',fmt=v=>Number(v).toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';if(total<=0){document.getElementById('zakatResult').textContent='أدخل قيمة المال أو أوزان الذهب والفضة أولًا.';return;}const due=total*.025;document.getElementById('zakatResult').innerHTML='قيمة الذهب المدخل: '+fmt(goldValue)+'<br>قيمة الفضة المدخلة: '+fmt(silverValue)+'<br>إجمالي القيم: '+fmt(total)+'<br>النصاب المختار ('+basisName+'): '+fmt(threshold)+'<br>'+(total>=threshold?'إذا تحققت بقية الشروط، فالزكاة التقديرية 2.5%: <strong>'+fmt(due)+'</strong>':'الإجمالي أقل من النصاب المختار؛ لا تظهر زكاة وفق هذا التقدير.')+'<br><small>هذا تقدير حسابي للمبالغ التي أدخلتها وليس فتوى شرعية.</small>';};
  window.refreshFastingTimes=async function(){let box=document.getElementById('fastingTimesResult');if(typeof cachedPrayerTimings==='undefined'||!cachedPrayerTimings){box.textContent='جارٍ تحميل مواقيت الصلاة...';try{await window.fetchPrayerTimes()}catch(e){}}let t=(typeof cachedPrayerTimings!=='undefined')?cachedPrayerTimings:null;if(t&&t.Fajr&&t.Maghrib){box.innerHTML='الإمساك (وقت الفجر): '+t.Fajr+'<br>الإفطار (وقت المغرب): '+t.Maghrib+'<br><small>المدينة: '+(document.getElementById('location-text')?.textContent||'المدينة المختارة')+'</small>';}else{box.textContent='تعذر تحميل المواقيت. افتح قسم مواقيت الصلاة واتصل بالإنترنت ثم أعد المحاولة.';}};
  function loadWorship(){let key='sakinaWorship_'+new Date().toISOString().slice(0,10),saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}document.querySelectorAll('[data-worship]').forEach(x=>{x.checked=!!saved[x.dataset.worship];x.onchange=()=>{saved[x.dataset.worship]=x.checked;localStorage.setItem(key,JSON.stringify(saved));document.getElementById('worshipSaveNote').textContent='تم حفظ اختياراتك على هذا الجهاز.';};});}
  window.resetWorshipChecklist=function(){let key='sakinaWorship_'+new Date().toISOString().slice(0,10);localStorage.removeItem(key);loadWorship();document.getElementById('worshipSaveNote').textContent='تمت إعادة ضبط قائمة اليوم.';};
  window.renderSituationalDuaa=function(){document.getElementById('situationalDuaaText').textContent=duas[document.getElementById('situationalDuaaSelect').value]};
  window.copySituationalDuaa=function(){let t=document.getElementById('situationalDuaaText').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>window.showToast?.('تم نسخ الدعاء')).catch(()=>{});else window.showToast?.('يمكنك تحديد الدعاء ونسخه');};
- window.searchSakinaContent=function(){let q=document.getElementById('sakinaSearchInput').value.trim().toLowerCase(),box=document.getElementById('sakinaSearchResults');box.innerHTML='';if(!q){box.textContent='ابدأ بكتابة كلمة للبحث.';return;}let found=searchItems.filter(x=>x.join(' ').toLowerCase().includes(q));if(!found.length){box.textContent='لا توجد نتيجة مطابقة في فهرس البحث الحالي.';return;}found.forEach(x=>{let b=document.createElement('button');b.type='button';b.innerHTML='<strong>'+x[0]+' · '+x[1]+'</strong><br><small>'+x[2]+'</small>';box.appendChild(b);});};
  function updateOnline(){let el=document.getElementById('sakinaOfflineStatus');if(el)el.textContent=navigator.onLine?'🟢 متصل بالإنترنت — سيتم حفظ الصفحة لفتحها لاحقًا دون اتصال.':'🟠 أنت الآن دون اتصال — يمكنك استخدام المحتوى الذي تم تحميله وحفظه مسبقًا.';}
- document.addEventListener('DOMContentLoaded',()=>{renderMuslimGuide();renderHijri();renderSituationalDuaa();loadWorship();updateOnline();window.addEventListener('online',updateOnline);window.addEventListener('offline',updateOnline);if('serviceWorker' in navigator){navigator.serviceWorker.register('./service-worker.js').then(()=>{}).catch(()=>{});}});
+ document.addEventListener('DOMContentLoaded',()=>{renderMuslimGuide();renderHijri();renderSituationalDuaa();loadWorship();updateOnline();readMetalCache();if(metalQuotes)renderMetalPrices();refreshMetalPrices();setInterval(()=>refreshMetalPrices(),30000);window.addEventListener('online',()=>{updateOnline();refreshMetalPrices();});window.addEventListener('offline',updateOnline);if('serviceWorker' in navigator){navigator.serviceWorker.register('./service-worker.js').then(()=>{}).catch(()=>{});}});
 })();
 </script>
 
