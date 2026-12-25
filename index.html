@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-version="Update 10 - Share Link and QR Fix" dir="rtl" lang="ar">
+<html data-version="Update 11 - Dynamic Share URL and QR Fix" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -2348,6 +2348,25 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <div class="salawat-toast" id="salawatToast"></div><script>
     const DECEASED_NAME = "حماده محمد اسماعيل";
     const SITE_SHARE_URL = "https://matf246810-glitch.github.io/Sadaqa2/";
+
+    // Resolve the public URL from the page currently being viewed. This keeps each
+    // GitHub Pages deployment independent and prevents both sites sharing one URL.
+    function getSiteShareUrl() {
+      try {
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          const current = new URL(window.location.href);
+          current.search = "";
+          current.hash = "";
+          if (current.pathname.endsWith("/index.html")) {
+            current.pathname = current.pathname.slice(0, -"index.html".length);
+          } else if (!current.pathname.endsWith("/")) {
+            current.pathname += "/";
+          }
+          return current.href;
+        }
+      } catch (e) {}
+      return SITE_SHARE_URL;
+    }
     const deathDate = new Date("2013-07-13T00:00:00");
 
     // 1. شاشة الترحيب الهادئة
@@ -2360,58 +2379,65 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     }
     setTimeout(dismissWelcomeSplash, 3000);
 
-    // 2. مشاركة ونسخ الرابط + بطاقة QR للمساجد (Update 10)
+    // 2. مشاركة ونسخ الرابط + بطاقة QR للمساجد (Update 11)
     async function copyTextFallback(text) {
       const field = document.createElement("textarea");
       field.value = text;
       field.setAttribute("readonly", "");
       field.style.position = "fixed";
-      field.style.top = "-1000px";
-      field.style.opacity = "0";
+      field.style.left = "-9999px";
+      field.style.top = "0";
       document.body.appendChild(field);
       field.focus();
       field.select();
       field.setSelectionRange(0, field.value.length);
       let copied = false;
-      try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
+      try { copied = document.execCommand("copy"); } catch (e) {}
       field.remove();
       return copied;
     }
 
     async function shareAndCopySiteLink() {
+      const siteUrl = getSiteShareUrl();
       let copied = false;
       try {
         if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(SITE_SHARE_URL);
+          await navigator.clipboard.writeText(siteUrl);
           copied = true;
         }
-      } catch (e) { copied = false; }
-      if (!copied) copied = await copyTextFallback(SITE_SHARE_URL);
+      } catch (e) {}
+      if (!copied) copied = await copyTextFallback(siteUrl);
 
-      const shareText = `صدقة جارية لروح المرحوم بإذن الله / ${DECEASED_NAME}\n${SITE_SHARE_URL}`;
+      if (!copied) {
+        window.prompt("انسخ رابط الموقع من هنا:", siteUrl);
+        showToast("الرابط جاهز للنسخ");
+        return;
+      }
+      showToast("تم نسخ رابط الموقع الصحيح بنجاح");
+
       if (navigator.share) {
         try {
-          await navigator.share({ title: `صدقة جارية - ${DECEASED_NAME}`, text: shareText, url: SITE_SHARE_URL });
-        } catch (e) {
-          if (e.name !== "AbortError" && !copied) showToast("تعذر النسخ تلقائيًا. الرابط: " + SITE_SHARE_URL);
-        }
+          await navigator.share({
+            title: `صدقة جارية - ${DECEASED_NAME}`,
+            text: `صدقة جارية لروح المرحوم بإذن الله / ${DECEASED_NAME}`,
+            url: siteUrl
+          });
+        } catch (e) { /* إغلاق نافذة المشاركة لا يلغي نجاح النسخ */ }
       }
-      if (copied) showToast("تم نسخ رابط هذا الموقع بنجاح");
-      else if (!navigator.share) showToast("تعذر النسخ تلقائيًا. اضغط مطولًا على الرابط لنسخه: " + SITE_SHARE_URL);
     }
 
     function getQrImageUrl() {
-      return "https://api.qrserver.com/v1/create-qr-code/?format=png&size=600x600&margin=12&data=" + encodeURIComponent(SITE_SHARE_URL);
+      const siteUrl = getSiteShareUrl();
+      return "https://api.qrserver.com/v1/create-qr-code/?format=png&size=600x600&margin=12&data=" + encodeURIComponent(siteUrl);
     }
 
     function openQrCardModal() {
       const img = document.getElementById("qrCodeImage");
       if (img) {
-        img.crossOrigin = "anonymous";
         img.alt = `QR Code - ${DECEASED_NAME}`;
         img.onerror = () => {
           img.onerror = null;
-          img.src = "https://quickchart.io/qr?size=600&margin=2&text=" + encodeURIComponent(SITE_SHARE_URL);
+          img.src = "https://quickchart.io/qr?size=600&margin=2&text=" + encodeURIComponent(getSiteShareUrl());
         };
         img.src = getQrImageUrl();
       }
@@ -2421,7 +2447,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 
     async function downloadQrImage() {
       const button = document.getElementById("qrDownloadBtn");
-      const sources = [getQrImageUrl(), "https://quickchart.io/qr?size=600&margin=2&text=" + encodeURIComponent(SITE_SHARE_URL)];
+      const siteUrl = getSiteShareUrl();
+      const sources = [getQrImageUrl(), "https://quickchart.io/qr?size=600&margin=2&text=" + encodeURIComponent(siteUrl)];
       if (button) { button.style.pointerEvents = "none"; button.style.opacity = ".7"; }
       try {
         let imageBlob = null;
@@ -2429,10 +2456,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
           try {
             const response = await fetch(source, { mode: "cors", cache: "no-store" });
             if (!response.ok) throw new Error("QR image request failed");
-            imageBlob = await response.blob();
-            if (!imageBlob.type.startsWith("image/")) throw new Error("Invalid QR image");
+            const candidate = await response.blob();
+            if (!candidate.type.startsWith("image/")) throw new Error("Invalid QR image");
+            imageBlob = candidate;
             break;
-          } catch (e) { imageBlob = null; }
+          } catch (e) {}
         }
         if (!imageBlob) throw new Error("تعذر تحميل صورة QR");
         const objectUrl = URL.createObjectURL(imageBlob);
@@ -2442,12 +2470,17 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
         document.body.appendChild(link);
         link.click();
         link.remove();
-        setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 2000);
         showToast("تم تحميل صورة QR بنجاح");
       } catch (error) {
-        showToast("تعذر تنزيل الصورة تلقائيًا. يمكنك فتح صورة QR والاحتفاظ بها.");
-        const img = document.getElementById("qrCodeImage");
-        if (img && img.src) window.open(img.src, "_blank", "noopener");
+        // فتح الصورة مباشرة كحل بديل إذا منع المتصفح تنزيلها عبر fetch.
+        const imageUrl = getQrImageUrl();
+        const fallback = document.createElement("a");
+        fallback.href = imageUrl;
+        fallback.target = "_blank";
+        fallback.rel = "noopener";
+        fallback.click();
+        showToast("تم فتح صورة QR؛ يمكنك حفظها من الصورة");
       } finally {
         if (button) { button.style.pointerEvents = ""; button.style.opacity = ""; }
       }
@@ -2603,7 +2636,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       ctx.fillText("لا تنسوه من صالح دعائكم", 540, 1690);
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "28px 'Cairo', sans-serif";
-      ctx.fillText(SITE_SHARE_URL, 540, 1755);
+      ctx.fillText(getSiteShareUrl(), 540, 1755);
 
       canvas.toBlob(async (blob) => {
         if (!blob) return;
