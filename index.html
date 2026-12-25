@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-version="Update 6 - Services Main Menu">
+<html lang="ar" dir="rtl" data-version="Update 7 - Services Main Menu">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1555,7 +1555,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     .theme-toggle { display:none !important; }
     @media(max-width:420px) { .palette-controls { grid-template-columns:1fr; } }
 
-    /* Update 6: make every coordinated palette visibly control the full interface. */
+    /* Update 7: make every coordinated palette visibly control the full interface. */
     body, body.dark-mode {
       background: radial-gradient(ellipse at 12% 4%, var(--bg-glow-1), transparent 30rem),
                   radial-gradient(ellipse at 90% 24%, var(--bg-glow-2), transparent 34rem),
@@ -2302,7 +2302,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
         <p class="service-note">روابط الاستكشاف تقود إلى مواقع ومكتبات خارجية؛ تحقق من بيانات الطبعة وحقوق النشر قبل إعادة النشر أو التحميل.</p>
       </div>
       <div id="servicesSectionView" class="services-section-view" style="display:none">
-        <button type="button" class="service-btn secondary services-back-btn" onclick="showServicesMenu()">← رجوع إلى قائمة خدمات المسلم</button>
+        <button type="button" class="service-btn secondary services-back-btn" style="display:inline-flex;margin:0 0 14px;position:relative;z-index:2" onclick="showServicesMenu()">← رجوع إلى قائمة خدمات المسلم</button>
       </div>
       <script>
       (function initServicesMainMenu(){
@@ -2326,7 +2326,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
           const card=cards[index]; if(!card)return;
           cards.forEach(item=>{item.style.display='none'; if(item.parentElement!==view)view.appendChild(item);});
           card.style.display='block'; view.style.display='block';
-          menu.style.display='none'; grid.style.display='none';
+          menu.style.display='none'; grid.style.display='block';
           view.appendChild(card);
           const back=view.querySelector('.services-back-btn');
           if(back)back.style.display='inline-block';
@@ -2378,7 +2378,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     </button>
   </nav>
 
-  <!-- Update 6: working coordinated color themes -->
+  <!-- Update 7: working coordinated color themes -->
   <div class="palette-popover" id="colorPalettePopover" onclick="event.stopPropagation()" aria-label="اختيار ألوان الموقع">
     <div class="palette-heading"><strong>🎨 اختار طابع سَكينة</strong><span>كل اختيار بيغيّر ألوان الواجهة والخلفيات والنصوص مع بعض</span></div>
     <div class="theme-options" role="group" aria-label="ألوان جاهزة متناسقة">
