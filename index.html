@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-version="Update 8 - Search Image Metadata Fix">
+<html lang="ar" dir="rtl" data-version="Update 1 - Muslim Services Hub">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1595,6 +1595,25 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     .dock-nav, .bottom-nav, .bottom-navigation { background: var(--card-bg) !important; border-color: var(--border-color) !important; }
   </style>
 
+
+<style id="sakina-update-1-services">
+.services-hub{direction:rtl;text-align:right;margin:18px auto 90px;max-width:980px}
+.services-hero{padding:24px;border-radius:22px;background:linear-gradient(135deg,rgba(33,83,64,.96),rgba(15,43,38,.96));color:#fff;box-shadow:0 15px 38px rgba(0,0,0,.13);margin-bottom:16px}
+.services-hero h2{margin:0 0 8px;font-size:1.45rem}.services-hero p{margin:0;line-height:1.9;color:#e8eee8}
+.services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0}
+.service-card{background:var(--card-bg,rgba(255,255,255,.92));border:1px solid var(--border-color,rgba(150,150,150,.2));border-radius:18px;padding:17px;box-shadow:0 8px 24px rgba(0,0,0,.055);min-width:0}
+.service-card h3{margin:0 0 10px;color:var(--primary-color,#2b5342);font-size:1.08rem}.service-card p,.service-muted{line-height:1.8;color:var(--text-color,#444)}
+.service-card input,.service-card select,.service-card textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--border-color,#ccc);border-radius:11px;background:var(--input-bg,#fff);color:var(--text-color,#222);font:inherit;margin:5px 0 10px}
+.service-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-btn{border:0;border-radius:11px;padding:10px 14px;background:var(--primary-color,#2b5342);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:4px 3px 4px 0}.service-btn.secondary{background:rgba(160,160,160,.17);color:var(--text-color,#333);border:1px solid var(--border-color, #ccc)}
+.service-result{background:rgba(196,163,91,.13);border:1px solid rgba(196,163,91,.35);border-radius:13px;padding:12px;margin-top:9px;line-height:1.9;font-weight:700}
+.service-list{padding-right:20px;line-height:2}.service-pill{display:inline-block;padding:5px 10px;border-radius:20px;background:rgba(190,160,95,.15);margin:3px;font-size:.9rem}
+.service-check{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px dashed var(--border-color, #ddd)}.service-check input{width:auto;margin:0;transform:scale(1.15)}
+.service-day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}.service-day{padding:8px 2px;text-align:center;border-radius:9px;background:rgba(120,140,120,.10);font-size:.85rem}.service-day.today{background:var(--primary-color,#2b5342);color:#fff;font-weight:800}
+.service-offline{font-size:.86rem;padding:8px 12px;border-radius:10px;background:rgba(50,140,90,.12);margin:12px 0}.service-note{font-size:.85rem;line-height:1.8;color:var(--text-color,#555);opacity:.85}
+.service-search-results button{display:block;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid var(--border-color,#ddd);padding:11px 4px;color:var(--text-color,#333);font:inherit;cursor:pointer}
+@media(max-width:650px){.services-grid{grid-template-columns:1fr}.service-row{grid-template-columns:1fr}.service-day-grid{gap:3px}.service-day{font-size:.75rem;padding:7px 0}.services-hero{padding:19px}}
+</style>
+
 </head><body onclick="closePopupsOnClickOutside(event)">
 
   <!-- شاشة ترحيب هادية (3 ثواني أو بلمسة) -->
@@ -2108,6 +2127,65 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       </div>
     </div>
 
+
+<!-- Update 1: مركز خدمات المسلم -->
+<div class="card" id="viewServices">
+  <div class="top-nav"><div class="top-nav-right-group">
+    <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
+    <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
+  </div></div>
+  <section class="services-hub">
+    <div class="services-hero"><h2>🌿 خدمات المسلم</h2><p>أدوات ومعلومات عملية تساعدك في عبادتك ويومك، في مكان واحد وبواجهة بسيطة.</p></div>
+    <div id="sakinaOfflineStatus" class="service-offline">جاري التحقق من وضع الاتصال...</div>
+    <div class="service-card">
+      <h3>🔍 البحث الشامل</h3><p class="service-muted">ابحث في محتوى سَكينة عن آية أو دعاء أو ذكر أو حديث أو خدمة.</p>
+      <input id="sakinaSearchInput" type="search" placeholder="اكتب كلمة للبحث..." oninput="searchSakinaContent()" aria-label="البحث في سكينة">
+      <div id="sakinaSearchResults" class="service-search-results" aria-live="polite"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><h3>🧭 دليل المسلم</h3><p class="service-muted">شرح مختصر لأهم خطوات العبادات الأساسية.</p>
+        <label for="muslimGuideSelect">اختر الموضوع</label><select id="muslimGuideSelect" onchange="renderMuslimGuide()">
+          <option value="wudu">صفة الوضوء</option><option value="prayer">خطوات الصلاة</option><option value="tayammum">التيمم</option><option value="ghusl">الغُسل</option><option value="travel">آداب السفر</option>
+        </select><div id="muslimGuideContent" class="service-result"></div>
+        <p class="service-note">هذا دليل تعليمي مختصر، وقد توجد تفاصيل فقهية تختلف باختلاف المذاهب والحالات؛ اسأل جهة علمية موثوقة عند الحاجة.</p>
+      </div>
+      <div class="service-card"><h3>📅 التقويم الهجري</h3><div id="hijriTodayLabel" class="service-result">جارٍ تحديد التاريخ الهجري...</div>
+        <div class="service-row"><button class="service-btn secondary" onclick="shiftHijriMonth(-1)">الشهر السابق</button><button class="service-btn secondary" onclick="shiftHijriMonth(1)">الشهر التالي</button></div>
+        <div id="hijriMonthTitle" style="font-weight:800;margin-top:10px"></div><div id="hijriCalendarGrid" class="service-day-grid"></div>
+        <p class="service-note">التاريخ الهجري المعروض تقديري وفق تقويم أم القرى، وقد يختلف بدء الشهر حسب الرؤية والبلد.</p>
+      </div>
+      <div class="service-card"><h3>🧮 حاسبة الزكاة</h3><p class="service-muted">أدخل قيمة ما تملكه وسعر الجرام الذي تريد اعتمادَه للحساب.</p>
+        <label>قيمة المال النقدي (بالعملة المحلية)</label><input type="number" min="0" id="zakatCash" placeholder="مثال: 50000">
+        <label>سعر جرام الذهب عيار 24</label><input type="number" min="0" id="zakatGoldPrice" placeholder="سعر الجرام اليوم">
+        <label>وزن الذهب الخالص (جرام)</label><input type="number" min="0" step="0.01" id="zakatGoldWeight" placeholder="اختياري">
+        <label>سعر جرام الفضة</label><input type="number" min="0" id="zakatSilverPrice" placeholder="سعر الجرام اليوم">
+        <label>وزن الفضة (جرام)</label><input type="number" min="0" step="0.01" id="zakatSilverWeight" placeholder="اختياري">
+        <button class="service-btn" onclick="calculateZakat()">احسب الزكاة</button><div id="zakatResult" class="service-result" aria-live="polite">أدخل البيانات لعرض نتيجة تقديرية.</div>
+        <p class="service-note">الحساب إرشادي: النصاب التقريبي 85 جرامًا من الذهب أو 595 جرامًا من الفضة، ومقدار الزكاة 2.5% عند تحقق شروطها ومنها حولان الحول. زكاة الحلي والديون وتفاصيل النصاب فيها خلاف فقهي؛ راجع دار الإفتاء أو عالمًا موثوقًا. لا تُدخل قيمة الذهب والفضة مرتين إذا كانت ضمن إجمالي المال.</p>
+      </div>
+      <div class="service-card"><h3>🌙 مواقيت الصيام</h3><p class="service-muted">مواعيد الإمساك والإفطار وفق مواقيت الصلاة المحمّلة للمدينة المختارة في قسم الصلاة.</p>
+        <div id="fastingTimesResult" class="service-result">اضغط تحديث لعرض المواعيد.</div><button class="service-btn" onclick="refreshFastingTimes()">تحديث المواقيت</button>
+        <h4>أيام يُستحب صيامها</h4><ul class="service-list"><li>الاثنين والخميس.</li><li>الأيام البيض: ١٣ و١٤ و١٥ من الشهر الهجري.</li><li>ستة أيام من شوال.</li><li>يوم عرفة لغير الحاج.</li><li>عاشوراء، ويُستحب صيام يوم قبله أو بعده.</li></ul>
+        <p class="service-note">تأكد من التوقيت المحلي وإعلان الجهات المختصة، خاصةً عند اختلاف المطالع.</p>
+      </div>
+      <div class="service-card"><h3>📝 منظم العبادات اليومي</h3><p class="service-muted">قائمة شخصية تُحفظ على هذا الجهاز فقط.</p>
+        <div id="worshipChecklist">
+          <label class="service-check"><input type="checkbox" data-worship="أذكار الصباح"> أذكار الصباح</label>
+          <label class="service-check"><input type="checkbox" data-worship="أذكار المساء"> أذكار المساء</label>
+          <label class="service-check"><input type="checkbox" data-worship="ورد القرآن"> ورد القرآن</label>
+          <label class="service-check"><input type="checkbox" data-worship="أذكار النوم"> أذكار النوم</label>
+          <label class="service-check"><input type="checkbox" data-worship="الصلوات في أوقاتها"> المحافظة على الصلوات في أوقاتها</label>
+        </div><button class="service-btn secondary" onclick="resetWorshipChecklist()">إعادة ضبط اليوم</button><div id="worshipSaveNote" class="service-note">يُعاد ضبط القائمة تلقائيًا كل يوم.</div>
+      </div>
+      <div class="service-card"><h3>🤲 أدعية حسب الموقف</h3><p class="service-muted">اختر الموقف لعرض الدعاء المناسب.</p>
+        <select id="situationalDuaaSelect" onchange="renderSituationalDuaa()"><option value="travel">دعاء السفر</option><option value="home">دخول المنزل</option><option value="wake">الاستيقاظ</option><option value="distress">الكرب</option><option value="istikhara">الاستخارة</option><option value="sick">زيارة المريض</option></select>
+        <div id="situationalDuaaText" class="service-result"></div><button class="service-btn secondary" onclick="copySituationalDuaa()">نسخ الدعاء</button>
+        <p class="service-note">تُعرض الأدعية والأذكار الواردة بصيغها المشهورة، ويُرجى الرجوع للمصادر المعتمدة عند التوسع.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
   </div>
 
   <!-- شريط التنقل السفلي السريع بأيقونة سبحة خرز موحدة -->
@@ -2181,6 +2259,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <button class="menu-item" onclick="switchView('azkar')"><i class="fa-solid fa-sun"></i> الأذكار وأدعية المتوفى</button>
     <button class="menu-item" onclick="switchView('duaa')"><i class="fa-solid fa-hands-praying"></i> أدعية مختارة</button>
     <button class="menu-item" onclick="switchView('hadith')"><i class="fa-solid fa-book-open"></i> كتاب الأحاديث النبوية</button>
+    <button class="menu-item" onclick="switchView('services')"><i class="fa-solid fa-compass"></i> خدمات المسلم</button>
   </div>
 
   <div class="salawat-toast" id="salawatToast"></div><script>
@@ -2457,7 +2536,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       document.querySelectorAll(".card").forEach(c => c.classList.remove("active-view"));
       const map = {
         charity: "viewCharity", prayers: "viewPrayers", countdown: "viewCountdown",
-        sebha: "viewSebha", quran: "viewQuran", azkar: "viewAzkar", duaa: "viewDuaa", hadith: "viewHadith"
+        sebha: "viewSebha", quran: "viewQuran", azkar: "viewAzkar", duaa: "viewDuaa", hadith: "viewHadith", services: "viewServices"
       };
       const target = document.getElementById(map[viewName] || "viewCharity");
       if (target) target.classList.add("active-view");
@@ -2520,9 +2599,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
         const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${currentPrayerCity}&country=Egypt&method=5`);
         const data = await res.json();
         cachedPrayerTimings = data.data.timings;
+        try { localStorage.setItem("sakinaCachedPrayerTimings", JSON.stringify(cachedPrayerTimings)); } catch {}
         renderPrayerGrid(cachedPrayerTimings);
       } catch {
-        document.getElementById("prayer-grid").innerHTML = `<div class="prayer-card">تعذر جلب المواقيت حالياً</div>`;
+        try { cachedPrayerTimings = JSON.parse(localStorage.getItem("sakinaCachedPrayerTimings") || "null"); } catch { cachedPrayerTimings = null; }
+        if (cachedPrayerTimings) renderPrayerGrid(cachedPrayerTimings);
+        else document.getElementById("prayer-grid").innerHTML = `<div class="prayer-card">تعذر جلب المواقيت حالياً</div>`;
       }
     }
 
@@ -3160,5 +3242,49 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     setInterval(updateDeathCounter, 60000);
     setInterval(updateCountdowns, 60000);
   </script>
+
+<script id="sakina-update-1-functions">
+(function(){
+ const guide={
+  wudu:['صفة الوضوء','النية بالقلب، ثم التسمية، وغسل الكفين، والمضمضة والاستنشاق، وغسل الوجه، وغسل اليدين إلى المرفقين، ومسح الرأس والأذنين، وغسل القدمين إلى الكعبين، مع مراعاة الترتيب والموالاة.'],
+  prayer:['خطوات الصلاة','استقبال القبلة والقيام مع القدرة، ثم تكبيرة الإحرام، وقراءة الفاتحة وما تيسر، والركوع والاعتدال، والسجود والجلوس بين السجدتين، ثم إتمام الركعات والتشهد والسلام. تختلف بعض التفاصيل بين المذاهب.'],
+  tayammum:['التيمم','يُشرع عند فقد الماء أو تعذر استعماله لعذر معتبر. ينوي المتيمم، ويمسح وجهه ويديه بصعيد طاهر وفق الصفة المعتمدة في مذهبه.'],
+  ghusl:['الغُسل','من صفته المجزئة تعميم البدن بالماء مع النية، ومن صفته الكاملة غسل الكفين والموضع، ثم الوضوء، ثم إفاضة الماء على الرأس وسائر الجسد.'],
+  travel:['آداب السفر','استحضار النية الطيبة، ورد الحقوق، والاستئذان، والمحافظة على الصلاة، والتزام الأمانة والرفق، وذكر دعاء السفر المأثور.']
+ };
+ const duas={
+  travel:'الله أكبر، الله أكبر، الله أكبر، سبحان الذي سخر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون. اللهم إنا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى.',
+  home:'بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا.',
+  wake:'الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.',
+  distress:'لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم.',
+  istikhara:'يُصلّي ركعتين من غير الفريضة، ثم يدعو بدعاء الاستخارة الوارد، ويسمّي حاجته، ويسأل الله أن يقدّر له الخير وييسّره.',
+  sick:'لا بأس طهور إن شاء الله. أسأل الله العظيم رب العرش العظيم أن يشفيك.'
+ };
+ const searchItems=[
+  ['آية','﴿ ربنا اغفر لنا ولإخواننا الذين سبقونا بالإيمان ﴾','آية قرآنية – سورة الحشر، الآية ١٠'],
+  ['آية','﴿ إن مع العسر يسرا ﴾','آية قرآنية – سورة الشرح، الآية ٦'],
+  ['ذكر','سبحان الله وبحمده، سبحان الله العظيم','ذكر'],['ذكر','أستغفر الله العظيم','استغفار'],['ذكر','لا حول ولا قوة إلا بالله','ذكر'],
+  ['دعاء','رب اغفر لي وتب علي إنك أنت التواب الرحيم','دعاء'],['دعاء','اللهم إني أسألك العفو والعافية في الدنيا والآخرة','دعاء'],
+  ['حديث','إنما الأعمال بالنيات','حديث – صحيح البخاري وصحيح مسلم'],
+  ['خدمة','دليل المسلم','شرح مبسط للوضوء والصلاة والتيمم والغسل'],['خدمة','حاسبة الزكاة','حساب تقديري للنصاب ومقدار الزكاة'],
+  ['خدمة','التقويم الهجري','التاريخ الهجري وعرض الشهر'],['خدمة','مواقيت الصيام','الفجر والمغرب والأيام المستحب صيامها']
+ ];
+ window.renderMuslimGuide=function(){const v=document.getElementById('muslimGuideSelect').value;const x=guide[v];document.getElementById('muslimGuideContent').innerHTML='<strong>'+x[0]+'</strong><br>'+x[1];};
+ let hijriOffset=0;
+ function hijriParts(date){let f;try{f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});}catch(e){f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'});}return f.formatToParts(date);}
+ function renderHijri(){const now=new Date();const p=hijriParts(now);document.getElementById('hijriTodayLabel').textContent='اليوم: '+p.map(x=>x.value).join('');let anchor=new Date(now);anchor.setDate(anchor.getDate()+hijriOffset*30);const parts=hijriParts(anchor);const month=parts.find(x=>x.type==='month')?.value||'';const year=parts.find(x=>x.type==='year')?.value||'';document.getElementById('hijriMonthTitle').textContent=month+' '+year;let first=new Date(anchor);for(let i=0;i<32;i++){let prev=new Date(first);prev.setDate(prev.getDate()-1);let pp=hijriParts(prev);if(pp.find(x=>x.type==='month')?.value!==month||pp.find(x=>x.type==='year')?.value!==year)break;first=prev;}let grid=document.getElementById('hijriCalendarGrid');grid.innerHTML='';['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'].forEach(x=>{let e=document.createElement('div');e.className='service-day';e.textContent=x;grid.appendChild(e)});for(let i=0;i<first.getDay();i++){let e=document.createElement('div');grid.appendChild(e)}for(let i=0;i<31;i++){let day=new Date(first);day.setDate(first.getDate()+i);let dp=hijriParts(day);if(dp.find(x=>x.type==='month')?.value!==month||dp.find(x=>x.type==='year')?.value!==year)break;let e=document.createElement('div');e.className='service-day';e.textContent=dp.find(x=>x.type==='day')?.value||'';if(day.toDateString()===now.toDateString())e.classList.add('today');grid.appendChild(e)}}
+ window.shiftHijriMonth=function(n){hijriOffset+=n;renderHijri()};
+ window.calculateZakat=function(){const cash=+document.getElementById('zakatCash').value||0,gp=+document.getElementById('zakatGoldPrice').value||0,gw=+document.getElementById('zakatGoldWeight').value||0,sp=+document.getElementById('zakatSilverPrice').value||0,sw=+document.getElementById('zakatSilverWeight').value||0;const goldValue=gw*gp,silverValue=sw*sp,total=cash+goldValue+silverValue;let threshold=gp?85*gp:0;let result='';if(!gp&&!cash&&!goldValue&&!silverValue){result='أدخل قيمة المال أو الذهب أو الفضة، مع سعر الجرام المناسب.';}else if(!gp){result='أدخل سعر جرام الذهب عيار 24 لحساب النصاب النقدي التقريبي.';}else{let due=total*0.025;result='إجمالي القيم المدخلة: '+total.toLocaleString('ar-EG',{maximumFractionDigits:2})+'<br>النصاب النقدي التقريبي (قيمة ٨٥ جرام ذهب): '+threshold.toLocaleString('ar-EG',{maximumFractionDigits:2})+'<br>'+(total>=threshold?'إذا تحققت بقية الشروط، فالزكاة التقديرية: '+due.toLocaleString('ar-EG',{maximumFractionDigits:2}):'الإجمالي المدخل أقل من النصاب المحسوب بالذهب؛ لا تظهر زكاة نقدية وفق هذا التقدير.')+'<br><span style="font-weight:400">ملاحظة: هذا جمع للقيم التي أدخلتها، وليس فتوى بحكم كل نوع من الممتلكات.</span>';}document.getElementById('zakatResult').innerHTML=result;};
+ window.refreshFastingTimes=async function(){let box=document.getElementById('fastingTimesResult');if(typeof cachedPrayerTimings==='undefined'||!cachedPrayerTimings){box.textContent='جارٍ تحميل مواقيت الصلاة...';try{await window.fetchPrayerTimes()}catch(e){}}let t=(typeof cachedPrayerTimings!=='undefined')?cachedPrayerTimings:null;if(t&&t.Fajr&&t.Maghrib){box.innerHTML='الإمساك (وقت الفجر): '+t.Fajr+'<br>الإفطار (وقت المغرب): '+t.Maghrib+'<br><small>المدينة: '+(document.getElementById('location-text')?.textContent||'المدينة المختارة')+'</small>';}else{box.textContent='تعذر تحميل المواقيت. افتح قسم مواقيت الصلاة واتصل بالإنترنت ثم أعد المحاولة.';}};
+ function loadWorship(){let key='sakinaWorship_'+new Date().toISOString().slice(0,10),saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}document.querySelectorAll('[data-worship]').forEach(x=>{x.checked=!!saved[x.dataset.worship];x.onchange=()=>{saved[x.dataset.worship]=x.checked;localStorage.setItem(key,JSON.stringify(saved));document.getElementById('worshipSaveNote').textContent='تم حفظ اختياراتك على هذا الجهاز.';};});}
+ window.resetWorshipChecklist=function(){let key='sakinaWorship_'+new Date().toISOString().slice(0,10);localStorage.removeItem(key);loadWorship();document.getElementById('worshipSaveNote').textContent='تمت إعادة ضبط قائمة اليوم.';};
+ window.renderSituationalDuaa=function(){document.getElementById('situationalDuaaText').textContent=duas[document.getElementById('situationalDuaaSelect').value]};
+ window.copySituationalDuaa=function(){let t=document.getElementById('situationalDuaaText').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>window.showToast?.('تم نسخ الدعاء')).catch(()=>{});else window.showToast?.('يمكنك تحديد الدعاء ونسخه');};
+ window.searchSakinaContent=function(){let q=document.getElementById('sakinaSearchInput').value.trim().toLowerCase(),box=document.getElementById('sakinaSearchResults');box.innerHTML='';if(!q){box.textContent='ابدأ بكتابة كلمة للبحث.';return;}let found=searchItems.filter(x=>x.join(' ').toLowerCase().includes(q));if(!found.length){box.textContent='لا توجد نتيجة مطابقة في فهرس البحث الحالي.';return;}found.forEach(x=>{let b=document.createElement('button');b.type='button';b.innerHTML='<strong>'+x[0]+' · '+x[1]+'</strong><br><small>'+x[2]+'</small>';box.appendChild(b);});};
+ function updateOnline(){let el=document.getElementById('sakinaOfflineStatus');if(el)el.textContent=navigator.onLine?'🟢 متصل بالإنترنت — سيتم حفظ الصفحة لفتحها لاحقًا دون اتصال.':'🟠 أنت الآن دون اتصال — يمكنك استخدام المحتوى الذي تم تحميله وحفظه مسبقًا.';}
+ document.addEventListener('DOMContentLoaded',()=>{renderMuslimGuide();renderHijri();renderSituationalDuaa();loadWorship();updateOnline();window.addEventListener('online',updateOnline);window.addEventListener('offline',updateOnline);if('serviceWorker' in navigator){navigator.serviceWorker.register('./service-worker.js').then(()=>{}).catch(()=>{});}});
+})();
+</script>
+
 </body>
 </html>
