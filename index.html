@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-version="Update 2 - Zakat Live Prices and Readability">
+<html lang="ar" dir="rtl" data-version="Update 6 - Services Main Menu">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1612,6 +1612,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .service-offline{font-size:.86rem;padding:8px 12px;border-radius:10px;background:rgba(50,140,90,.12);margin:12px 0}.service-note{font-size:.85rem;line-height:1.8;color:var(--text-color,#555);opacity:.85}
 .service-search-results button{display:block;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid var(--border-color,#ddd);padding:11px 4px;color:var(--text-color,#333);font:inherit;cursor:pointer}
 @media(max-width:650px){.services-grid{grid-template-columns:1fr}.service-row{grid-template-columns:1fr}.service-day-grid{gap:3px}.service-day{font-size:.75rem;padding:7px 0}.services-hero{padding:19px}}
+
+.services-main-menu{margin:16px 0 90px;padding:18px;border:1px solid #d8cba9;border-radius:20px;background:linear-gradient(145deg,#fffefa,#f4f0e5);box-shadow:0 9px 26px rgba(20,38,49,.08)}
+.services-menu-heading{font-size:1.12rem;font-weight:900;color:#174b3c;margin:2px 2px 14px;text-align:center}
+.services-menu-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.services-menu-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:right;padding:15px;border:1px solid #d8dfd7;border-radius:15px;background:#fff;color:#26364a;font:inherit;cursor:pointer;min-height:92px;box-shadow:0 4px 12px rgba(20,38,49,.05);transition:transform .15s,box-shadow .15s}
+.services-menu-item:active{transform:scale(.98)}.services-menu-item strong{color:#174b3c;font-size:1rem}.services-menu-item small{color:#647267;font-size:.82rem}.services-menu-icon{font-size:1.35rem}
+.services-section-view{margin:14px 0 90px}.services-section-view>.service-card{margin-top:12px}.services-back-btn{margin:0 0 8px}
+@media(max-width:600px){.services-menu-options{grid-template-columns:1fr}.services-menu-item{min-height:76px}}
 </style>
 
 
@@ -1638,6 +1646,30 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .zakat-selected-price{font-size:.9rem;font-weight:800;color:#174b3c;background:#edf3ed;border-radius:9px;padding:8px 10px;margin:-3px 0 10px}
 #viewServices a{color:#175b8a!important;text-decoration:underline}
 @media(max-width:650px){.zakat-price-grid,.zakat-field-grid{grid-template-columns:1fr}.zakat-price-head .service-btn{width:100%}}
+</style>
+
+
+<style id="sakina-update-3-styles">
+#viewServices .knowledge-card{background:linear-gradient(145deg,#fffefa,#f4f0e5)!important;border:1px solid #d9c79e!important}
+#viewServices .knowledge-card h3{color:#173e3c!important}
+.names-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:10px;max-height:390px;overflow:auto;padding:3px}
+.name-tile,.book-tile{display:flex;flex-direction:column;gap:5px;text-align:right;padding:11px;border-radius:12px;background:#f5f7f2;border:1px solid #d4dfd4;color:#243448}
+.name-tile strong{color:#174b3c;font-size:1.05rem}.name-tile span,.book-tile span{font-size:.83rem;line-height:1.7;color:#354457}
+.names-count{font-size:.82rem;font-weight:700;color:#43566a;margin-top:8px}
+.books-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:10px}
+.book-tile strong{color:#174b3c}.book-tile a{color:#155b83!important;font-weight:800;text-decoration:underline}
+.ramadan-progress{height:12px;background:#e4e8df;border-radius:20px;overflow:hidden;margin:12px 0 5px}.ramadan-progress-bar{height:100%;width:0;background:linear-gradient(90deg,#1d6955,#c29b38);border-radius:20px;transition:width .25s ease}
+#viewServices .service-check{display:flex;align-items:center;gap:9px;text-align:right;padding:7px 9px;margin:5px 0;background:#f7f8f3;border:1px solid #e0e5dc;border-radius:10px;color:#27384b!important}
+#viewServices .service-check input{width:18px;min-height:18px;accent-color:#1c6a54;flex:0 0 auto}
+.prayer-next-panel{margin:14px 0 16px;padding:17px;border-radius:18px;background:linear-gradient(125deg,#123b3c,#1b5360 65%,#856b3c);color:#fff!important;border:1px solid rgba(220,192,128,.75);box-shadow:0 12px 28px rgba(14,45,52,.16);display:flex;flex-direction:column;gap:5px}
+.prayer-next-panel .prayer-countdown-digits{font-size:clamp(1.8rem,7vw,2.6rem);letter-spacing:2px;color:#ffe4a5!important;font-variant-numeric:tabular-nums;direction:ltr}
+.prayer-next-panel span,.prayer-next-panel small{color:#fff!important;font-weight:700}.prayer-next-panel small{opacity:.9}
+.menu-item .mini-sebha-icon{color:var(--secondary-color)!important}.menu-item .mini-sebha-icon svg{stroke:currentColor!important;fill:currentColor!important}
+@media(max-width:520px){.names-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.books-grid{grid-template-columns:1fr}.prayer-next-panel{margin-inline:0}}
+</style>
+
+<style id="sakina-update-4-guide">
+.mg-app{margin-top:12px}.mg-toolbar{margin:10px 0 14px}.mg-toolbar input{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--border-color,rgba(120,120,120,.3));border-radius:13px;background:var(--card-bg,rgba(128,128,128,.07));color:inherit;font:inherit;outline:none}.mg-category-grid,.mg-topic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.mg-category,.mg-topic{font:inherit;color:inherit;text-align:right;border:1px solid var(--border-color,rgba(120,120,120,.25));background:var(--card-bg,rgba(128,128,128,.06));border-radius:15px;padding:14px;cursor:pointer;transition:transform .18s,border-color .18s}.mg-category:hover,.mg-topic:hover{transform:translateY(-2px);border-color:var(--primary-color,#269b79)}.mg-category{display:flex;flex-direction:column;gap:7px;min-height:112px}.mg-category span{font-size:25px}.mg-category strong,.mg-topic strong{font-size:15px}.mg-category small{opacity:.72;font-size:12px}.mg-topic{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;width:100%}.mg-back{border:0;background:transparent;color:var(--primary-color,#269b79);font:inherit;font-weight:700;padding:8px 2px 12px;cursor:pointer}.mg-result-title{font-weight:800;margin-bottom:8px}.mg-empty{padding:12px;text-align:center;opacity:.7}.mg-search-item{width:100%;text-align:right;margin:6px 0;padding:12px;border:1px solid var(--border-color,rgba(120,120,120,.25));border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}.mg-app [hidden]{display:none!important}
 </style>
 
 </head><body onclick="closePopupsOnClickOutside(event)">
@@ -1771,6 +1803,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       </div>
 
       <div class="prayer-grid" id="prayer-grid"></div>
+      <div class="prayer-next-panel" aria-live="polite"><span>⏳ العد التنازلي للصلاة القادمة</span><div id="nextPrayerCountdown">سيظهر العد التنازلي بعد تحميل المواقيت.</div></div>
     </div>
 
     <!-- ================= 3. المناسبات ================= -->
@@ -2163,11 +2196,27 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
   <section class="services-hub">
     <div class="services-hero"><h2>🌿 خدمات المسلم</h2><p>أدوات ومعلومات عملية تساعدك في عبادتك ويومك، في مكان واحد وبواجهة بسيطة.</p></div>
     <div id="sakinaOfflineStatus" class="service-offline">جاري التحقق من وضع الاتصال...</div>
-    <div class="services-grid">
-      <div class="service-card"><h3>🧭 دليل المسلم</h3><p class="service-muted">شرح مختصر لأهم خطوات العبادات الأساسية.</p>
-        <label for="muslimGuideSelect">اختر الموضوع</label><select id="muslimGuideSelect" onchange="renderMuslimGuide()">
-          <option value="wudu">صفة الوضوء</option><option value="prayer">خطوات الصلاة</option><option value="tayammum">التيمم</option><option value="ghusl">الغُسل</option><option value="travel">آداب السفر</option>
-        </select><div id="muslimGuideContent" class="service-result"></div>
+    <div id="servicesMainMenu" class="services-main-menu">
+      <div class="services-menu-heading">اختر الخدمة التي تريد فتحها</div>
+      <div id="servicesMenuOptions" class="services-menu-options"></div>
+    </div>
+    <div class="services-grid" id="servicesSectionsGrid" style="display:none">
+      <div class="service-card muslim-guide-card"><h3>🧭 دليل المسلم</h3><p class="service-muted">اختار القسم والموضوع اللي محتاج تعرف عنه، وهيظهرلك شرحه بس.</p>
+        <div id="muslimGuideApp" class="mg-app">
+          <div class="mg-toolbar"><input id="muslimGuideSearch" type="search" placeholder="ابحث داخل دليل المسلم..." oninput="searchMuslimGuide(this.value)" aria-label="ابحث داخل دليل المسلم"></div>
+          <div id="muslimGuideHome">
+            <div class="mg-result-title">اختر الموضوع الذي تريد عرضه</div>
+            <div class="mg-category-grid mg-all-topics">
+              <button class="mg-category" onclick="showMuslimGuideTopic('wudu')"><span>💧</span><strong>الوضوء</strong><small>صفة الوضوء وخطواته</small></button>
+              <button class="mg-category" onclick="showMuslimGuideTopic('tayammum')"><span>🏜️</span><strong>التيمم</strong><small>متى وكيف يكون التيمم</small></button>
+              <button class="mg-category" onclick="showMuslimGuideTopic('ghusl')"><span>🚿</span><strong>الغُسل</strong><small>صفة الغُسل</small></button>
+              <button class="mg-category" onclick="showMuslimGuideTopic('prayer')"><span>🕌</span><strong>الصلاة</strong><small>خطوات الصلاة</small></button>
+              <button class="mg-category" onclick="showMuslimGuideTopic('travel')"><span>🧳</span><strong>آداب السفر</strong><small>آداب المسلم في السفر</small></button>
+            </div>
+          </div>
+          <div id="muslimGuideTopics" hidden></div><div id="muslimGuideContent" class="service-result" hidden></div>
+          <div id="muslimGuideSearchResults" hidden></div>
+        </div>
         <p class="service-note">هذا دليل تعليمي مختصر، وقد توجد تفاصيل فقهية تختلف باختلاف المذاهب والحالات؛ اسأل جهة علمية موثوقة عند الحاجة.</p>
       </div>
       <div class="service-card"><h3>📅 التقويم الهجري</h3><div id="hijriTodayLabel" class="service-result">جارٍ تحديد التاريخ الهجري...</div>
@@ -2220,6 +2269,77 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
         <div id="situationalDuaaText" class="service-result"></div><button class="service-btn secondary" onclick="copySituationalDuaa()">نسخ الدعاء</button>
         <p class="service-note">تُعرض الأدعية والأذكار الواردة بصيغها المشهورة، ويُرجى الرجوع للمصادر المعتمدة عند التوسع.</p>
       </div>
+      <div class="service-card knowledge-card"><h3>📜 السيرة النبوية</h3><p class="service-muted">محطات مختصرة من سيرة النبي محمد ﷺ مرتبة زمنيًا، مع فائدة من كل محطة.</p>
+        <label for="seerahSelect">اختر المحطة</label><select id="seerahSelect" onchange="renderSeerah()"></select><div id="seerahContent" class="service-result"></div>
+        <p class="service-note">عرض تعليمي موجز، وللتوسع يُرجع إلى كتب السيرة المعتمدة.</p>
+      </div>
+      <div class="service-card knowledge-card"><h3>✨ أسماء الله الحسنى</h3><p class="service-muted">تعرّف على الأسماء ومعانيها المختصرة، وابحث بالاسم أو المعنى.</p>
+        <input id="namesSearch" type="search" placeholder="ابحث عن اسم أو معنى..." oninput="renderNames()"><div class="names-count" id="namesCount"></div><div id="namesGrid" class="names-grid"></div>
+        <p class="service-note">هذه قائمة مشهورة متداولة، وقد يختلف أهل العلم في تعيين بعض الأسماء وإحصائها؛ والأسماء الحسنى ثابتة بالكتاب والسنة.</p>
+      </div>
+      <div class="service-card knowledge-card"><h3>📖 مكتبة التفسير</h3><p class="service-muted">مداخل موثوقة للتفسير الميسر، وتفسير ابن كثير، ومعاني الكلمات وأسباب النزول.</p>
+        <label for="tafsirSourceSelect">اختر نوع المرجع</label><select id="tafsirSourceSelect"><option value="https://quranenc.com/ar/browse/arabic_moyassar">التفسير الميسر</option><option value="https://www.altafsir.com/">مكتبة التفاسير</option><option value="https://quran.com/">القرآن مع التفسير والبحث</option></select>
+        <div class="service-row"><button class="service-btn" onclick="openTafsirSource()">فتح المرجع</button><button class="service-btn secondary" onclick="window.open('https://www.altafsir.com/','_blank','noopener')">تفاسير متعددة</button></div>
+        <div class="service-result">يمكنك فتح المرجع ثم البحث باسم السورة أو رقم الآية. راجع نص التفسير وسياقه ولا تكتفِ بمقتطف منفصل.</div>
+        <p class="service-note">قد تختلف واجهات المواقع الخارجية أو تتطلب اتصالًا بالإنترنت.</p>
+      </div>
+      <div class="service-card knowledge-card"><h3>🌙 منظم رمضان</h3><p class="service-muted">خطة يومية قابلة للتخصيص، تحفظ تقدمك على هذا الجهاز.</p>
+        <div class="ramadan-progress"><div class="ramadan-progress-bar" id="ramadanProgressBar"></div></div><div id="ramadanProgressText" class="service-note">0 من 8 مهام مكتملة</div>
+        <div id="ramadanChecklist">
+          <label class="service-check"><input type="checkbox" data-ramadan="الفجر وأذكار الصباح"> صلاة الفجر وأذكار الصباح</label>
+          <label class="service-check"><input type="checkbox" data-ramadan="ورد القرآن"> ورد القرآن</label>
+          <label class="service-check"><input type="checkbox" data-ramadan="الصلوات الخمس"> المحافظة على الصلوات الخمس</label>
+          <label class="service-check"><input type="checkbox" data-ramadan="الصدقة"> صدقة أو عمل خير</label>
+          <label class="service-check"><input type="checkbox" data-ramadan="الدعاء"> وقت للدعاء</label>
+          <label class="service-check"><input type="checkbox" data-ramadan="صلة الرحم"> صلة رحم أو إحسان</label>
+          <label class="service-check"><input type="checkbox" data-ramadan="التراويح"> صلاة التراويح</label>
+          <label class="service-check"><input type="checkbox" data-ramadan="أذكار المساء والنوم"> أذكار المساء والنوم</label>
+        </div><button class="service-btn secondary" onclick="resetRamadanPlan()">إعادة ضبط خطة اليوم</button>
+        <p class="service-note">الخطة قابلة للاستخدام في أي وقت، ويمكن تعديلها حسب القدرة والظروف.</p>
+      </div>
+      <div class="service-card knowledge-card"><h3>📚 مكتبة الكتب الإسلامية</h3><p class="service-muted">ترشيحات للقراءة في السيرة والحديث والأذكار والتفسير.</p>
+        <input id="booksSearch" type="search" placeholder="ابحث باسم الكتاب أو المجال..." oninput="renderBooks()"><div id="booksGrid" class="books-grid"></div>
+        <p class="service-note">روابط الاستكشاف تقود إلى مواقع ومكتبات خارجية؛ تحقق من بيانات الطبعة وحقوق النشر قبل إعادة النشر أو التحميل.</p>
+      </div>
+      <div id="servicesSectionView" class="services-section-view" style="display:none">
+        <button type="button" class="service-btn secondary services-back-btn" onclick="showServicesMenu()">← رجوع إلى قائمة خدمات المسلم</button>
+      </div>
+      <script>
+      (function initServicesMainMenu(){
+        const grid=document.getElementById('servicesSectionsGrid');
+        const menu=document.getElementById('servicesMainMenu');
+        const options=document.getElementById('servicesMenuOptions');
+        const view=document.getElementById('servicesSectionView');
+        if(!grid||!menu||!options||!view)return;
+        const cards=Array.from(grid.querySelectorAll(':scope > .service-card'));
+        cards.forEach((card,index)=>{
+          card.dataset.serviceIndex=String(index);
+          const title=card.querySelector('h3')?.textContent?.trim()||('الخدمة '+(index+1));
+          const button=document.createElement('button');
+          button.type='button'; button.className='services-menu-item';
+          button.innerHTML='<span class="services-menu-icon">'+(title.match(/^[^\s]+/)||['🌿'])[0]+'</span><strong></strong><small>اضغط لفتح القسم</small>';
+          button.querySelector('strong').textContent=title.replace(/^[^\s]+\s*/, '');
+          button.addEventListener('click',()=>openServicesSection(index));
+          options.appendChild(button);
+        });
+        window.openServicesSection=function(index){
+          const card=cards[index]; if(!card)return;
+          cards.forEach(item=>{item.style.display='none'; if(item.parentElement!==view)view.appendChild(item);});
+          card.style.display='block'; view.style.display='block';
+          menu.style.display='none'; grid.style.display='none';
+          view.appendChild(card);
+          const back=view.querySelector('.services-back-btn');
+          if(back)back.style.display='inline-block';
+          card.scrollIntoView({behavior:'smooth',block:'start'});
+        };
+        window.showServicesMenu=function(){
+          cards.forEach(card=>{card.style.display='';grid.appendChild(card);});
+          view.style.display='none'; menu.style.display='block'; grid.style.display='none';
+          menu.scrollIntoView({behavior:'smooth',block:'start'});
+        };
+      })();
+      </script>
+
     </div>
   </section>
 </div>
@@ -2238,7 +2358,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       <i class="fa-solid fa-sun"></i><span>الأذكار</span>
     </button>
     <button type="button" class="dock-nav-btn" data-dock="sebha" onclick="switchView('sebha')">
-      <span class="mini-sebha-icon" aria-hidden="true">
+      <span class="mini-sebha-icon" aria-hidden="true" style="color:var(--secondary-color)!important">
         <svg viewBox="0 0 24 24">
           <circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <circle cx="12" cy="3.5" r="2" fill="currentColor"/>
@@ -2278,7 +2398,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <button class="menu-item" onclick="switchView('prayers')"><i class="fa-solid fa-mosque"></i> مواقيت الصلاة والقبلة</button>
     <button class="menu-item" onclick="switchView('countdown')"><i class="fa-solid fa-hourglass-half"></i> كم متبقي (المناسبات)</button>
     <button class="menu-item" onclick="switchView('sebha')">
-      <span class="mini-sebha-icon" aria-hidden="true">
+      <span class="mini-sebha-icon" aria-hidden="true" style="color:var(--secondary-color)!important">
         <svg viewBox="0 0 24 24">
           <circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <circle cx="12" cy="3.5" r="2" fill="currentColor"/>
@@ -3298,7 +3418,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
   istikhara:'يُصلّي ركعتين من غير الفريضة، ثم يدعو بدعاء الاستخارة الوارد، ويسمّي حاجته، ويسأل الله أن يقدّر له الخير وييسّره.',
   sick:'لا بأس طهور إن شاء الله. أسأل الله العظيم رب العرش العظيم أن يشفيك.'
  };
- window.renderMuslimGuide=function(){const v=document.getElementById('muslimGuideSelect').value;const x=guide[v];document.getElementById('muslimGuideContent').innerHTML='<strong>'+x[0]+'</strong><br>'+x[1];};
+ const guideCategories={purity:{title:'الطهارة',items:['wudu','tayammum','ghusl']},prayer:{title:'الصلاة',items:['prayer']},manners:{title:'الآداب والسلوك',items:['travel']}};
+ const guideCategoryOf={wudu:'purity',tayammum:'purity',ghusl:'purity',prayer:'prayer',travel:'manners'};
+ const guideHome=document.getElementById('muslimGuideHome'),guideTopics=document.getElementById('muslimGuideTopics'),guideContent=document.getElementById('muslimGuideContent'),guideSearchResults=document.getElementById('muslimGuideSearchResults');
+ function guideHideViews(){guideHome.hidden=true;guideTopics.hidden=true;guideContent.hidden=true;guideSearchResults.hidden=true;}
+ window.openMuslimGuideCategory=function(cat){const group=guideCategories[cat];if(!group)return;guideHideViews();guideTopics.hidden=false;guideTopics.innerHTML='<button class=\"mg-back\" onclick=\"showMuslimGuideHome()\">← رجوع للأقسام</button><div class=\"mg-result-title\">'+group.title+'</div><div class=\"mg-topic-list\">'+group.items.map(k=>'<button class=\"mg-topic\" onclick=\"showMuslimGuideTopic(\''+k+'\')\"><strong>'+guide[k][0]+'</strong><span>←</span></button>').join('')+'</div>';};
+ window.showMuslimGuideHome=function(){guideHideViews();guideHome.hidden=false;};
+ window.showMuslimGuideTopic=function(key){const item=guide[key];if(!item)return;guideHideViews();guideContent.hidden=false;guideContent.innerHTML='<button class="mg-back" onclick="showMuslimGuideHome()">← رجوع لقائمة دليل المسلم</button><div class="mg-result-title">'+item[0]+'</div><div>'+item[1]+'</div>';};
+ window.searchMuslimGuide=function(q){const query=q.trim().toLocaleLowerCase('ar');if(!query){showMuslimGuideHome();return;}guideHideViews();guideSearchResults.hidden=false;const matches=Object.entries(guide).filter(([k,v])=>(v[0]+' '+v[1]).toLocaleLowerCase('ar').includes(query));guideSearchResults.innerHTML=matches.length?'<div class=\"mg-result-title\">نتائج البحث</div>'+matches.map(([k,v])=>'<button class=\"mg-search-item\" onclick=\"showMuslimGuideTopic(\''+k+'\')\">'+v[0]+' ←</button>').join(''):'<div class=\"mg-empty\">ملقيناش موضوع مطابق. جرّب كلمة تانية.</div>';};
+ window.renderMuslimGuide=function(){showMuslimGuideHome();};
  let hijriOffset=0;
  function hijriParts(date){let f;try{f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});}catch(e){f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'});}return f.formatToParts(date);}
  function renderHijri(){const now=new Date();const p=hijriParts(now);document.getElementById('hijriTodayLabel').textContent='اليوم: '+p.map(x=>x.value).join('');let anchor=new Date(now);anchor.setDate(anchor.getDate()+hijriOffset*30);const parts=hijriParts(anchor);const month=parts.find(x=>x.type==='month')?.value||'';const year=parts.find(x=>x.type==='year')?.value||'';document.getElementById('hijriMonthTitle').textContent=month+' '+year;let first=new Date(anchor);for(let i=0;i<32;i++){let prev=new Date(first);prev.setDate(prev.getDate()-1);let pp=hijriParts(prev);if(pp.find(x=>x.type==='month')?.value!==month||pp.find(x=>x.type==='year')?.value!==year)break;first=prev;}let grid=document.getElementById('hijriCalendarGrid');grid.innerHTML='';['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'].forEach(x=>{let e=document.createElement('div');e.className='service-day';e.textContent=x;grid.appendChild(e)});for(let i=0;i<first.getDay();i++){let e=document.createElement('div');grid.appendChild(e)}for(let i=0;i<31;i++){let day=new Date(first);day.setDate(first.getDate()+i);let dp=hijriParts(day);if(dp.find(x=>x.type==='month')?.value!==month||dp.find(x=>x.type==='year')?.value!==year)break;let e=document.createElement('div');e.className='service-day';e.textContent=dp.find(x=>x.type==='day')?.value||'';if(day.toDateString()===now.toDateString())e.classList.add('today');grid.appendChild(e)}}
@@ -3322,5 +3450,30 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 })();
 </script>
 
+
+<script id="sakina-update-3-features">
+(function(){
+ const seerahData=[('المولد والنشأة', 'وُلد النبي ﷺ في مكة، ونشأ يتيم الأب، ثم فقد أمه وهو صغير، فكفله جده ثم عمه أبو طالب.', 'تُظهر هذه المرحلة معنى الصبر والرعاية الإلهية.'), ('بداية الوحي', 'نزل الوحي على النبي ﷺ في غار حراء، وكانت أول الآيات: اقرأ باسم ربك الذي خلق.', 'العلم والوحي أساس الرسالة.'), ('الدعوة السرية', 'بدأت الدعوة بأقرب الناس، فآمن السابقون الأوائل وتحملوا الأذى.', 'الثبات يبدأ بخطوات صادقة.'), ('الجهر بالدعوة', 'أُمر النبي ﷺ بالجهر بالدعوة، فواجه هو وأصحابه أذى قريش وصبروا.', 'الدعوة تحتاج حكمة وصبرًا.'), ('الهجرة إلى الحبشة', 'هاجر بعض الصحابة إلى الحبشة طلبًا للأمان، فوجدوا عند النجاشي إنصافًا.', 'حفظ الدين والبحث عن الأمان مقصد معتبر.'), ('عام الحزن والطائف', 'اشتد البلاء بوفاة خديجة وأبي طالب، ثم خرج النبي ﷺ إلى الطائف يدعو إلى الله.', 'الرجاء في رحمة الله لا ينقطع مع الشدائد.'), ('الإسراء والمعراج', 'أكرم الله نبيه برحلة الإسراء والمعراج، وفُرضت الصلاة.', 'مكانة الصلاة وعناية الله بنبيه.'), ('الهجرة إلى المدينة', 'هاجر النبي ﷺ إلى المدينة، وبدأ بناء مجتمع يقوم على الإيمان والتعاون.', 'الأخذ بالأسباب مع التوكل.'), ('بناء المسجد والمؤاخاة', 'بنى المسجد وآخى بين المهاجرين والأنصار، ونظم شؤون المجتمع.', 'التكافل والأخوة أساس المجتمع.'), ('صلح الحديبية', 'عقد النبي ﷺ صلح الحديبية، وكان فيه خير وفتح رغم ما بدا في بعض شروطه.', 'قد يظهر الخير في أمر لا ندرك حكمته أولًا.'), ('فتح مكة', 'دخل النبي ﷺ مكة، وأظهر العفو والرحمة عند المقدرة.', 'العفو خلق عظيم عند القدرة.'), ('حجة الوداع والوفاة', 'أدى النبي ﷺ حجة الوداع، وبيّن حقوق الناس، ثم توفي بعد أن بلّغ الرسالة.', 'التمسك بالوحي وحفظ الحقوق من أعظم الوصايا.')];
+ const allNames=[{n:'الرَّحْمَٰن',m:'واسع الرحمة لعباده'},{n:'الرَّحِيم',m:'كثير الرحمة'},{n:'الْمَلِك',m:'المالك المتصرف في خلقه'},{n:'الْقُدُّوس',m:'المنزه عن كل نقص'},{n:'السَّلَام',m:'السالم من كل نقص'},{n:'الْمُؤْمِن',m:'واهب الأمن ومصدق رسله'},{n:'الْمُهَيْمِن',m:'الرقيب الحافظ'},{n:'الْعَزِيز',m:'الغالب الذي لا يُغلب'},{n:'الْجَبَّار',m:'العالي القاهر وجابر الكسير'},{n:'الْمُتَكَبِّر',m:'المتعالي عن صفات الخلق'},{n:'الْخَالِق',m:'المقدّر للأشياء'},{n:'الْبَارِئ',m:'الذي أوجد الخلق'},{n:'الْمُصَوِّر',m:'الذي أعطى كل شيء صورته'},{n:'الْغَفَّار',m:'كثير المغفرة'},{n:'الْقَهَّار',m:'الغالب لكل شيء'},{n:'الْوَهَّاب',m:'كثير العطاء'},{n:'الرَّزَّاق',m:'المتكفل بالأرزاق'},{n:'الْفَتَّاح',m:'الذي يفتح أبواب الخير'},{n:'الْعَلِيم',m:'المحيط علمه بكل شيء'},{n:'الْقَابِض',m:'الذي يقبض بحكمته'},{n:'الْبَاسِط',m:'الذي يوسع فضله ورزقه'},{n:'الْخَافِض',m:'الذي يخفض من شاء بحكمته'},{n:'الرَّافِع',m:'الذي يرفع من شاء بفضله'},{n:'الْمُعِزّ',m:'واهب العزة'},{n:'الْمُذِلّ',m:'الذي يذل من شاء بعدله'},{n:'السَّمِيع',m:'الذي يسمع كل شيء'},{n:'الْبَصِير',m:'الذي يرى كل شيء'},{n:'الْحَكَم',m:'الحاكم بالحق'},{n:'الْعَدْل',m:'المنزه عن الظلم'},{n:'اللَّطِيف',m:'الرفيق بعباده العالم بدقائق الأمور'},{n:'الْخَبِير',m:'العالم ببواطن الأمور'},{n:'الْحَلِيم',m:'الذي لا يعجل بالعقوبة'},{n:'الْعَظِيم',m:'صاحب العظمة والكمال'},{n:'الْغَفُور',m:'واسع المغفرة'},{n:'الشَّكُور',m:'يجزي على القليل كثيرًا'},{n:'الْعَلِيّ',m:'المتعالي فوق خلقه'},{n:'الْكَبِير',m:'العظيم الذي كل شيء دونه'},{n:'الْحَفِيظ',m:'الحافظ لكل شيء'},{n:'الْمُقِيت',m:'الموصل أقوات الخلق'},{n:'الْحَسِيب',m:'الكافي والمحاسب'},{n:'الْجَلِيل',m:'صاحب الجلال والعظمة'},{n:'الْكَرِيم',m:'كثير الخير والعطاء'},{n:'الرَّقِيب',m:'المطلع على كل شيء'},{n:'الْمُجِيب',m:'مجيب دعاء من دعاه'},{n:'الْوَاسِع',m:'الذي وسع علمه ورحمته كل شيء'},{n:'الْحَكِيم',m:'الذي يضع الأمور مواضعها'},{n:'الْوَدُود',m:'المحب لعباده المؤمنين'},{n:'الْمَجِيد',m:'العظيم واسع الكرم'},{n:'الْبَاعِث',m:'يبعث الخلق بعد الموت'},{n:'الشَّهِيد',m:'المطلع على كل شيء'},{n:'الْحَقّ',m:'الثابت الذي لا شك فيه'},{n:'الْوَكِيل',m:'الكفيل بأمور عباده'},{n:'الْقَوِيّ',m:'كامل القوة'},{n:'الْمَتِين',m:'شديد القوة'},{n:'الْوَلِيّ',m:'ناصر المؤمنين ومتولي أمورهم'},{n:'الْحَمِيد',m:'المستحق للحمد'},{n:'الْمُحْصِي',m:'الذي أحاط بكل شيء عددًا'},{n:'الْمُبْدِئ',m:'الذي بدأ الخلق'},{n:'الْمُعِيد',m:'الذي يعيد الخلق بعد الموت'},{n:'الْمُحْيِي',m:'واهب الحياة'},{n:'الْمُمِيت',m:'مقدر الموت على خلقه'},{n:'الْحَيّ',m:'كامل الحياة'},{n:'الْقَيُّوم',m:'القائم بنفسه المقيم لغيره'},{n:'الْوَاجِد',m:'الغني الذي لا يعوزه شيء'},{n:'الْمَاجِد',m:'كامل الشرف والكرم'},{n:'الْوَاحِد',m:'المتفرد الذي لا شريك له'},{n:'الصَّمَد',m:'السيد المقصود في الحوائج'},{n:'الْقَادِر',m:'تام القدرة'},{n:'الْمُقْتَدِر',m:'كامل الاقتدار'},{n:'الْمُقَدِّم',m:'الذي يقدم من شاء بحكمته'},{n:'الْمُؤَخِّر',m:'الذي يؤخر من شاء بحكمته'},{n:'الأَوَّل',m:'ليس قبله شيء'},{n:'الآخِر',m:'ليس بعده شيء'},{n:'الظَّاهِر',m:'العالي فوق خلقه'},{n:'الْبَاطِن',m:'المحيط بكل شيء علمًا'},{n:'الْوَالِي',m:'المتولي تدبير الخلق'},{n:'الْمُتَعَالِي',m:'المنزه عن صفات النقص'},{n:'الْبَرّ',m:'كثير الإحسان'},{n:'التَّوَّاب',m:'يقبل توبة عباده'},{n:'الْمُنْتَقِم',m:'يعاقب من يستحق بعدله'},{n:'العَفُوّ',m:'يمحو الذنوب ويتجاوز عنها'},{n:'الرَّؤُوف',m:'شديد الرحمة'},{n:'مَالِكُ الْمُلْك',m:'له الملك كله'},{n:'ذُو الْجَلَالِ وَالإِكْرَام',m:'صاحب العظمة والإحسان'},{n:'الْمُقْسِط',m:'العادل'},{n:'الْجَامِع',m:'يجمع الخلق ليوم الحساب'},{n:'الْغَنِيّ',m:'المستغني عن كل ما سواه'},{n:'الْمُغْنِي',m:'يغني من يشاء من عباده'},{n:'الْمَانِع',m:'الذي يمنع بحكمته'},{n:'الضَّارّ',m:'لا يقع ضر إلا بإذنه وحكمته'},{n:'النَّافِع',m:'بيده النفع والخير'},{n:'النُّور',m:'هادي أهل السماوات والأرض'},{n:'الْهَادِي',m:'الذي يهدي إلى الحق'},{n:'الْبَدِيع',m:'مبدع الخلق بلا مثال سابق'},{n:'الْبَاقِي',m:'الدائم الذي لا يفنى'},{n:'الْوَارِث',m:'الباقي بعد فناء الخلق'},{n:'الرَّشِيد',m:'الذي يرشد إلى الصواب'},{n:'الصَّبُور',m:'الذي لا يعجل بالعقوبة'},{n:'الرَّبّ',m:'المالك المربي المدبر لشؤون خلقه'}];
+ const booksData=[('الرحيق المختوم', 'صفي الرحمن المباركفوري', 'السيرة النبوية', 'https://shamela.ws/'), ('رياض الصالحين', 'الإمام النووي', 'الحديث والآداب', 'https://shamela.ws/'), ('الأربعون النووية', 'الإمام النووي', 'الحديث', 'https://sunnah.com/nawawi40'), ('حصن المسلم', 'سعيد بن علي القحطاني', 'الأذكار والدعاء', 'https://shamela.ws/'), ('تيسير الكريم الرحمن (تفسير السعدي)', 'عبد الرحمن السعدي', 'التفسير', 'https://quranenc.com/ar/browse/arabic_saadi'), ('تفسير ابن كثير', 'إسماعيل بن عمر ابن كثير', 'التفسير', 'https://www.altafsir.com/'), ('فقه السنة', 'سيد سابق', 'الفقه', 'https://shamela.ws/'), ('زاد المعاد', 'ابن قيم الجوزية', 'السيرة والفقه', 'https://shamela.ws/')];
+ const $=id=>document.getElementById(id);
+ window.renderSeerah=function(){const i=Number($('seerahSelect')?.value||0),x=seerahData[i];if(x)$('seerahContent').innerHTML='<strong>'+x[0]+'</strong><br>'+x[1]+'<br><b>الفائدة:</b> '+x[2];};
+ window.renderNames=function(){const q=($('namesSearch')?.value||'').trim().toLowerCase();const list=allNames.filter(x=>(x.n+' '+x.m).toLowerCase().includes(q));$('namesCount').textContent='عرض '+list.length+' من '+allNames.length+' اسمًا';$('namesGrid').innerHTML=list.map((x,i)=>'<article class="name-tile"><strong>'+x.n+'</strong><span>'+x.m+'</span></article>').join('')||'<div class="service-result">لا توجد نتائج مطابقة.</div>';};
+ window.openTafsirSource=function(){const u=$('tafsirSourceSelect').value;window.open(u,'_blank','noopener,noreferrer');};
+ function localDayKey(prefix){const d=new Date();return prefix+'_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+ function loadRamadanPlan(){const key=localDayKey('sakinaRamadan');let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}const checks=[...document.querySelectorAll('[data-ramadan]')];checks.forEach(c=>{c.checked=!!saved[c.dataset.ramadan];c.onchange=()=>{saved[c.dataset.ramadan]=c.checked;localStorage.setItem(key,JSON.stringify(saved));updateRamadanProgress();};});updateRamadanProgress();}
+ function updateRamadanProgress(){const checks=[...document.querySelectorAll('[data-ramadan]')];const done=checks.filter(c=>c.checked).length;const bar=$('ramadanProgressBar');if(bar)bar.style.width=(checks.length?done/checks.length*100:0)+'%';if($('ramadanProgressText'))$('ramadanProgressText').textContent=done+' من '+checks.length+' مهام مكتملة اليوم';}
+ window.resetRamadanPlan=function(){localStorage.removeItem(localDayKey('sakinaRamadan'));loadRamadanPlan();};
+ window.renderBooks=function(){const q=($('booksSearch')?.value||'').trim().toLowerCase();const list=booksData.filter(b=>b.join(' ').toLowerCase().includes(q));$('booksGrid').innerHTML=list.map(b=>'<article class="book-tile"><strong>'+b[0]+'</strong><span>'+b[1]+' · '+b[2]+'</span><a href="'+b[3]+'" target="_blank" rel="noopener noreferrer">استكشف المصدر ↗</a></article>').join('')||'<div class="service-result">لا توجد كتب مطابقة.</div>';};
+ function initKnowledgeHub(){const sel=$('seerahSelect');if(sel&&!sel.options.length){seerahData.forEach((x,i)=>sel.add(new Option(x[0],i)));}window.renderSeerah();window.renderNames();window.renderBooks();loadRamadanPlan();}
+ document.addEventListener('DOMContentLoaded',initKnowledgeHub);
+ // Countdown to the next prayer, recalculated every second using the selected city's cached timings.
+ const prayerOrder=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+ function timeToDate(value,dayOffset=0){if(!value)return null;const m=String(value).match(/(\d{1,2}):(\d{2})/);if(!m)return null;const d=new Date();d.setDate(d.getDate()+dayOffset);d.setHours(Number(m[1]),Number(m[2]),0,0);return d;}
+ function updatePrayerCountdown(){const box=$('nextPrayerCountdown');if(!box)return;let timings=window.cachedPrayerTimings||null;if(!timings){try{timings=JSON.parse(localStorage.getItem('sakinaCachedPrayerTimings')||'null')}catch(e){}}if(!timings){box.textContent='سيظهر العد التنازلي بعد تحميل مواقيت الصلاة.';return;}const now=new Date();let target=null,key=null;for(const k of prayerOrder){const d=timeToDate(timings[k]);if(d&&d>now){target=d;key=k;break;}}if(!target){target=timeToDate(timings.Fajr,1);key='Fajr';}if(!target){box.textContent='تعذر قراءة موعد الصلاة القادمة.';return;}let ms=target-now;if(ms<0)ms=0;const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);const label={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'}[key];box.innerHTML='<span>الصلاة القادمة: <strong>'+label+'</strong></span><b class="prayer-countdown-digits">'+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b><small>المتبقي حتى دخول الوقت · '+(window.CITY_LABELS?.[window.currentPrayerCity]||'المدينة المختارة')+'</small>';}
+ document.addEventListener('DOMContentLoaded',()=>{updatePrayerCountdown();setInterval(updatePrayerCountdown,1000);});
+ window.addEventListener('storage',e=>{if(e.key==='sakinaCachedPrayerTimings')updatePrayerCountdown();});
+})();
+</script>
 </body>
 </html>
